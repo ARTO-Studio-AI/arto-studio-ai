@@ -96,6 +96,13 @@ veredicto es **PASA / FALLA / NO VERIFICABLE**, anclado al hash del commit que r
 el reporte de Fable antes de registrarlo. El reparto viene del protocolo de NORO OE; Victor lo
 pidió así: «Más que todo en NORO, Fable audita, no yo puse Opus».
 
+### Páginas internas: una sola plantilla
+
+Toda página interna de contenido (mods revisados, tutoriales y las nuevas) usa la estructura de
+`src/app/[locale]/(marketing)/mods/revisiones/[slug]/page.tsx`: cabecera lima con el video 9:16 a
+la derecha y cuerpo blanco con la ficha rápida lima fija. Regla de Victor del 2026-11-30; detalle en
+`docs/DECISIONES.md`.
+
 ### Base de datos
 
 - **DDL solo aditivo**: agregar tabla, columna o índice. Nunca `drop`, nunca renombrar, nunca

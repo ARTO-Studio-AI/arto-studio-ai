@@ -377,3 +377,13 @@ siguiente sesión.
 | **Qué se decidió** | Un tutorial con `media` (MP4 vertical 9:16 en `public/brand/tutoriales/` y su póster) muestra el video junto al título, con el mismo `<video>` de la cabecera de mods (controles, póster, borde negro, 9:16), y no muestra la portada dibujada. El póster es también la imagen para redes. Sin `media`, sigue la portada |
 | **Qué NO hacer** | No volver a poner la portada dibujada en un tutorial que ya tiene video. El video se sube comprimido a 720p (el de SonIA pesa 5.9 MB) |
 | **Dónde** | `src/lib/tutorials.ts` (`media`), `src/lib/tutorials-content.ts` (T04), `src/app/[locale]/(marketing)/tutoriales/[slug]/page.tsx` |
+
+### Toda página interna usa la plantilla de mods (cabecera lima con video, cuerpo blanco con ficha)
+
+| | |
+|---|---|
+| **Quién** | Victor, 30 nov 2026, al ver el tutorial de SonIA junto a la revisión de REA: «quiero que corrijas y la hagas de esa manera, y que quede como regla que cada página interna se tiene que cubrir de esta manera, sobre todo cuando hay videos y otras cosas más». Implementó Code en `feat/tutorial-plantilla-mods` |
+| **Qué se decidió** | Toda página interna de contenido (mods revisados, tutoriales y las que vengan) usa la estructura de `mods/revisiones/[slug]`: cabecera lima a todo el ancho con migas, eyebrow, título con palabra clave en serif, lead, línea meta, dos botones (azul con letra blanca y blanco con borde negro) y, a la derecha, el video vertical 9:16 con borde negro y pie; sin video, recuadro negro con la palabra clave en lima. Debajo, cuerpo blanco con las secciones a la izquierda (eyebrow, título, raya de acento) y la ficha rápida lima fija a la derecha con los datos y los mismos botones. Paneles de cierre en negro con letra blanca |
+| **Por qué** | Que todas las páginas se vean igual y que el video, cuando existe, sea lo primero que se ve |
+| **Qué NO hacer** | No armar una página interna nueva con otro diseño (columna angosta, portada dibujada arriba, tarjetas sueltas). Si hay video, va en la cabecera, nunca abajo ni en lugar de la ficha. Sobre lima nunca letra blanca |
+| **Dónde** | Referencia: `src/app/[locale]/(marketing)/mods/revisiones/[slug]/page.tsx`. Tutoriales: `src/app/[locale]/(marketing)/tutoriales/[slug]/page.tsx` |
