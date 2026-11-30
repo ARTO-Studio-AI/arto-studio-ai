@@ -9,7 +9,7 @@ import { TUTORIALS } from "@/lib/tutorials-content";
  * el catalogo, se actualiza aqui. La ruta es /{locale}/tutoriales en los dos idiomas: el repo usa
  * un solo path por pagina para los dos locales (seo.ts) y /tutorials redirige aqui. */
 
-export type TutorialTool = "claude" | "chatgpt" | "midjourney" | "canva" | "notion";
+export type TutorialTool = "claude" | "chatgpt" | "midjourney" | "canva" | "notion" | "higgsfield";
 export type TutorialLevel = "beginner" | "intermediate";
 
 /* Orden en que salen los filtros. */
@@ -19,6 +19,7 @@ export const TUTORIAL_TOOLS: Record<TutorialTool, { label: string }> = {
   midjourney: { label: "Midjourney" },
   canva: { label: "Canva" },
   notion: { label: "Notion" },
+  higgsfield: { label: "Higgsfield" },
 };
 
 export interface TutorialPromptRef {
@@ -57,6 +58,9 @@ export interface TutorialStepCopy {
 
 export interface TutorialStep {
   promptId?: string;
+  /* Prompt completo escrito en la pagina, con boton de copiar (2026-11-30, Ep 01 de SonIA). Va
+   * en ingles porque asi lo leen mejor los modelos de imagen y video; es igual en los dos idiomas. */
+  prompt?: string;
   copy: Record<Locale, TutorialStepCopy>;
 }
 
@@ -113,6 +117,11 @@ export function tutorialPromptIds(tutorial: Tutorial): string[] {
   const ids: string[] = [];
   for (const step of tutorial.steps) if (step.promptId && !ids.includes(step.promptId)) ids.push(step.promptId);
   return ids;
+}
+
+/* Pasos con el prompt escrito en la pagina. */
+export function inlinePromptCount(tutorial: Tutorial): number {
+  return tutorial.steps.filter((s) => !!s.prompt).length;
 }
 
 export function hasProPrompt(tutorial: Tutorial): boolean {
@@ -173,6 +182,9 @@ export const TUTORIALS_UI: Record<
     expect_label: string;
     tip_label: string;
     open_prompt: string;
+    prompt_label: string;
+    copy: string;
+    copied: string;
     video_h2: string;
     tools_label: string;
     closing_h2: string;
@@ -208,6 +220,9 @@ export const TUTORIALS_UI: Record<
     expect_label: "Qué esperar",
     tip_label: "Tip",
     open_prompt: "Abrir prompt →",
+    prompt_label: "Prompt para copiar",
+    copy: "Copiar",
+    copied: "Copiado ✓",
     video_h2: "Video",
     tools_label: "Herramientas",
     closing_h2: "Ahora te toca",
@@ -242,6 +257,9 @@ export const TUTORIALS_UI: Record<
     expect_label: "What to expect",
     tip_label: "Tip",
     open_prompt: "Open prompt →",
+    prompt_label: "Prompt to copy",
+    copy: "Copy",
+    copied: "Copied ✓",
     video_h2: "Video",
     tools_label: "Tools",
     closing_h2: "Your turn",

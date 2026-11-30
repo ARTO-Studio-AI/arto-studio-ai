@@ -660,4 +660,227 @@ export const TUTORIALS: Tutorial[] = [
       },
     ],
   },
+  {
+    code: "T04",
+    slug: "asi-lo-hizo-sonia-ep-01",
+    publishedAt: "2026-11-30",
+    tools: ["higgsfield"],
+    level: "intermediate",
+    readingMinutes: 7,
+    category: "video",
+    copy: {
+      es: {
+        title: "Así lo hizo SonIA: un video con personaje digital que no se ve hecho con IA",
+        summary:
+          "Los prompts completos con los que hicimos el Ep 01 de SonIA en su azotea de la Roma: la hoja del personaje, el lugar, la voz clonada, cada toma en Wan 3.0 Prime y la edición. Cópialos, cambia los datos y haz el tuyo.",
+        audience:
+          "Para quien hace contenido, una marca o una agencia chica y quiere un presentador digital que tenga la misma cara, la misma ropa y la misma voz en cada toma y en cada video.",
+        outcome: [
+          "Una hoja de personaje sobre gris liso que sirve para todas tus tomas.",
+          "Una imagen maestra del lugar, vacía, que manda la luz de todo el video.",
+          "La voz clonada una vez y lista para cada toma, sin silencios de más.",
+          "Tomas de 10 a 11 segundos en Wan 3.0 Prime con la cara y el fondo fijos.",
+          "Un corte final con la voz pareja y música baja, listo para Reels.",
+        ],
+        closing:
+          "Con estos cinco prompts ya tienes la receta completa. En la biblioteca de ARTO hay más de 3,000 prompts para imagen, video, marca y ventas, y puedes empezar gratis.",
+        coverWord: "SonIA",
+      },
+      en: {
+        title: "How SonIA was made: a digital character video that does not look AI-made",
+        summary:
+          "The full prompts we used for SonIA Ep 01 on her rooftop in Roma, Mexico City: the character sheet, the location, the cloned voice, each shot in Wan 3.0 Prime and the edit. Copy them, change the details and make your own.",
+        audience:
+          "For creators, brands and small agencies who want a digital presenter with the same face, the same clothes and the same voice in every shot and every video.",
+        outcome: [
+          "A character sheet on plain grey that works for all your shots.",
+          "An empty master image of the location that sets the light for the whole video.",
+          "A voice cloned once and ready for each shot, with no extra silence.",
+          "10 to 11 second shots in Wan 3.0 Prime with a stable face and background.",
+          "A final cut with even voice levels and soft music, ready for Reels.",
+        ],
+        closing:
+          "With these five prompts you have the full recipe. The ARTO library has more than 3,000 prompts for image, video, branding and sales, and you can start for free.",
+        coverWord: "SonIA",
+      },
+    },
+    steps: [
+      {
+        prompt: `Character sheet of one real woman, three views side by side on a plain light grey studio backdrop. Neutral, even studio light. No location, no props, no shadows on the background.
+Left: face close-up, looking straight at the camera.
+Center: full body, standing, front view, arms relaxed.
+Right: three-quarter view from mid-thigh up.
+The same person in all three views, matching the reference photo exactly.
+
+FACE: woman in her mid-twenties, fair skin with light freckles and visible natural pores. Slim oval face, high cheekbones, narrow jaw. Straight, narrow nose. Straight, dark, defined eyebrows. Hazel-green almond-shaped eyes. Full natural lips with a soft rose tone. Light everyday makeup. Do not beautify, slim, age or restyle her.
+HAIR: pastel pink bob that ends just above the shoulders, ends flicked slightly outward, light wispy straight bangs that touch the eyebrows.
+WARDROBE, identical in the three views:
+- White crew-neck T-shirt with one large orange-red circle graphic on the chest and bold black letters.
+- Two layered thin silver chains; the longer one has a small pendant.
+- Oversized light-wash denim trucker jacket worn open, two chest flap pockets with silver buttons, a small yellow smiley pin on her left chest pocket.
+- Mid-blue straight-leg jeans with the hems rolled once. White low-top canvas sneakers.
+
+Photorealistic, 35 mm lens, natural skin texture, no retouching. No text, no logos, no watermark.`,
+        copy: {
+          es: {
+            title: "Haz la hoja del personaje sobre gris liso",
+            body: "Todo sale de aquí. Genera la hoja en un modelo de imagen con la foto de referencia de la cara (en Higgsfield usamos Soul 2 con el personaje entrenado). Tres vistas, fondo gris y luz neutra: así el modelo de video toma la cara y la ropa, y nada del fondo.",
+            expect:
+              "Una imagen con la cara de cerca, el cuerpo completo y la vista de tres cuartos de la misma persona, con la misma ropa, sin ningún lugar detrás. Si una vista sale con otra cara, repite solo esa.",
+            tip: "Nunca pongas a tu personaje en un lugar dentro de la hoja. En nuestra primera prueba la hoja traía tres fotos en la azotea y el modelo cambió el fondo a media toma.",
+          },
+          en: {
+            title: "Make the character sheet on plain grey",
+            body: "Everything starts here. Generate the sheet in an image model with the face reference photo (in Higgsfield we used Soul 2 with the trained character). Three views, grey background and neutral light: that way the video model takes the face and the clothes, and nothing from the background.",
+            expect:
+              "One image with the face close-up, the full body and the three-quarter view of the same person, in the same clothes, with no location behind. If one view comes out with another face, redo only that one.",
+            tip: "Never put your character in a location inside the sheet. In our first test the sheet had three photos on the rooftop and the model changed the background halfway through the shot.",
+          },
+        },
+      },
+      {
+        prompt: `Empty flat Mexico City rooftop at sunset, vertical 9:16, photo taken handheld at eye level with a 35 mm lens. No people.
+Left side: two black water tanks on a low wood-and-metal stand, a tall TV antenna and a cable behind them, and a tall wall at the far left edge.
+Back: a low, stained concrete parapet running across the frame, with the city skyline beyond it.
+Right edge: a concrete stairwell housing with a dark open doorway.
+A few pigeons sit still on the parapet and on the antenna. Sky with orange, pink and lilac clouds.
+The floor in the center, between the camera and the parapet, is open and clear.
+LIGHT: golden hour, about 3200 K. The sun is low, behind the skyline, near the center of the frame. Warm, gentle natural contrast.
+Fine film grain. No railings, no metal stairs, no plants, no hanging clothes, no text, no logos.`,
+        copy: {
+          es: {
+            title: "Genera la imagen maestra del lugar, vacía",
+            body: "El lugar va en su propia imagen, sin el personaje y sin gente. Esta imagen manda la luz de todo el video, así que la hora y la dirección del sol se deciden aquí y no se tocan después.",
+            expect:
+              "Una foto vertical del lugar con cada objeto en su sitio y el centro libre, donde va a pararse tu personaje.",
+            tip: "Nombra cada objeto y de qué lado va. Lo que no nombras, el modelo de video lo inventa cuando la cámara se mueve.",
+          },
+          en: {
+            title: "Generate the empty master image of the location",
+            body: "The location goes in its own image, without the character and without people. This image sets the light for the whole video, so the time of day and the sun direction are decided here and never changed later.",
+            expect:
+              "A vertical photo of the location with every object in place and the center clear, where your character will stand.",
+            tip: "Name every object and which side it goes on. Whatever you leave out, the video model invents when the camera moves.",
+          },
+        },
+      },
+      {
+        prompt: `# 1. Clona la voz una sola vez con 16 segundos de audio limpio (Higgsfield, Create voice).
+# 2. Genera una pista por toma con Seed Audio y la velocidad por default.
+# 3. Quita el silencio del inicio, ajusta la velocidad y completa hasta la duración de la toma (aquí 11 s):
+ffmpeg -i toma.wav -af "silenceremove=start_periods=1:start_threshold=-45dB,atempo=0.97,apad=whole_dur=11" -t 11 toma_lista.wav`,
+        copy: {
+          es: {
+            title: "Clona la voz y prepara una pista por toma",
+            body: "La voz se clona una sola vez y se usa en todos los videos. Escribe la línea de cada toma como suena: si el modelo pronuncia mal una palabra o una sigla, escríbela con letras.",
+            expect:
+              "Una pista por toma que dura lo mismo o un poco menos que la toma, sin pausas de más de 0.15 segundos.",
+            tip: "En Seed Audio la velocidad por default sale rápida y a veces trae silencio al inicio; recórtalo con este comando. Bajar la velocidad a -25 la deja demasiado lenta.",
+          },
+          en: {
+            title: "Clone the voice and prepare one track per shot",
+            body: "The voice is cloned once and used in every video. Write each shot's line the way it sounds: if the model mispronounces a word or an acronym, spell it out.",
+            expect:
+              "One track per shot that lasts the same as the shot or a little less, with no pauses longer than 0.15 seconds.",
+            tip: "In Seed Audio the default speed comes out fast and sometimes adds silence at the start; trim it with this command. Lowering the speed to -25 makes it too slow.",
+          },
+        },
+      },
+      {
+        prompt: `ONE CONTINUOUS 11-SECOND HANDHELD SHOT. ONE CAMERA, ONE LOCATION, NO CUTS, NO TRANSITIONS, NO SCENE CHANGE.
+
+REFERENCES
+Image 1 is a character sheet of SonIA on a plain grey background: face close-up, full body and three-quarter view. Use image 1 only for her face, hair, body and clothes. The grey background is not a place and must never appear.
+Image 2 is the rooftop. It is the only location of the entire shot. Every element behind her comes from image 2, in the same position, size and color, from the first frame to the last.
+Image 3 is a close-up of SonIA's real face. Use image 3 only for her face: shape, nose, eyes, brows, lips, freckles and skin. Her face in every frame matches image 3.
+The audio is SonIA's own voice. Lip-sync it exactly. She speaks in Mexican Spanish: «Tres, el movimiento. Lo animas en Wan tres punto cero Prime, tomas de diez segundos. Cuesta menos de la mitad que Sídans, así que pruebas sin tirar créditos.» Speech starts right away and fills the whole shot.
+
+CHARACTER (identical to image 1 in every frame)
+SonIA, a woman in her mid-twenties, the same real person in all three views of image 1. Fair skin with light freckles and visible natural pores. Slim oval face, high cheekbones, narrow jaw. Straight, narrow nose. Straight, dark, defined eyebrows. Hazel-green almond-shaped eyes. Full natural lips with a soft rose tone. Light everyday makeup. Do not beautify, slim, age, de-age or restyle her.
+Hair exactly as image 1: pastel pink bob that ends just above the shoulders, ends flicked slightly outward, light wispy straight bangs that touch the eyebrows. The breeze moves the hair slightly, but the color, cut, length and bangs never change.
+
+WARDROBE (identical to image 1, never changes)
+- White crew-neck T-shirt with one large orange-red circle graphic on the chest and bold black letters.
+- Two layered thin silver chains; the longer one has a small pendant.
+- Oversized light-wash denim trucker jacket worn open, two chest flap pockets with silver buttons, a small yellow smiley pin on her left chest pocket.
+- Mid-blue straight-leg jeans with the hems rolled once. White low-top canvas sneakers.
+
+LOCATION (image 2, exactly)
+A flat Mexico City rooftop at sunset. Left: two black water tanks on a low stand, a tall TV antenna, a tall wall at the far left edge. Back: a low stained concrete parapet with the skyline beyond it. Right edge: a concrete stairwell housing with a dark open doorway. A few still pigeons. Orange, pink and lilac clouds. The floor between her and the parapet is open and clear.
+
+LIGHT (constant for all 11 seconds)
+Golden hour, about 3200 K. The sun is low, behind the skyline, near the center of the frame, so she is backlit: warm rim light on her hair and shoulders, her face softly lit by the open sky. Light direction, color and intensity never change.
+
+POSITION AND ACTION
+From the first frame she is about 2 meters from the camera, medium shot from mid-thigh up, in the open center of the rooftop. She stands still, facing the camera, talking straight to the lens with a relaxed, confident expression. She does not walk. Feet planted with natural weight. One hand in a pocket; the other makes small open-palm gestures at chest height.
+
+CAMERA
+Handheld at her eye level, 35 mm lens, vertical 9:16. The camera holds almost still in front of her, with a very slow push-in of about 30 cm over the whole shot. No pan, no tilt, no orbit, no zoom, no whip. Shallow depth of field, background softly out of focus but recognizable. Fine film grain. Real-time speed.
+
+SOUND
+Only her voice from the audio, clean and close, with very quiet city ambience underneath. No music. No other voices.
+
+MUST NOT
+1. No cut, transition, jump, fade or second camera angle.
+2. No new location and no element that is not in image 2. The grey background of image 1 never appears.
+3. She never passes through, leans on, sits on or climbs any object. No object passes in front of her body.
+4. Her feet always touch the floor. No floating, sliding or teleporting.
+5. Her face, hair and wardrobe never change. The pin stays on the pocket.
+6. No other people. No pigeon flies into the frame.
+7. Five fingers on each hand, natural shape, no extra limbs.
+8. Light, sun position, sky and time of day never change.
+9. No text, subtitles, logos or watermarks on screen.
+10. She never leaves the frame and never turns her back.`,
+        copy: {
+          es: {
+            title: "Anima cada toma en Wan 3.0 Prime, modo Referencias",
+            body: "Una corrida por toma, de 11 segundos o menos. Sube cuatro cosas: la hoja (imagen 1), el lugar (imagen 2), un recorte de la cara de la foto de referencia (imagen 3) y la pista de voz de esa toma. Este es el prompt de la toma 6 del Ep 01, la que pasó a la primera.",
+            data: [
+              "La línea exacta de la toma, igual a la pista de voz.",
+              "Dónde está el personaje y qué hace, de pie o caminando hacia la cámara.",
+              "Qué objetos del lugar se ven detrás y cuáles quedan fuera de cuadro.",
+            ],
+            expect:
+              "Una toma vertical a 720p con la cara de la hoja, el mismo fondo del primer al último cuadro y los labios a tiempo con su voz. Revísala cuadro por cuadro, sobre todo manos y cara, antes de seguir con la siguiente.",
+            tip: "La cámara nunca sigue al personaje de lado. Cuando probamos eso, Wan cambió el cielo, la luz y la ciudad a media toma. De pie o caminando hacia la cámara, con un acercamiento lento, el fondo se queda.",
+          },
+          en: {
+            title: "Animate each shot in Wan 3.0 Prime, References mode",
+            body: "One run per shot, 11 seconds or less. Upload four things: the sheet (image 1), the location (image 2), a face crop from the reference photo (image 3) and that shot's voice track. This is the prompt for shot 6 of Ep 01, the one that worked on the first try.",
+            data: [
+              "The exact line for the shot, the same as the voice track.",
+              "Where the character is and what they do, standing or walking toward the camera.",
+              "Which objects of the location show behind and which stay out of frame.",
+            ],
+            expect:
+              "A vertical 720p shot with the face from the sheet, the same background from the first frame to the last and the lips in sync with the voice. Check it frame by frame, especially hands and face, before moving to the next one.",
+            tip: "The camera never follows the character from the side. When we tried that, Wan changed the sky, the light and the city halfway through the shot. Standing or walking toward the camera, with a slow push-in, the background holds.",
+          },
+        },
+      },
+      {
+        prompt: `# lista.txt, una línea por toma en orden:
+# file 'toma1.mp4'
+# file 'toma2.mp4'
+ffmpeg -f concat -safe 0 -i lista.txt -c:v libx264 -crf 18 -c:a aac unido.mp4
+ffmpeg -i unido.mp4 -stream_loop -1 -i musica.mp3 -filter_complex "[0:a]loudnorm=I=-16:TP=-1.5[voz];[1:a]volume=0.13,afade=t=in:d=1,afade=t=out:st=54:d=2[mus];[voz][mus]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.9[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -shortest final.mp4`,
+        copy: {
+          es: {
+            title: "Une las tomas y deja la voz pareja",
+            body: "Junta las tomas en orden, empareja el volumen de la voz y pon la música muy baja debajo. Cambia el segundo del fade final (st=54) por la duración de tu video menos 2.",
+            expect:
+              "Un video vertical de menos de un minuto, con la voz al mismo volumen en todas las tomas y la música sin taparla, listo para Reels, TikTok y Shorts.",
+            tip: "Arranca con la frase fuerte y el personaje a cuadro desde el segundo cero. En el Ep 01 cortamos los primeros 8 segundos de calentamiento y el video mejoró.",
+          },
+          en: {
+            title: "Join the shots and even out the voice",
+            body: "Put the shots together in order, even out the voice volume and lay the music very low underneath. Change the final fade second (st=54) to your video length minus 2.",
+            expect:
+              "A vertical video under one minute, with the voice at the same level in every shot and the music never covering it, ready for Reels, TikTok and Shorts.",
+            tip: "Open with the strong line and the character on screen from second zero. In Ep 01 we cut the first 8 seconds of warm-up and the video got better.",
+          },
+        },
+      },
+    ],
+  },
 ];

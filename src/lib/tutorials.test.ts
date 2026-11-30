@@ -7,6 +7,7 @@ import {
   getAllTutorials,
   getTutorial,
   hasProPrompt,
+  inlinePromptCount,
   isTutorialTool,
   toolsInUse,
   tutorialPromptIds,
@@ -51,6 +52,10 @@ describe("tutoriales", () => {
         expect(step.copy.es.data?.length ?? 0).toBe(step.copy.en.data?.length ?? 0);
         expect(!!step.copy.es.expect).toBe(!!step.copy.en.expect);
         expect(!!step.copy.es.tip).toBe(!!step.copy.en.tip);
+        if (step.prompt) {
+          expect(step.prompt.length, `${t.slug} prompt corto`).toBeGreaterThan(80);
+          expect(step.copy.es.expect, `${t.slug} prompt sin expect`).toBeTruthy();
+        }
         if (step.promptId) {
           expect(step.copy.es.data?.length ?? 0, `${t.slug} ${step.promptId} sin datos`).toBeGreaterThan(0);
           expect(step.copy.es.expect, `${t.slug} ${step.promptId} sin expect`).toBeTruthy();
@@ -62,7 +67,8 @@ describe("tutoriales", () => {
   it("solo cita prompts registrados, con ID valido", () => {
     for (const t of all) {
       const ids = tutorialPromptIds(t);
-      expect(ids.length).toBeGreaterThanOrEqual(3);
+      // Un tutorial con los prompts escritos en la pagina (T04, SonIA) cuenta esos pasos.
+      expect(ids.length + inlinePromptCount(t), `${t.slug} con menos de 3 prompts`).toBeGreaterThanOrEqual(3);
       for (const id of ids) {
         expect(id).toMatch(/^[A-Z]{2}-\d{4}$/);
         expect(TUTORIAL_PROMPTS[id], `${id} no esta en TUTORIAL_PROMPTS`).toBeDefined();
