@@ -30,8 +30,8 @@ import HomeSearch from "../HomeSearch";
  * reciente. La logica de que cuenta como «esta semana» vive en src/lib/inicio.ts, con pruebas.
  *
  * No redirige al login: sin sesion la pagina se ve igual pero sin la barra lateral, y las
- * tarjetas Pro salen con candado como en /prompts. Llegar aqui directo despues de iniciar
- * sesion es un cambio de auth y no se hizo en este PR. noindex y fuera del sitemap. */
+ * tarjetas Pro salen con candado como en /prompts. Desde el 30 nov 2026 es tambien el destino
+ * por defecto despues de iniciar sesion (src/lib/post-login.ts). noindex y fuera del sitemap. */
 
 interface Props {
   params: Promise<{ locale: string }>;

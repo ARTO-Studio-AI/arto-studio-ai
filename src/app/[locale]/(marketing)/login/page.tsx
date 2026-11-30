@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { localeOf, pageMetadata } from "@/lib/seo";
 import { safeNextPath } from "@/lib/safe-next";
+import { defaultAfterLogin } from "@/lib/post-login";
 import { getSignupStats } from "@/lib/signup-stats";
 import { formatCount, pathSection } from "@/lib/signup-bar";
 import { FREE_DAILY_OPENS } from "@/lib/prompt-limit";
@@ -102,7 +103,8 @@ export default async function LoginPage({ params, searchParams }: Props) {
   const {
     data: { user },
   } = await sb.auth.getUser();
-  if (user) redirect(next ?? `/${locale}`);
+  // Con sesion ya iniciada: al `next` validado o, sin el, a /inicio (D28, 30 nov 2026).
+  if (user) redirect(next ?? defaultAfterLogin(locale));
 
   const t = COPY[locale];
   const stats = await getSignupStats();

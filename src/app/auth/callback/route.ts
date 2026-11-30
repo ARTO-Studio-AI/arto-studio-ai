@@ -9,6 +9,7 @@ import { addToMarketingList } from "@/lib/marketing-list";
 import { sendWelcome } from "@/lib/mailer";
 import { isLocale } from "@/i18n/config";
 import { safeNextPath } from "@/lib/safe-next";
+import { defaultAfterLogin } from "@/lib/post-login";
 import { CONSENT_COOKIE, analyticsAllowed } from "@/lib/consent";
 import { queueMetaServerEvent } from "@/lib/meta-capi";
 import {
@@ -196,18 +197,22 @@ async function recordSignupOrLogin(request: NextRequest, user: User): Promise<vo
   }
 }
 
-/* Destino sin `next` (H-62, 9 oct 2026). Con "/" el proxy decidia por Accept-Language y
+/* Idioma de la persona (H-62, 9 oct 2026). Con "/" el proxy decidia por Accept-Language y
  * quien se registraba en /es aterrizaba en /en. Orden: el idioma que la persona eligio en
  * el sitio (NEXT_LOCALE, la eleccion vigente), el del registro por enlace magico
  * (user_metadata) y el del registro con Google (cookie asai_signup, porque Google no
  * lleva options.data). */
-function homeFor(request: NextRequest, user: User | null): string {
+function localeFor(request: NextRequest, user: User | null): string | undefined {
   const candidates = [
     request.cookies.get("NEXT_LOCALE")?.value,
     cleanValue(user?.user_metadata?.signup_locale),
     parseSignupExtra(request.cookies.get(SIGNUP_COOKIE)?.value)?.locale,
   ];
-  const locale = candidates.find((c) => isLocale(c));
+  return candidates.find((c) => isLocale(c));
+}
+
+function homeFor(request: NextRequest, user: User | null): string {
+  const locale = localeFor(request, user);
   return locale ? `/${locale}` : "/";
 }
 
@@ -251,7 +256,9 @@ export async function GET(request: NextRequest) {
         }
       }
 
-      const next = safeNextPath(requestedNext, homeFor(request, user), siteUrl);
+      // Sin `next` valido se llega a /inicio en el idioma de la persona (D28, 30 nov 2026).
+      // Antes era homeFor (la home del idioma). La validacion de `next` no cambio.
+      const next = safeNextPath(requestedNext, defaultAfterLogin(localeFor(request, user)), siteUrl);
       const res = NextResponse.redirect(`${siteUrl}${next}`);
       // La cookie corta de empresa/rol ya cumplio; se borra siempre.
       res.cookies.set(SIGNUP_COOKIE, "", { path: "/", maxAge: 0 });
