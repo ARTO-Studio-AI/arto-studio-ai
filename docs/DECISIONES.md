@@ -387,3 +387,12 @@ siguiente sesión.
 | **Por qué** | Que todas las páginas se vean igual y que el video, cuando existe, sea lo primero que se ve |
 | **Qué NO hacer** | No armar una página interna nueva con otro diseño (columna angosta, portada dibujada arriba, tarjetas sueltas). Si hay video, va en la cabecera, nunca abajo ni en lugar de la ficha. Sobre lima nunca letra blanca |
 | **Dónde** | Referencia: `src/app/[locale]/(marketing)/mods/revisiones/[slug]/page.tsx`. Tutoriales: `src/app/[locale]/(marketing)/tutoriales/[slug]/page.tsx` |
+
+### Home: franja «Nuevo con video» con las páginas internas más nuevas
+
+| | |
+|---|---|
+| **Quién** | Victor, 30 nov 2026: «a estas páginas se les podría dar más visibilidad porque tienen video ... que se vayan colocando las últimas versiones de páginas, mods y eso que tengan material multimedia (para hacer más vistosa la página también)». Propuesta en el hilo «261130 ASAI Mostrar videos en la página principal» |
+| **Qué se decidió** | Justo debajo del hero va un panel negro con las 3 páginas internas más nuevas que tienen video o póster vertical 9:16: tutoriales con `media` y revisiones de mods con `poster`, ordenadas por fecha (`publishedAt` o `reviewedOn`). Se alimenta sola desde `src/lib/media-feed.ts`: una página nueva con video entra primero sin tocar la home. El video arranca en silencio al pasar el cursor y no se descarga antes (`preload="none"`); en celular se ve el póster y el toque abre la página. Sale la tarjeta suelta «Lo último que revisamos» porque ya está en la franja |
+| **Qué NO hacer** | No poner autoplay al cargar la home (los MP4 pesan de 6 a 11 MB). No poner el panel en lima: la página ya es lima y se pierde. Letra blanca sobre negro, etiquetas lima con letra negra |
+| **Dónde** | `src/lib/media-feed.ts`, `src/components/MediaFeed.tsx`, `src/app/[locale]/(marketing)/page.tsx` |
