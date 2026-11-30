@@ -20,8 +20,9 @@ import BlogCover from "@/components/BlogCover";
 import { HOME_V2 } from "./home-v2-copy";
 import { PROOF_PROJECTS } from "./work/projects";
 import HomeSearch from "./HomeSearch";
-import ReviewCard from "@/components/ReviewCard";
-import { REVIEWS, REVIEW_LABELS } from "@/lib/revisiones";
+import MediaFeed from "@/components/MediaFeed";
+import { formatReviewDate } from "@/lib/revisiones";
+import { getMediaFeed, MEDIA_FEED_LABELS } from "@/lib/media-feed";
 
 /* Each vertical maps to the catalog filter on /prompts. The code stays as
  * the display label, category is the DB enum used in the query. The human
@@ -113,6 +114,8 @@ export default async function HomePage({ params }: Props) {
   const dict = getDictionary(locale);
   const t = dict.home;
   const v2 = HOME_V2[locale];
+  const mediaFeed = getMediaFeed(locale);
+  const mf = MEDIA_FEED_LABELS[locale];
   const lp = (p: string) => `/${locale}${p.startsWith("/") ? p : "/" + p}`;
 
   // Pull featured prompts + live total count + latest blog posts in
@@ -205,6 +208,33 @@ export default async function HomePage({ params }: Props) {
           labels={{ badge: v2.potd_badge, eyebrow: v2.potd_eyebrow, copy: v2.potd_copy, view: v2.potd_view }}
         />
       </section>
+
+      {/* NUEVO CON VIDEO (Victor, 30 nov 2026): justo debajo del hero, las 3 paginas internas mas
+        * nuevas que tienen video o poster vertical (tutoriales y mods revisados). Se alimenta sola
+        * desde src/lib/media-feed.ts. Reemplaza la tarjeta suelta de "Lo ultimo que revisamos".
+        * Panel negro (la pagina ya es lima): letra blanca, etiquetas lima con letra negra. */}
+      {mediaFeed.length > 0 && (
+        <section className="py-4">
+          <div className="grid gap-8 rounded-[24px] asai-dark bg-black p-6 text-white sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.3fr)] lg:items-start lg:gap-10">
+            <div className="flex flex-wrap items-end justify-between gap-4 lg:sticky lg:top-24 lg:grid lg:content-start lg:gap-6">
+              <div className="max-w-[52ch]">
+                <p className="text-eyebrow text-[var(--lime)]">{mf.eyebrow}</p>
+                <h2 className="text-h2 mt-2 text-white">{mf.h2}</h2>
+                <p className="mt-3 text-[15px] text-white">{mf.intro}</p>
+              </div>
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-white lg:grid lg:gap-2">
+                <Link href={lp("/tutoriales")} className="underline-offset-4 hover:underline">{mf.tutorials}</Link>
+                <Link href={lp("/mods")} className="underline-offset-4 hover:underline">{mf.mods}</Link>
+              </div>
+            </div>
+            <MediaFeed
+              items={mediaFeed}
+              labels={{ kind: mf.kind, play: mf.play }}
+              dates={Object.fromEntries(mediaFeed.map((m) => [m.key, formatReviewDate(m.date, locale)]))}
+            />
+          </div>
+        </section>
+      )}
 
       {/* PARA QUIEN ES (2026-11-05): justo debajo del hero. Textos de las tarjetas aprobados por
         * Victor; cada una lleva a la parte de la biblioteca que le sirve a ese publico. */}
@@ -319,19 +349,6 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      {/* LO ULTIMO QUE REVISAMOS (Victor, 17 nov 2026): la revision publica mas reciente, con
-        * enlace a /mods para ver todas. Va despues de los productos y antes de la seleccion. */}
-      {REVIEWS.length > 0 && (
-        <section className="border-t border-[var(--line)] py-16">
-          <div className="mb-8 flex items-end justify-between gap-4">
-            <SectionHead eyebrow={REVIEW_LABELS[locale].eyebrow} title={REVIEW_LABELS[locale].h2} />
-            <Link href={lp("/mods")} className="whitespace-nowrap text-sm text-[var(--ink-2)] hover:text-[var(--accent)]">
-              {locale === "es" ? "Ver todos los mods →" : "See all mods →"}
-            </Link>
-          </div>
-          <ReviewCard review={REVIEWS[0]} locale={locale} />
-        </section>
-      )}
 
       {/* FEATURED PROMPTS — live from Supabase */}
       {featured.length > 0 && (
