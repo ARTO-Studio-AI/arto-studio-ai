@@ -170,7 +170,7 @@ export default async function TutorialPage({ params }: Props) {
                 <span className="text-eyebrow text-[var(--lime)]">
                   {t.eyebrow} · {tut.code}
                 </span>
-                <span className="serif-accent text-6xl leading-none text-[var(--lime)]">{c.coverWord}</span>
+                <span className="break-words text-6xl font-extrabold leading-none tracking-tight text-[var(--lime)]">{c.coverWord}</span>
                 <span className="font-mono text-xs text-[var(--lime)]">{toolsText}</span>
               </div>
             )}
