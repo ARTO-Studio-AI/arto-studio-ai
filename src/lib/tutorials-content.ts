@@ -668,6 +668,11 @@ export const TUTORIALS: Tutorial[] = [
     level: "intermediate",
     readingMinutes: 7,
     category: "video",
+    media: {
+      src: "/brand/tutoriales/sonia-ep01.mp4",
+      poster: "/brand/tutoriales/sonia-ep01-poster.jpg",
+      caption: { es: "El Ep 01 completo, 56 s", en: "The full Ep 01, 56 s (in Spanish)" },
+    },
     copy: {
       es: {
         title: "Así lo hizo SonIA: un video con personaje digital que no se ve hecho con IA",

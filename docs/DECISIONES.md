@@ -368,3 +368,12 @@ siguiente sesión.
 | **Por qué** | Los prompts del Ep 01 no están en el catálogo y el reel promete el prompt completo gratis y sin cuenta |
 | **Qué NO hacer** | No cambiar el slug: el DM de ManyChat y el copy del reel apuntan ahí. No poner a SonIA diciendo «IA» en guiones (dice «inteligencia artificial»); en el texto del sitio sí se escribe IA |
 | **Dónde** | `src/lib/tutorials.ts` (`prompt`, `inlinePromptCount`, herramienta `higgsfield`), `src/lib/tutorials-content.ts` (T04), `src/app/[locale]/(marketing)/tutoriales/[slug]/page.tsx` |
+
+### Tutoriales con video propio: el video ilustra la página, como en mods
+
+| | |
+|---|---|
+| **Quién** | Victor, 30 nov 2026, sobre la página del prompt de SonIA: «si ya existe un video, eso es lo que debe ilustrar la página para que la gente lo pueda ver ahí. Revisa cómo está con los mods y haz exactamente lo mismo». Implementó Code en `feat/tutorial-sonia-video` |
+| **Qué se decidió** | Un tutorial con `media` (MP4 vertical 9:16 en `public/brand/tutoriales/` y su póster) muestra el video junto al título, con el mismo `<video>` de la cabecera de mods (controles, póster, borde negro, 9:16), y no muestra la portada dibujada. El póster es también la imagen para redes. Sin `media`, sigue la portada |
+| **Qué NO hacer** | No volver a poner la portada dibujada en un tutorial que ya tiene video. El video se sube comprimido a 720p (el de SonIA pesa 5.9 MB) |
+| **Dónde** | `src/lib/tutorials.ts` (`media`), `src/lib/tutorials-content.ts` (T04), `src/app/[locale]/(marketing)/tutoriales/[slug]/page.tsx` |
