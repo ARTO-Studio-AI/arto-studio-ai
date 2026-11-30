@@ -78,7 +78,7 @@
       "code": "MOD03",
       "slug": "token-weather",
       "name": "token-weather",
-      "status": "hidden",
+      "status": "published",
       "releaseDate": "2026-11-30",
       "version": "0.1.0",
       "author": "Claude Code DevRel (Anthropic)",

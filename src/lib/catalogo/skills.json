@@ -908,6 +908,58 @@
           "en": "Tested in Claude. Not yet tested in ChatGPT."
         }
       }
+    },
+    {
+      "slug": "arto-naming",
+      "status": "published",
+      "ficha": {
+        "slug": "arto-naming",
+        "order": 7,
+        "category": "estrategia-y-negocio",
+        "name": {
+          "es": "Naming",
+          "en": "Naming"
+        },
+        "tagline": {
+          "es": "Del posicionamiento a tres nombres finalistas, con sus razones y lo que falta verificar.",
+          "en": "From positioning to three finalist names, with the reasons and what is left to check."
+        },
+        "what": {
+          "es": "Le dices qué vas a nombrar, para quién, contra qué tres competidores, en qué países vive y lo que no quieres. Parte de tu posicionamiento (o escribe una hipótesis si no lo tienes), abre 4 territorios de nombre, propone 5 candidatos en cada uno y califica los 20 con una rúbrica de 6 criterios: se dice fácil, se escribe como suena, no significa algo malo en otro idioma, se distingue de tu competencia, aguanta que el negocio crezca y no choca con otro nombre conocido. Te deja 3 finalistas con su frase de apoyo, uno recomendado, y la lista para verificar dominio, redes y registro de marca en el IMPI o su equivalente. Con búsqueda web revisa dominios y redes; sin ella te da la lista para revisarlos a mano. Nunca te dice que un nombre está libre para registrarse: eso lo confirma un especialista.",
+          "en": "Tell it what you are naming, who it is for, your three competitors, the countries it will live in and what you do not want. It starts from your positioning (or writes a hypothesis if you have none), opens 4 naming territories, proposes 5 candidates in each and scores all 20 against a 6-point rubric: easy to say, spelled the way it sounds, no bad meaning in another language, distinct from your competitors, survives growth and no clash with a known name. You get 3 finalists with a supporting line, one recommended, and the checklist for domain, social handles and trademark search at IMPI or your country's office. With web search it checks domains and handles; without it, you get the list to check them by hand. It never tells you a name is free to register: a trademark specialist confirms that."
+        },
+        "you_say": {
+          "es": [
+            "Ayúdame a ponerle nombre a mi negocio",
+            "Necesito el naming para un cliente de mi agencia",
+            "Ya tengo un nombre favorito, ¿cómo sé si sirve?"
+          ],
+          "en": [
+            "Help me name my product",
+            "Naming for a new service",
+            "I have a favorite name, is it any good?"
+          ]
+        },
+        "needs": {
+          "es": [
+            "Claude o ChatGPT, con búsqueda web si quieres que revise dominios y redes",
+            "Qué vas a nombrar, para quién, tres competidores y dónde va a vivir"
+          ],
+          "en": [
+            "Claude or ChatGPT, with web search if you want it to check domains and handles",
+            "What you are naming, who it is for, three competitors and where it will live"
+          ]
+        },
+        "time": {
+          "es": "unos 10 minutos de conversación",
+          "en": "about 10 minutes of conversation"
+        },
+        "version": "1.1",
+        "chatgpt_note": {
+          "es": "Lo probamos en Claude. En ChatGPT todavía no lo probamos.",
+          "en": "Tested in Claude. Not yet tested in ChatGPT."
+        }
+      }
     }
   ]
 }
