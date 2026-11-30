@@ -44,6 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/tutoriales/${tut.slug}`,
     title: withBrand(c.title),
     description: clampDescription(c.summary),
+    ogImage: tut.media?.poster,
   });
 }
 
@@ -78,20 +79,41 @@ export default async function TutorialPage({ params }: Props) {
         {t.back}
       </Link>
 
-      <p className="text-eyebrow mt-6 text-zinc-500">
-        {tut.code} · {t.level[tut.level]} · {tut.readingMinutes} {t.minutes}
-      </p>
-      <h1 className="text-h1 mt-3">{c.title}</h1>
-      <span className="accent-rule mt-4" />
-      <p className="mt-4 text-lg text-zinc-700">{c.summary}</p>
+      <div className={tut.media ? "mt-6 grid items-center gap-8 sm:grid-cols-[minmax(0,1fr)_240px]" : ""}>
+        <div className="min-w-0">
+          <p className={`text-eyebrow text-zinc-500 ${tut.media ? "" : "mt-6"}`}>
+            {tut.code} · {t.level[tut.level]} · {tut.readingMinutes} {t.minutes}
+          </p>
+          <h1 className="text-h1 mt-3">{c.title}</h1>
+          <span className="accent-rule mt-4" />
+          <p className="mt-4 text-lg text-zinc-700">{c.summary}</p>
+        </div>
+        {/* Con video propio va el video vertical, igual que la cabecera de mods; sin video, la portada. */}
+        {tut.media && (
+          <figure className="grid justify-items-center gap-2.5">
+            <video
+              controls
+              preload="metadata"
+              playsInline
+              poster={tut.media.poster}
+              className="block aspect-[9/16] w-full max-w-[340px] rounded-[var(--radius-lg)] border-2 border-black bg-black"
+            >
+              <source src={tut.media.src} type="video/mp4" />
+            </video>
+            <figcaption className="text-center font-mono text-xs text-zinc-500">{tut.media.caption[locale]}</figcaption>
+          </figure>
+        )}
+      </div>
 
-      <TutorialCover
-        code={tut.code}
-        word={c.coverWord}
-        steps={tut.steps.length}
-        size="hero"
-        className="mt-8 rounded-[var(--radius-lg)] border border-zinc-200"
-      />
+      {!tut.media && (
+        <TutorialCover
+          code={tut.code}
+          word={c.coverWord}
+          steps={tut.steps.length}
+          size="hero"
+          className="mt-8 rounded-[var(--radius-lg)] border border-zinc-200"
+        />
+      )}
 
       <div className="mt-6 flex flex-wrap items-center gap-1.5">
         <span className="text-eyebrow mr-1 text-zinc-500">{t.tools_label}</span>

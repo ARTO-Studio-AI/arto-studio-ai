@@ -85,6 +85,10 @@ export interface Tutorial {
   category: Category;
   /* URL de YouTube o Vimeo. Sin video, no se muestra el bloque. */
   video?: string;
+  /* Video vertical 9:16 propio (archivo en public/) que sustituye la portada dibujada, igual que la
+   * cabecera de las paginas de mods (Victor, 30 nov 2026: «si ya existe un video, eso es lo que
+   * debe ilustrar la pagina»). */
+  media?: { src: string; poster: string; caption: Record<Locale, string> };
   copy: Record<Locale, TutorialCopy>;
   steps: TutorialStep[];
 }
