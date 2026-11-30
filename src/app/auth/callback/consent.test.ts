@@ -132,6 +132,37 @@ describe("callback: destino en la cookie asai_next", () => {
 
   it.each(["//evil.com", "@evil.com", "https://evil.com"])("rechaza %j", async (bad) => {
     const res = await run(`asai_next=${encodeURIComponent(bad)}`);
-    expect(res.headers.get("location")).toBe(`${SITE}/`);
+    expect(res.headers.get("location")).toBe(`${SITE}/inicio`);
+  });
+});
+
+/* D28 (30 nov 2026): el registro nuevo no tenia un destino propio (nunca fue a /welcome,
+ * que es el regreso de Stripe Checkout): iba al mismo destino por defecto que el login. Sigue
+ * igual, solo que ese destino ahora es /inicio. */
+describe("callback: registro nuevo sin next", () => {
+  beforeEach(() => {
+    state.meta = {};
+    state.provider = "email";
+    state.inserts = [];
+  });
+
+  it("magic link en espanol llega a /es/inicio", async () => {
+    state.meta = { signup_locale: "es", marketing_opt_in: "no" };
+    const res = await run();
+    expect(state.inserts.length).toBeGreaterThan(0);
+    expect(res.headers.get("location")).toBe(`${SITE}/es/inicio`);
+  });
+
+  it("Google con el idioma en asai_signup llega a /es/inicio", async () => {
+    state.provider = "google";
+    const signup = encodeURIComponent(JSON.stringify({ marketing: "no", locale: "es" }));
+    const res = await run(`asai_signup=${signup}`);
+    expect(res.headers.get("location")).toBe(`${SITE}/es/inicio`);
+  });
+
+  it("con asai_next valido el registro vuelve a esa ruta, no a /inicio", async () => {
+    state.meta = { signup_locale: "es", marketing_opt_in: "no" };
+    const res = await run(`asai_next=${encodeURIComponent("/es/pricing")}`);
+    expect(res.headers.get("location")).toBe(`${SITE}/es/pricing`);
   });
 });
