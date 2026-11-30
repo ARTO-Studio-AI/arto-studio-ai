@@ -14,8 +14,11 @@ import type { Category } from "@/types/prompt";
  *
  * Brand Positioning no tiene pagina para el usuario con sesion: solo corre en /studio, detras de
  * una API key de cliente y sin version bilingue. Se omite hasta que exista esa pagina.
- * «Lo nuevo» apunta a /learn (guias y articulos, se refresca cada 60 s). «Tutoriales» va a
- * /tutoriales (PR #115); /tutorials es su alias en ingles y redirige ahi. */
+ * «Lo nuevo» apunta a /inicio desde el 30 nov 2026 (antes a /learn): el inicio «que hay nuevo
+ * esta semana» con prompts de la semana, destacados, skills y mods recientes y el tutorial de la
+ * semana. /learn (guias y articulos) queda enlazado desde /inicio y ya no marca ningun destino
+ * como activo. «Tutoriales» va a /tutoriales (PR #115); /tutorials es su alias en ingles y
+ * redirige ahi. */
 
 export type AppNavId =
   | "new"
@@ -51,7 +54,7 @@ export const APP_NAV_GROUPS: AppNavGroup[] = [
   {
     id: "home",
     items: [
-      { id: "new", href: "/learn", match: ["/learn"] },
+      { id: "new", href: "/inicio", match: ["/inicio"] },
       { id: "favorites", href: "/favorites", match: ["/favorites"] },
       { id: "collections", href: "/collections", match: ["/collections"] },
     ],
