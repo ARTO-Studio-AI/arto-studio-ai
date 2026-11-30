@@ -1012,6 +1012,58 @@
           "en": "Tested in Claude. Not yet tested in ChatGPT."
         }
       }
+    },
+    {
+      "slug": "arto-lanzamiento-de-curso",
+      "status": "published",
+      "ficha": {
+        "slug": "arto-lanzamiento-de-curso",
+        "order": 8,
+        "category": "estrategia-y-negocio",
+        "name": {
+          "es": "Lanzamiento de Curso",
+          "en": "Course Launch"
+        },
+        "tagline": {
+          "es": "Tu curso o taller, con un plan de tres semanas que cuenta lo mismo en cada canal.",
+          "en": "Your course or workshop, with a three-week plan that says the same thing on every channel."
+        },
+        "what": {
+          "es": "Le dices de qué es tu curso, para quién, el temario, el precio, cuándo cierran las inscripciones, el cupo, el mínimo de inscritos para darlo y dónde está tu gente (correo, redes, WhatsApp). Escribe la promesa del curso, la revisa con el criterio de especificidad de ARTO y arma el calendario de tres semanas con todo escrito: la página de venta, 5 correos, 9 publicaciones y 3 mensajes de WhatsApp. Suma el plan por si no llegas al mínimo (mover la fecha, lista de espera o pasar a en línea, con su mensaje), el seguimiento a quien preguntó y no compró, la bienvenida, el recordatorio de la primera sesión, el pedido de testimonio con permiso y una tabla para contar tus inscripciones cada día. Sirve para tu propio curso o para el de un cliente de tu agencia. La urgencia sale solo de tu fecha y tu cupo reales: nunca inventa testimonios, cifras ni lugares que se acaban.",
+          "en": "Tell it what your course is about, who it is for, the syllabus, the price, when enrollment closes, the capacity, the minimum you need to run it and where your people are (email, social, WhatsApp). It writes the course promise, checks it against ARTO's specificity criterion and builds a three-week calendar with everything written: the sales page, 5 emails, 9 social posts and 3 WhatsApp messages. It adds the plan if you miss the minimum (move the date, waitlist or go online, each with its message), the follow-up for people who asked and did not buy, the welcome, the first-session reminder, a testimonial request with permission and a table to count enrollments every day. Works for your own course or for an agency client. Urgency comes only from your real deadline and capacity: it never invents testimonials, numbers or seats running out."
+        },
+        "you_say": {
+          "es": [
+            "Quiero lanzar mi curso en línea y no sé por dónde empezar",
+            "Arma el lanzamiento del taller de mi clienta",
+            "Escríbeme los correos para abrir inscripciones"
+          ],
+          "en": [
+            "Help me launch my online course",
+            "Plan the launch of my client's workshop",
+            "Write the emails to open enrollment"
+          ]
+        },
+        "needs": {
+          "es": [
+            "Claude o ChatGPT, sin herramientas extra",
+            "Tema, temario, precio, fecha de cierre y dónde está tu audiencia"
+          ],
+          "en": [
+            "Claude or ChatGPT, no extra tools",
+            "Topic, syllabus, price, enrollment deadline and where your audience is"
+          ]
+        },
+        "time": {
+          "es": "unos 10 minutos de conversación",
+          "en": "about 10 minutes of conversation"
+        },
+        "version": "1.4",
+        "chatgpt_note": {
+          "es": "Lo probamos en Claude. En ChatGPT todavía no lo probamos.",
+          "en": "Tested in Claude. Not yet tested in ChatGPT."
+        }
+      }
     }
   ]
 }
