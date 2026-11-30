@@ -21,7 +21,7 @@ En nuestra prueba en vivo, la franja salió desde el arranque con «☀ Clear 0%
 
 ## Para qué te sirve
 
-- <b>Saber cuánto te queda sin preguntar.</b> El número es el mismo que muestra la línea de estado de Claude Code: el mod se lo pide a Claude Code y no lo calcula por su cuenta.
+- <b>Saber cuánto te queda sin preguntar.</b> El número es el mismo que muestra la línea de estado de Claude Code: el mod se lo pide a Claude Code y solo lo redondea.
 - <b>Ver cómo crece.</b> La gráfica muestra los últimos 12 turnos y, si la ventana es ancha, cuánto sumó el último turno.
 - <b>Un clima por tramo.</b> El ícono y la palabra cambian según el porcentaje (los textos salen en inglés):
 
@@ -39,12 +39,16 @@ En nuestra prueba en vivo, la franja salió desde el arranque con «☀ Clear 0%
 - <b>Ocupa la franja de arriba del texto, y esa franja solo la usa un mod a la vez.</b> Con replay-theater al lado, le tapa el aviso: lo vimos en la prueba aun con la ventana ancha. Con blast-radius, en una ventana angosta, el recuadro de blast-radius se dibuja en esa misma franja y sus botones pueden no salir. Por eso el veredicto dice «sin replay-theater al lado».
 - <b>Se actualiza una vez por turno</b>, al terminar, no mientras Claude trabaja. Los turnos de subagentes no cuentan.
 - <b>La gráfica se borra</b> cada vez que empieza una sesión.
+- <b>Las barras de la gráfica son relativas</b> al turno más lleno que se muestra: enseñan cómo crece, no qué tan llena está la ventana. El dato absoluto es el porcentaje.
+- <b>No coincide con el aviso de contexto de Claude Code.</b> Ese aviso cuenta contra el punto de compactación automática, que llega antes que la ventana completa. En la prueba del autor la franja decía 81 % cuando el aviso decía 90 %.
+- <b>Puede que no se vea en la pestaña Code de la app.</b> Lo probamos en el panel de Terminal; el README del autor dice que la franja se dibuja solo en la terminal.
 - <b>En una ventana angosta</b> la gráfica y el aumento del último turno no salen (se necesitan 60 columnas), y en nuestra prueba el texto se partió en dos líneas. Es cosmético.
 
 ## Qué necesitas antes de empezar
 
 - <b>Una Mac.</b> Lo probamos en vivo en Mac, con Claude Code 2.1.308.
 - <b>La app de escritorio de Claude con Claude Code 2.1.287 o más.</b> La app traía 2.1.308 en nuestra revisión. La instalación la hace Claude desde una sesión de Claude Code. En nuestra revisión, el <code>claude</code> de la Terminal estaba en 2.1.77 y no cargaba los mods.
+- <b>Trabajar en una terminal</b>, como el panel de Terminal de la app. En la pestaña Code no lo comprobamos.
 - <b>No tener replay-theater instalado</b>, y no combinarlo con blast-radius si trabajas en una ventana angosta.
 
 ## Instalación desde Claude Code
@@ -55,7 +59,7 @@ No vas a escribir comandos. Le vas a pasar a Claude un mensaje con los pasos exa
 
 Descárgalo desde el botón de esta página. Queda en tu carpeta Descargas como un archivo <code>.zip</code> (o, si usas Safari, ya como una carpeta <code>asai-mods-token-weather</code>). No tienes que abrirlo: Claude lo hace.
 
-Adentro vienen tres cosas: el código del mod tal como lo publicó el autor, la lista de huellas para comprobar que nadie cambió el código, y el archivo que registra el paquete en Claude Code.
+Adentro vienen tres cosas: el código del mod tal como lo publicó el autor, la lista de huellas para comprobar que nadie cambió el código, y el archivo que registra el paquete en Claude Code. La lista de huellas es la del release completo de ASAI y trae líneas de otros mods que no vienen en este paquete; el paso 3 revisa solo las 9 de token-weather.
 
 ### Paso 2 · Abre una sesión de Claude Code en la app
 
@@ -109,9 +113,9 @@ Cierra la app de Claude por completo (Cmd + Q, no solo la ventana) y vuelve a ab
 
 ## Cómo saber que ya funciona
 
-Abre una sesión nueva de Claude Code. Arriba del cuadro de texto debe verse la franja, por ejemplo «☀ Clear 0% of context». Antes de la primera respuesta marca 0 %, porque todavía no hay nada que medir; después de cada turno se actualiza.
+Abre Claude Code en una terminal (nuestra prueba fue en el panel de Terminal de la app). Arriba del cuadro de texto debe verse la franja, por ejemplo «☀ Clear 0% of context». Antes de la primera respuesta marca 0 %, porque todavía no hay nada que medir; después de cada turno se actualiza.
 
-<b>Con honestidad:</b> nuestra prueba en vivo fue en el panel de Terminal de la app. No comprobamos cómo se ve en la pestaña Code de la app, y el README del autor dice que esa franja se dibuja en la terminal.
+<b>Con honestidad:</b> nuestra prueba en vivo fue en el panel de Terminal de la app. En la pestaña Code de la app no lo comprobamos, y el README del autor dice que esa franja se dibuja solo en la terminal: si trabajas solo en esa pestaña, puede que no la veas.
 
 ## Cómo apagarlo o quitarlo
 
@@ -147,7 +151,7 @@ Un mod corre código en tu computadora, dentro de tus sesiones de Claude. Por es
 
 <b>Qué revisamos, en concreto:</b>
 
-- Leímos línea a línea el código de una <b>versión exacta</b> (el commit <code>569c528</code>, una foto fija del código en GitHub). Son 123 líneas, sin dependencias de terceros ni scripts de instalación.
+- Leímos línea a línea el código de una <b>versión exacta</b> (el commit <code>569c528</code>, una foto fija del código en GitHub). Son 122 líneas, sin dependencias de terceros ni scripts de instalación.
 - Lo único que lee es el uso de la sesión (<code>$.session.usage</code>, lo mismo que muestra la línea de estado) y lo único que hace es dibujar la franja (<code>$.ui</code>). Sin red, sin procesos, sin archivos y sin variables de entorno. Las lecturas se quedan en memoria y nada sale de tu equipo.
 - El validador de Claude Code (<code>claude plugin validate</code>, versión 2.1.308) aprobó el mod. Su único aviso es que no trae ícono, sin efecto en seguridad.
 - Lo probamos en vivo en Mac, en el panel de Terminal de la app.

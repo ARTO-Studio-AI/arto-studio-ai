@@ -21,7 +21,7 @@ In our live test, the band showed from the start with "☀ Clear 0% of context 0
 
 ## What it does for you
 
-- <b>Know how much room is left without asking.</b> The number is the same one Claude Code's status line shows: the mod asks Claude Code for it and does not work it out on its own.
+- <b>Know how much room is left without asking.</b> The number is the same one Claude Code's status line shows: the mod asks Claude Code for it and only rounds it.
 - <b>See how it grows.</b> The chart shows the last 12 turns and, if the window is wide, how much the last turn added.
 - <b>A forecast per range.</b> The icon and the word change with the percentage:
 
@@ -39,12 +39,16 @@ In our live test, the band showed from the start with "☀ Clear 0% of context 0
 - <b>It takes the band above the prompt, and only one mod can use that band at a time.</b> With replay-theater next to it, it covers replay-theater's notice: we saw it in the test even with a wide window. With blast-radius, in a narrow window, the blast-radius box is drawn in that same band and its buttons may not show. That's why the verdict says "without replay-theater next to it".
 - <b>It updates once per turn</b>, at the end, not while Claude works. Subagent turns don't count.
 - <b>The chart is cleared</b> every time a session starts.
+- <b>The chart bars are relative</b> to the fullest turn shown: they show how it grows, not how full the window is. The absolute figure is the percentage.
+- <b>It does not match Claude Code's context warning.</b> That warning counts against the auto-compaction point, which comes before the full window. In the author's test the band read 81% when the warning read 90%.
+- <b>It may not show in the app's Code tab.</b> We tested it in the Terminal panel; the author's README says the band is drawn only in the terminal.
 - <b>In a narrow window</b> the chart and the last turn's increase don't show (they need 60 columns), and in our test the text wrapped onto two lines. It's cosmetic.
 
 ## What you need before you start
 
 - <b>A Mac.</b> We tested it live on a Mac, with Claude Code 2.1.308.
 - <b>The Claude desktop app with Claude Code 2.1.287 or later.</b> The app shipped 2.1.308 during our review. Claude does the installation from a Claude Code session. In our review, the Terminal's <code>claude</code> was on 2.1.77 and did not load mods.
+- <b>Working in a terminal</b>, such as the app's Terminal panel. We did not check the Code tab.
 - <b>Not having replay-theater installed</b>, and not combining it with blast-radius if you work in a narrow window.
 
 ## Installation from Claude Code
@@ -55,7 +59,7 @@ You won't type commands. You'll give Claude a message with the exact steps; Clau
 
 Download it with the button on this page. It lands in your Downloads folder as a <code>.zip</code> file (or, if you use Safari, already as an <code>asai-mods-token-weather</code> folder). You don't need to open it: Claude does.
 
-Inside there are three things: the mod's code exactly as the author published it, the checksum list to confirm nobody changed the code, and the file that registers the package with Claude Code.
+Inside there are three things: the mod's code exactly as the author published it, the checksum list to confirm nobody changed the code, and the file that registers the package with Claude Code. The checksum list is the one from ASAI's full release and has lines for other mods that are not in this package; step 3 checks only the 9 token-weather lines.
 
 ### Step 2 · Open a Claude Code session in the app
 
@@ -109,9 +113,9 @@ Quit the Claude app completely (Cmd + Q, not just the window) and open it again.
 
 ## How to know it works
 
-Open a new Claude Code session. Above the prompt you should see the band, for example "☀ Clear 0% of context". Before the first response it reads 0%, because there is nothing to measure yet; after each turn it updates.
+Open Claude Code in a terminal (our test ran in the app's Terminal panel). Above the prompt you should see the band, for example "☀ Clear 0% of context". Before the first response it reads 0%, because there is nothing to measure yet; after each turn it updates.
 
-<b>To be honest:</b> our live test ran in the app's Terminal panel. We did not check how it looks in the app's Code tab, and the author's README says that band is drawn in the terminal.
+<b>To be honest:</b> our live test ran in the app's Terminal panel. We did not check the app's Code tab, and the author's README says that band is drawn only in the terminal: if you only work in that tab, you may not see it.
 
 ## How to turn it off or remove it
 
@@ -147,7 +151,7 @@ A mod runs code on your computer, inside your Claude sessions. That's why we don
 
 <b>What we checked, specifically:</b>
 
-- We read the code of an <b>exact version</b> line by line (commit <code>569c528</code>, a fixed snapshot of the code on GitHub). It is 123 lines, with no third-party dependencies or install scripts.
+- We read the code of an <b>exact version</b> line by line (commit <code>569c528</code>, a fixed snapshot of the code on GitHub). It is 122 lines, with no third-party dependencies or install scripts.
 - The only thing it reads is the session's usage (<code>$.session.usage</code>, the same figures the status line shows) and the only thing it does is draw the band (<code>$.ui</code>). No network, no processes, no files and no environment variables. The readings stay in memory and nothing leaves your machine.
 - Claude Code's validator (<code>claude plugin validate</code>, version 2.1.308) passed the mod. Its only warning is that it has no icon, with no effect on security.
 - We tested it live on a Mac, in the app's Terminal panel.
