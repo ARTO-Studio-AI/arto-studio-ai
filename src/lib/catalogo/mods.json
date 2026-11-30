@@ -73,6 +73,43 @@
         "bytes": 31755,
         "sha256": "10faf87d8aec4b48457dd476216b29212542348da40bb638daeb2fe4e3060bd4"
       }
+    },
+    {
+      "code": "MOD03",
+      "slug": "token-weather",
+      "name": "token-weather",
+      "status": "hidden",
+      "releaseDate": "2026-11-30",
+      "version": "0.1.0",
+      "author": "Claude Code DevRel (Anthropic)",
+      "license": "Apache-2.0",
+      "copy": {
+        "es": {
+          "tagline": "Arriba del cuadro de texto, un pronóstico del clima de qué tan llena va tu conversación con Claude.",
+          "what": "Después de cada turno dibuja una línea con un ícono de clima, el porcentaje de la ventana de contexto que llevas, los tokens usados y una gráfica de los últimos 12 turnos. Instalas la copia que revisamos, sin cambios. Revisado, listo, sin replay-theater al lado.",
+          "checked": [
+            "Código leído completo en una versión fija, con huellas SHA-256",
+            "Qué lee y qué sale de tu equipo",
+            "Prueba en vivo en Claude Code",
+            "Guía de instalación en español"
+          ]
+        },
+        "en": {
+          "tagline": "Above the prompt, a weather forecast of how full your conversation with Claude is.",
+          "what": "After each turn it draws one line with a weather icon, the share of the context window you have used, the tokens used and a chart of the last 12 turns. You install the copy we reviewed, unchanged. Reviewed, ready, without replay-theater next to it.",
+          "checked": [
+            "Full code read at a pinned version, with SHA-256 checksums",
+            "What it reads and what leaves your machine",
+            "Live test in Claude Code",
+            "Installation guide in Spanish and English"
+          ]
+        }
+      },
+      "package": {
+        "file": "token-weather.zip",
+        "bytes": 150022,
+        "sha256": "8e1a6fa9522dbd70ee3fab17be836c884d3643a7cba0264ea23d9554847c7b97"
+      }
     }
   ]
 }
