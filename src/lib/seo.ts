@@ -157,7 +157,8 @@ export type SeoPageKey =
   | "account"
   | "collections"
   | "collection"
-  | "favorites";
+  | "favorites"
+  | "inicio";
 
 interface SeoCopy {
   title: string;
@@ -414,6 +415,16 @@ export const PAGE_SEO: Record<SeoPageKey, SeoPage> = {
     copy: {
       en: { title: "Favorites · ARTO Studio AI", description: "Prompts you marked as favorite." },
       es: { title: "Favoritos · ARTO Studio AI", description: "Los prompts que marcaste como favoritos." },
+    },
+  },
+  /* Inicio con sesion «que hay nuevo esta semana» (D28, 2026-11-30). Pagina de usuario: noindex y
+   * fuera del sitemap. */
+  inicio: {
+    path: "/inicio",
+    noIndex: true,
+    copy: {
+      en: { title: "What's new · ARTO Studio AI", description: "New prompts this week, featured picks, recent skills and mods, and the tutorial of the week." },
+      es: { title: "Lo nuevo · ARTO Studio AI", description: "Los prompts nuevos de la semana, los destacados, los skills y mods recientes y el tutorial de la semana." },
     },
   },
 };

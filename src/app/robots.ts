@@ -3,7 +3,7 @@ import { siteUrl } from "@/lib/seo";
 import { LOCALES } from "@/i18n/config";
 
 const SITE_URL = siteUrl();
-const PRIVATE = ["/account", "/studio", "/welcome", "/favorites", "/collections"];
+const PRIVATE = ["/account", "/studio", "/welcome", "/favorites", "/collections", "/inicio"];
 
 export default function robots(): MetadataRoute.Robots {
   return {

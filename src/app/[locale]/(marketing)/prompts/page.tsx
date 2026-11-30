@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getSubject, getUsed, isUnlimitedTier } from "@/lib/prompt-limit";
 import PromptQuota from "@/components/PromptQuota";
 import ProUnlockBanner from "@/components/ProUnlockBanner";
-import LockIcon from "@/components/LockIcon";
+import PromptCard from "@/components/PromptCard";
 import { getProPromptCount } from "@/lib/pro-count";
 import { isAdminEmailAsync } from "@/lib/auth";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -18,7 +18,6 @@ import {
   DIFFICULTY_STYLES,
   TIER_STYLES,
   VERTICALS,
-  aiGroupOf,
   type AiGroup,
   type Category,
   type Difficulty,
@@ -36,8 +35,6 @@ import type { Metadata } from "next";
 import { localeOf, pageMetadata } from "@/lib/seo";
 import SmartSearch from "./SmartSearch";
 import KeywordSearch from "./KeywordSearch";
-import DifficultyChip from "@/components/DifficultyChip";
-import { Badge } from "@/components/ui";
 
 const CATEGORIES: Category[] = [
   "branding","graphic_design","copywriting","photography","video","ux_ui","illustration","marketing","music","architecture","fashion","creative_productivity",
@@ -267,52 +264,17 @@ export default async function CatalogPage({ params, searchParams }: Props) {
         <p className="mt-12 text-[var(--ink-2)]">{dict.no_match}</p>
       ) : (
         <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {prompts.map((p) => {
-            const title = lang === "es" ? p.title_es : p.title_en;
-            const cat = CATEGORY_STYLES[p.category];
-            const tier = TIER_STYLES[p.tier];
-            const aiGroup = aiGroupOf(p.ai_model);
-            const aiInfo = AI_GROUPS[aiGroup];
-            // Tarjeta Pro con candado para visitantes y Free: se ve y se abre la ficha (vista previa).
-            const locked = p.tier !== "free" && !viewerUnlimited;
-            return (
-              <li key={p.id}>
-                <Link
-                  href={`/${locale}/prompts/${p.id}`}
-                  className="group relative block h-full overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-white p-4 transition hover:-translate-y-0.5 hover:border-black hover:shadow-[var(--shadow-md)]"
-                  title={locked ? proDict.card_locked_title : undefined}
-                  data-locked={locked ? "true" : undefined}
-                >
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono text-[var(--ink-2)]">{p.id}</span>
-                    <div className="flex items-center gap-1.5">
-                      {p.is_featured && <span title="Editor's pick" className="text-[var(--accent)]" aria-label="Featured">★</span>}
-                      <Badge tone={p.tier === "free" ? "tier" : "inverse"} dot={locked ? false : undefined}>
-                        {locked && <LockIcon className="h-2.5 w-2.5" />}
-                        {tier.label}
-                      </Badge>
-                    </div>
-                  </div>
-                  <h3 className="mt-2 line-clamp-2 font-medium">{title}</h3>
-                  <div className="mt-3 flex flex-wrap gap-1.5 text-[11px]">
-                    <span className={`rounded-full ${cat.chip} px-2 py-0.5 font-medium`}>
-                      {labelCategory(p.category)}
-                    </span>
-                    <DifficultyChip level={p.difficulty} label={labelDifficulty(p.difficulty)} />
-                    <span className={`rounded-full ${aiInfo.chip} px-2 py-0.5`}>
-                      {labelAiGroup(aiGroup)}
-                    </span>
-                  </div>
-                  {locked && (
-                    <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-2)] group-hover:text-[var(--accent)]">
-                      <LockIcon className="h-3 w-3" />
-                      {proDict.card_locked}
-                    </p>
-                  )}
-                </Link>
-              </li>
-            );
-          })}
+          {prompts.map((p) => (
+            <li key={p.id}>
+              <PromptCard
+                prompt={p}
+                locale={locale}
+                locked={p.tier !== "free" && !viewerUnlimited}
+                lockedTitle={proDict.card_locked_title}
+                lockedLabel={proDict.card_locked}
+              />
+            </li>
+          ))}
         </ul>
       )}
 

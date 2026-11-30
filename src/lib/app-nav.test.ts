@@ -59,9 +59,9 @@ describe("activeNavId", () => {
     expect(activeNavId("/es/account", "es")).toBe("account");
   });
 
-  it("separa Lo nuevo (/learn) de Tutoriales (/tutoriales y su alias /tutorials)", () => {
-    expect(activeNavId("/es/learn", "es")).toBe("new");
-    expect(activeNavId("/es/learn/branding", "es")).toBe("new");
+  it("separa Lo nuevo (/inicio) de Tutoriales (/tutoriales y su alias /tutorials)", () => {
+    expect(activeNavId("/es/inicio", "es")).toBe("new");
+    expect(activeNavId("/en/inicio/", "en")).toBe("new");
     expect(activeNavId("/es/tutoriales", "es")).toBe("tutorials");
     expect(activeNavId("/en/tutoriales/claude-code", "en")).toBe("tutorials");
     expect(activeNavId("/en/tutorials", "en")).toBe("tutorials");
@@ -72,6 +72,15 @@ describe("activeNavId", () => {
     const withMatch = allNavItems().filter((i) => i.match.length > 0).map((i) => i.href.split(/[?#]/)[0]);
     expect(new Set(withMatch).size).toBe(withMatch.length);
     expect(hrefs.length).toBeGreaterThan(0);
+  });
+
+  it("Lo nuevo lleva a /inicio (30 nov 2026) y /learn ya no marca ningun destino", () => {
+    const item = allNavItems().find((i) => i.id === "new")!;
+    expect(item.href).toBe("/inicio");
+    expect(localeHref("es", item.href)).toBe("/es/inicio");
+    expect(activeNavId("/es/learn", "es")).toBeNull();
+    expect(activeNavId("/es/learn/branding", "es")).toBeNull();
+    expect(activeNavId("/es/iniciox", "es")).toBeNull();
   });
 
   it("no marca nada en rutas fuera del menu", () => {
