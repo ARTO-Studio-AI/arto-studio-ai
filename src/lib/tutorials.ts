@@ -190,6 +190,14 @@ export const TUTORIALS_UI: Record<
     copy: string;
     copied: string;
     video_h2: string;
+    home: string;
+    facts_title: string;
+    fact_code: string;
+    fact_level: string;
+    fact_time: string;
+    fact_steps: string;
+    cta_steps: string;
+    cta_library: string;
     tools_label: string;
     closing_h2: string;
     free_h3: string;
@@ -227,6 +235,14 @@ export const TUTORIALS_UI: Record<
     prompt_label: "Prompt para copiar",
     copy: "Copiar",
     copied: "Copiado ✓",
+    home: "Inicio",
+    facts_title: "Ficha rápida",
+    fact_code: "Tutorial",
+    fact_level: "Nivel",
+    fact_time: "Lectura",
+    fact_steps: "Pasos",
+    cta_steps: "Ver los pasos",
+    cta_library: "Biblioteca de prompts",
     video_h2: "Video",
     tools_label: "Herramientas",
     closing_h2: "Ahora te toca",
@@ -264,6 +280,14 @@ export const TUTORIALS_UI: Record<
     prompt_label: "Prompt to copy",
     copy: "Copy",
     copied: "Copied ✓",
+    home: "Home",
+    facts_title: "Quick facts",
+    fact_code: "Tutorial",
+    fact_level: "Level",
+    fact_time: "Reading",
+    fact_steps: "Steps",
+    cta_steps: "See the steps",
+    cta_library: "Prompt library",
     video_h2: "Video",
     tools_label: "Tools",
     closing_h2: "Your turn",
