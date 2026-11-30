@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T10:04:13.020Z",
+  "generatedAt": "2026-11-30T12:49:05.152Z",
   "demos": {
     "arto-edit-cortes": {
       "mp4": true,
@@ -130,6 +130,10 @@
     "arto-naming": {
       "bytes": 14440,
       "sha256": "da5deba1f1e0e521b0317b411b13fc424995fe574acd8b5466ee55182d84ffd7"
+    },
+    "arto-landing-que-vende": {
+      "bytes": 17265,
+      "sha256": "b001ee44f67c7d9a7400bbe35730aba713634f090dea297d27263713575351c1"
     },
     "arto-edit-bundle-1": {
       "bytes": 2566629,

@@ -960,6 +960,58 @@
           "en": "Tested in Claude. Not yet tested in ChatGPT."
         }
       }
+    },
+    {
+      "slug": "arto-landing-que-vende",
+      "status": "published",
+      "ficha": {
+        "slug": "arto-landing-que-vende",
+        "order": 9,
+        "category": "estrategia-y-negocio",
+        "name": {
+          "es": "Landing que Vende",
+          "en": "Landing that Sells"
+        },
+        "tagline": {
+          "es": "El texto de tu landing, escrito desde lo que hace hoy tu cliente y la prueba que sí tienes.",
+          "en": "Your landing page copy, written from what your customer does today and the proof you actually have."
+        },
+        "what": {
+          "es": "Le dices qué vendes, a quién, contra qué compites o qué hace hoy tu cliente en lugar de comprarte, la prueba que tienes, el precio y qué quieres que haga quien llega. Te entrega la página completa en 6 a 8 secciones (500 a 800 palabras), tres titulares con el plan para probarlos (y qué hacer si te llegan pocas visitas), de 5 a 7 objeciones con su respuesta, los textos de botones y formulario, una prueba de 5 segundos para que se la enseñes a tres personas y la lista de la prueba que te falta, con cómo conseguir cada una. Si ya tienes landing, la pegas y la califica sección por sección antes de reescribirla. Sirve para tu negocio o para un cliente de tu agencia, con los supuestos para validar con él. Nunca inventa clientes, cifras ni testimonios: lo que falta queda marcado entre corchetes.",
+          "en": "Tell it what you sell, who to, who you compete with or what your customer does today instead of buying from you, the proof you have, the price and what you want visitors to do. You get the full page in 6 to 8 sections (500 to 800 words), three headlines with a plan to test them (and what to do if you get little traffic), 5 to 7 objections with answers, button and form copy, a 5-second test to show three people and the list of missing proof, with how to get each piece. If you already have a landing page, paste it and it grades each section before rewriting it. Works for your own business or for an agency client, with the assumptions to check with them. It never invents customers, numbers or testimonials: what is missing stays marked in brackets."
+        },
+        "you_say": {
+          "es": [
+            "Escríbeme la landing de mi servicio",
+            "Reescribe mi landing, no está vendiendo",
+            "Necesito la landing de un cliente de mi agencia"
+          ],
+          "en": [
+            "Write my landing page copy",
+            "Rewrite my landing page",
+            "Landing page copy for an agency client"
+          ]
+        },
+        "needs": {
+          "es": [
+            "Claude o ChatGPT, no necesita herramientas",
+            "Qué vendes, a quién, contra qué compites, tu prueba, tu precio y la acción que quieres"
+          ],
+          "en": [
+            "Claude or ChatGPT, no tools needed",
+            "What you sell, who to, what you compete with, your proof, your price and the action you want"
+          ]
+        },
+        "time": {
+          "es": "unos 10 minutos de conversación",
+          "en": "about 10 minutes of conversation"
+        },
+        "version": "1.3",
+        "chatgpt_note": {
+          "es": "Lo probamos en Claude. En ChatGPT todavía no lo probamos.",
+          "en": "Tested in Claude. Not yet tested in ChatGPT."
+        }
+      }
     }
   ]
 }
