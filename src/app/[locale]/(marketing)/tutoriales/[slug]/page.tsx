@@ -5,6 +5,7 @@ import TutorialCover from "@/components/TutorialCover";
 import TrackOnMount from "@/components/analytics/TrackOnMount";
 import TrackedLink from "@/components/analytics/TrackedLink";
 import { Badge, Button, Card } from "@/components/ui";
+import CopyButton from "../../prompts/[id]/CopyButton";
 import { LOCALES, isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { buildMetadata, clampDescription, localeOf, withBrand } from "@/lib/seo";
@@ -134,6 +135,7 @@ export default async function TutorialPage({ params }: Props) {
         </ul>
       </section>
 
+      {promptIds.length > 0 && (
       <Card className="mt-10" padding="md">
         <h2 className="text-eyebrow text-zinc-500">{t.prompts_h2}</h2>
         <ul className="mt-3 divide-y divide-zinc-100">
@@ -155,6 +157,7 @@ export default async function TutorialPage({ params }: Props) {
           ))}
         </ul>
       </Card>
+      )}
 
       <section className="mt-14">
         <h2 className="text-xl font-bold tracking-tight">{t.steps_h2}</h2>
@@ -183,6 +186,18 @@ export default async function TutorialPage({ params }: Props) {
                     {tierBadge(step.promptId)}
                     <span className="w-full text-xs font-medium text-zinc-500 sm:w-auto">{t.open_prompt}</span>
                   </TrackedLink>
+                )}
+
+                {step.prompt && (
+                  <div className="mt-4 overflow-hidden rounded-[var(--radius-md)] bg-zinc-900">
+                    <div className="flex items-center justify-between gap-3 border-b border-zinc-700 px-4 py-2.5">
+                      <span className="text-eyebrow text-zinc-400">{t.prompt_label}</span>
+                      <CopyButton text={step.prompt} labelCopy={t.copy} labelCopied={t.copied} />
+                    </div>
+                    <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-words px-4 py-3 font-mono text-xs leading-relaxed text-zinc-100">
+                      {step.prompt}
+                    </pre>
+                  </div>
                 )}
 
                 {s.data && s.data.length > 0 && (

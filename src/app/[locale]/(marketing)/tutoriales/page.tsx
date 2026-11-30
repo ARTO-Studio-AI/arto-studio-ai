@@ -13,6 +13,7 @@ import {
   isTutorialTool,
   toolsInUse,
   tutorialPromptIds,
+  inlinePromptCount,
 } from "@/lib/tutorials";
 
 /* Indice de tutoriales (2026-11-05, D28). El filtro por herramienta son enlaces con ?tool=,
@@ -78,7 +79,7 @@ export default async function TutorialsIndex({ params, searchParams }: Props) {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((tut) => {
             const c = tut.copy[locale];
-            const promptCount = tutorialPromptIds(tut).length;
+            const promptCount = tutorialPromptIds(tut).length + inlinePromptCount(tut);
             return (
               <Card key={tut.slug} href={lp(`/tutoriales/${tut.slug}`)} padding="none" className="group overflow-hidden">
                 <div className="flex h-full flex-col">

@@ -358,3 +358,13 @@ siguiente sesión.
 | **Por qué** | Quien tiene cuenta necesita un lugar que cambie cada semana sin que nadie lo edite a mano |
 | **Qué NO hacer** | No escribir listas a mano en la página. Si la semana trae menos de 6 prompts, se completa con los más recientes y el título cambia a «Lo más reciente de la biblioteca»: no volver a decir «esta semana» en ese caso. Los skills no tienen fecha: «recientes» son los últimos del archivo (`recentSkills`). Los prompts se leen con la llave pública y cache de una hora; no pasar esa consulta a service role ni quitar la cache. La página es noindex, está en `robots.ts` y no va al sitemap. No cambiar el destino por defecto del login sin decisión de Victor: es auth (fuera del auto-fix) y lo audita Fable |
 | **Dónde** | `src/app/[locale]/(marketing)/inicio/page.tsx`, `src/lib/inicio.ts` (lógica pura con pruebas), `src/lib/inicio-server.ts`, `src/components/PromptCard.tsx` (tarjeta compartida con /prompts), `src/lib/app-nav.ts`, `src/i18n/dictionaries.ts` (`inicio`). Destino después del login: `src/lib/post-login.ts` (`defaultAfterLogin`), usado en `src/app/auth/callback/route.ts` y `src/app/[locale]/(marketing)/login/page.tsx` |
+
+### Tutorial T04 «Así lo hizo SonIA»: los prompts van escritos en la página
+
+| | |
+|---|---|
+| **Quién** | Victor, 30 nov 2026, en el hilo de producción del Ep 01 de SonIA: «Ármalo tú y deja todo listo para cerrar este hilo». El reel del Ep 01 sale el vie 4 dic 12:00 CDMX con el llamado «Comenta SONIA y te mando por DM el enlace directo al prompt completo, gratis… No necesitas cuenta para abrirlo». Implementó Code en `feat/tutorial-sonia-ep01` |
+| **Qué se decidió** | El enlace del DM de ManyChat «SONIA» lleva a `/es/tutoriales/asi-lo-hizo-sonia-ep-01`, abierto sin cuenta. Los pasos pueden traer `prompt` (texto completo con botón de copiar, en inglés porque así lo leen mejor los modelos). Un tutorial cumple el mínimo de 3 prompts sumando los del catálogo y los escritos en la página. Se agrega la herramienta «Higgsfield» al filtro |
+| **Por qué** | Los prompts del Ep 01 no están en el catálogo y el reel promete el prompt completo gratis y sin cuenta |
+| **Qué NO hacer** | No cambiar el slug: el DM de ManyChat y el copy del reel apuntan ahí. No poner a SonIA diciendo «IA» en guiones (dice «inteligencia artificial»); en el texto del sitio sí se escribe IA |
+| **Dónde** | `src/lib/tutorials.ts` (`prompt`, `inlinePromptCount`, herramienta `higgsfield`), `src/lib/tutorials-content.ts` (T04), `src/app/[locale]/(marketing)/tutoriales/[slug]/page.tsx` |
