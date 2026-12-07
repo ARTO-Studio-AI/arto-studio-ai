@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T17:04:28.891Z",
+  "generatedAt": "2026-12-07T16:23:53.680Z",
   "demos": {
     "arto-edit-cortes": {
       "mp4": true,
@@ -138,6 +138,10 @@
     "arto-lanzamiento-de-curso": {
       "bytes": 19600,
       "sha256": "e18a2caf1c2e15dc808c652546ab465f2073f075163e0668cff63bb5216e5bcd"
+    },
+    "arto-marca-personal": {
+      "bytes": 10688,
+      "sha256": "6fd0b172860034e1a75a620299ebccbe7dd72fa1056740a6247b7e1fad7634ce"
     },
     "arto-edit-bundle-1": {
       "bytes": 2566629,

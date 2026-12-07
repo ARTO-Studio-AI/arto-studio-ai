@@ -1064,6 +1064,58 @@
           "en": "Tested in Claude. Not yet tested in ChatGPT."
         }
       }
+    },
+    {
+      "slug": "arto-marca-personal",
+      "status": "hidden",
+      "ficha": {
+        "slug": "arto-marca-personal",
+        "order": 12,
+        "category": "estrategia-y-negocio",
+        "name": {
+          "es": "Marca Personal",
+          "en": "Personal Brand"
+        },
+        "tagline": {
+          "es": "Tu marca personal empieza por a quién no atiendes. La bio, los colores y tus primeras publicaciones salen de ahí.",
+          "en": "Your personal brand starts with who you do not serve. Your bio, colors and first posts come from there."
+        },
+        "what": {
+          "es": "Para quien vende su propio servicio con su nombre: consultora, fotógrafo, coach, diseñadora. Le dices qué haces y para quién, tres trabajos que te enorgullecen, a quién no quieres atender, con quién compites y qué perfiles admiras. Te entrega tu posicionamiento en una frase de menos de 40 palabras, tu metáfora «la X de Y», la tabla de lo que no eres, tu voz en tres rasgos, las bios para las redes donde estás (Instagram, LinkedIn o WhatsApp Business) con sus límites contados, la comparación de tu bio con la de quienes compiten contigo, un sistema visual mínimo (2 colores y 2 tipografías gratuitas, más reglas para tu foto) y tus 6 publicaciones de presentación. Si ya tienes perfil, pegas tu bio y tres publicaciones y te da el antes y después. Sirve para ti o para un cliente de tu agencia. Nunca inventa clientes, logros ni cifras: lo que falta queda marcado entre corchetes.",
+          "en": "For people who sell their own service under their own name: consultants, photographers, coaches, designers. Tell it what you do and for whom, three projects you are proud of, who you do not want to serve, who you compete with and which profiles you admire. You get your positioning in one sentence under 40 words, your «the X of Y» metaphor, a table of what you are not, your voice in three traits, bios for the networks you use (Instagram, LinkedIn or WhatsApp Business) with their limits counted, a side-by-side of your bio against your competitors', a minimal visual system (2 colors and 2 free typefaces, plus rules for your photo) and your first 6 introduction posts. If you already have a profile, paste your bio and three posts for a before and after. Works for you or for an agency client. It never invents clients, achievements or numbers: what is missing stays in brackets."
+        },
+        "you_say": {
+          "es": [
+            "Ayúdame con mi marca personal",
+            "Revisa mi bio, siento que no dice nada",
+            "Marca personal para una clienta de mi agencia"
+          ],
+          "en": [
+            "Help me build my personal brand",
+            "Rewrite my bio, it says nothing",
+            "Personal brand for an agency client"
+          ]
+        },
+        "needs": {
+          "es": [
+            "Claude, no necesita herramientas. La versión para ChatGPT todavía no está lista",
+            "Qué haces y para quién, tres trabajos, a quién no atiendes y la bio de dos o tres personas con las que compites"
+          ],
+          "en": [
+            "Claude, no tools needed. The ChatGPT version is not ready yet",
+            "What you do and for whom, three projects, who you do not serve and the bios of two or three people you compete with"
+          ]
+        },
+        "time": {
+          "es": "unos 10 minutos de conversación",
+          "en": "about 10 minutes of conversation"
+        },
+        "version": "1.3",
+        "chatgpt_note": {
+          "es": "Lo probamos en Claude. En ChatGPT todavía no lo probamos.",
+          "en": "Tested in Claude. Not yet tested in ChatGPT."
+        }
+      }
     }
   ]
 }
