@@ -22,6 +22,7 @@ import { PROOF_PROJECTS } from "./work/projects";
 import HomeSearch from "./HomeSearch";
 import MediaFeed from "@/components/MediaFeed";
 import { formatReviewDate } from "@/lib/revisiones";
+import VerticalArt from "@/components/VerticalArt";
 import { getMediaFeed, MEDIA_FEED_LABELS } from "@/lib/media-feed";
 
 /* Each vertical maps to the catalog filter on /prompts. The code stays as
@@ -386,13 +387,18 @@ export default async function HomePage({ params }: Props) {
             <Link
               key={v.code}
               href={lp(`/prompts?category=${v.category}`)}
-              className="flex items-center justify-between rounded-[var(--radius-md)] border border-[var(--line)] bg-white px-4 py-3 transition hover:border-black hover:shadow-[var(--shadow-sm)]"
+              className="flex flex-col overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-white transition hover:border-black hover:shadow-[var(--shadow-sm)]"
             >
-              <div>
-                <p className="font-mono text-[11px] font-medium text-[var(--ink-2)]">{v.code}</p>
-                <p className="text-sm font-medium text-black">{t.verticals_labels[v.category]}</p>
+              <div className="flex h-[84px] items-center justify-center border-b border-[var(--line)] bg-[var(--lime-hover)] sm:h-[100px]">
+                <VerticalArt category={v.category} className="h-[56px] w-auto sm:h-[68px]" />
               </div>
-              <p className="font-mono text-xs text-[var(--ink-2)]">{v.count}</p>
+              <div className="flex flex-1 items-center justify-between gap-2 px-4 py-3">
+                <div>
+                  <p className="font-mono text-[11px] font-medium text-[var(--ink-2)]">{v.code}</p>
+                  <p className="text-sm font-medium text-black">{t.verticals_labels[v.category]}</p>
+                </div>
+                <p className="font-mono text-xs text-[var(--ink-2)]">{v.count}+</p>
+              </div>
             </Link>
           ))}
         </div>

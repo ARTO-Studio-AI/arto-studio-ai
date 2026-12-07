@@ -11,6 +11,12 @@ explica la divergencia, ya se analizó y hay una persona detrás.
 **se agrega la fila en el mismo PR**. Una decisión que solo vive en el chat se pierde en la
 siguiente sesión.
 
+**Dos series, una numeración (nota del 2026-12-07).** Las decisiones viven en este archivo y en la base
+📌 ASAI Decisiones de Notion (https://app.notion.com/p/7e218c0aa02f416d916a060ac1fc281c). D20 a D29 de Notion
+(por ejemplo D23, los dos públicos; D24, el Pack de fundadores) solo están allá. Antes de crear una decisión
+nueva se busca la siguiente clave libre **en las dos**. Ojo: este archivo usó D20 y D21 para la paleta índigo
+y la marca v2.0, que en Notion son otras decisiones; al citarlas, di «D21 del repo» o «D21 de Notion».
+
 ---
 
 ## 1 · Sistema de trabajo (relaunch del 2026-09-10)
@@ -396,3 +402,13 @@ siguiente sesión.
 | **Qué se decidió** | Justo debajo del hero va un panel negro con las 3 páginas internas más nuevas que tienen video o póster vertical 9:16: tutoriales con `media` y revisiones de mods con `poster`, ordenadas por fecha (`publishedAt` o `reviewedOn`). Se alimenta sola desde `src/lib/media-feed.ts`: una página nueva con video entra primero sin tocar la home. El video arranca en silencio al pasar el cursor y no se descarga antes (`preload="none"`); en celular se ve el póster y el toque abre la página. Sale la tarjeta suelta «Lo último que revisamos» porque ya está en la franja |
 | **Qué NO hacer** | No poner autoplay al cargar la home (los MP4 pesan de 6 a 11 MB). No poner el panel en lima: la página ya es lima y se pierde. Letra blanca sobre negro, etiquetas lima con letra negra |
 | **Dónde** | `src/lib/media-feed.ts`, `src/components/MediaFeed.tsx`, `src/app/[locale]/(marketing)/page.tsx` |
+
+### Portadas del catálogo: un dibujo SVG por vertical
+
+| | |
+|---|---|
+| **Quién** | Plan de D28, aprobado por Victor el 23 oct 2026 (fila P1 de Tasks «Portadas en las tarjetas del catálogo»). Implementó Code el 7 dic 2026 en `feat/portadas-catalogo` |
+| **Qué se decidió** | Cada una de las 12 verticales tiene su propio dibujo de formas planas (el estilo aprobado el 2026-10-10 para el blog), en negro, blanco y un acento azul sobre lima. Lo llevan las tarjetas de /prompts y de /inicio, y la cuadrícula de verticales de la home. El código del prompt y el plan van sobre la portada |
+| **Por qué** | Que se reconozca la vertical sin leer el chip, sin gastar en imágenes y sin descargar nada: son SVG en línea de menos de 2 KB |
+| **Qué NO hacer** | No cambiar estos dibujos por fotos o imágenes generadas sin decisión de Victor. No usar rosa en los dibujos: es solo marcatexto. No poner texto dentro del SVG: es decorativo (`aria-hidden`) y el nombre de la vertical ya va en el chip |
+| **Dónde** | `src/components/VerticalArt.tsx`, `src/components/PromptCard.tsx`, `src/app/[locale]/(marketing)/page.tsx` |
