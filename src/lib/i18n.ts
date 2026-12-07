@@ -7,6 +7,7 @@ type Dict = {
   ai_tool: string;
   difficulty: string;
   tier: string;
+  filters: string;
   clear_filters: string;
   no_match: string;
   previous: string;
@@ -59,6 +60,7 @@ const en: Dict = {
   ai_tool: "AI tool",
   difficulty: "Difficulty",
   tier: "Tier",
+  filters: "Filters",
   clear_filters: "Clear filters",
   no_match: "No prompts match these filters.",
   previous: "← Previous",
@@ -111,6 +113,7 @@ const es: Dict = {
   ai_tool: "Herramienta AI",
   difficulty: "Dificultad",
   tier: "Plan",
+  filters: "Filtros",
   clear_filters: "Limpiar filtros",
   no_match: "Ningún prompt coincide con estos filtros.",
   previous: "← Anterior",

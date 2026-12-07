@@ -148,38 +148,10 @@ export default async function CatalogPage({ params, searchParams }: Props) {
   const labelAiGroup = (g: AiGroup): string =>
     lang === "es" ? AI_GROUP_LABEL_ES[g] ?? AI_GROUPS[g].label : AI_GROUPS[g].label;
 
-  return (
-    <div className="mx-auto max-w-6xl px-6 py-12">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-h1">{dict.catalog}</h1>
-          <p className="mt-1 font-mono text-sm text-[var(--ink-2)]">
-            {total.toLocaleString()} {total === 1 ? "prompt" : "prompts"} · {dict.page_label(page, totalPages || 1)}
-          </p>
-        </div>
-        {quotaUsed !== null && <PromptQuota locale={locale} used={quotaUsed} />}
-        {!signedIn && (
-          <Link
-            href={`/${locale}/login?next=${encodeURIComponent(`/${locale}/prompts`)}`}
-            className="inline-flex items-center gap-2 rounded-full border border-black/30 bg-white px-3 py-1.5 text-xs font-medium text-black transition hover:border-black"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-            {locale === "es" ? "Crea tu cuenta gratis para abrir los prompts" : "Create your free account to open the prompts"}
-          </Link>
-        )}
-      </div>
-
-      {!viewerUnlimited && (
-        <ProUnlockBanner locale={locale} count={proCount} placement="catalog" className="mt-6" />
-      )}
-
-      <div className="mt-6">
-        <KeywordSearch lang={lang} q={q} filters={activeFilters} resultsCount={total} />
-      </div>
-
-      <div className="mt-4"><SmartSearch lang={lang} /></div>
-
-      <div className="mt-4 space-y-3 rounded-[var(--radius-lg)] border border-[var(--line)] bg-white p-4 text-sm">
+  const activeCount = Object.keys(activeFilters).length;
+  // Mismas filas en celular (plegadas) y en escritorio (a la vista).
+  const filterRows = (
+    <>
         <div className="flex flex-wrap items-center gap-2">
           <span className="w-24 shrink-0 text-[var(--ink-2)]">{dict.category}</span>
           {CATEGORIES.map((v) => {
@@ -258,6 +230,53 @@ export default async function CatalogPage({ params, searchParams }: Props) {
             </Link>
           </div>
         )}
+    </>
+  );
+
+  return (
+    <div className="mx-auto max-w-6xl px-6 py-12">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-h1">{dict.catalog}</h1>
+          <p className="mt-1 font-mono text-sm text-[var(--ink-2)]">
+            {total.toLocaleString()} {total === 1 ? "prompt" : "prompts"} · {dict.page_label(page, totalPages || 1)}
+          </p>
+        </div>
+        {quotaUsed !== null && <PromptQuota locale={locale} used={quotaUsed} />}
+        {!signedIn && (
+          <Link
+            href={`/${locale}/login?next=${encodeURIComponent(`/${locale}/prompts`)}`}
+            className="inline-flex items-center gap-2 rounded-full border border-black/30 bg-white px-3 py-1.5 text-xs font-medium text-black transition hover:border-black"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+            {locale === "es" ? "Crea tu cuenta gratis para abrir los prompts" : "Create your free account to open the prompts"}
+          </Link>
+        )}
+      </div>
+
+      {!viewerUnlimited && (
+        <ProUnlockBanner locale={locale} count={proCount} placement="catalog" className="mt-6" />
+      )}
+
+      <div className="mt-6">
+        <KeywordSearch lang={lang} q={q} filters={activeFilters} resultsCount={total} />
+      </div>
+
+      <div className="mt-4"><SmartSearch lang={lang} /></div>
+
+      {/* En celular los filtros van plegados: abiertos empujaban la primera tarjeta a unos 1,700 px. */}
+      <details className="group mt-4 rounded-[var(--radius-lg)] border border-[var(--line)] bg-white text-sm sm:hidden">
+        <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 font-medium [&::-webkit-details-marker]:hidden">
+          <span>
+            {dict.filters}
+            {activeCount > 0 && <span className="ml-2 rounded-full bg-black px-2 py-0.5 text-xs text-white">{activeCount}</span>}
+          </span>
+          <span aria-hidden="true" className="transition group-open:rotate-180">↓</span>
+        </summary>
+        <div className="space-y-3 border-t border-[var(--line)] p-4">{filterRows}</div>
+      </details>
+      <div className="mt-4 hidden space-y-3 rounded-[var(--radius-lg)] border border-[var(--line)] bg-white p-4 text-sm sm:block">
+        {filterRows}
       </div>
 
       {prompts.length === 0 ? (

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getFeaturedPrompts } from "@/lib/supabase/queries";
 import { getHomeFigures } from "@/lib/home-figures-server";
 import { VERTICAL_COUNT, formatPromptCount, type HomeTool } from "@/lib/home-figures";
-import { EDIT_SKILLS, packageAvailable } from "@/lib/edit-bundle/catalog";
+import { getCatalog } from "@/lib/catalogo/efectivo";
 import { getRecentBlogPosts, type RecentBlogPost } from "@/lib/learn-pages";
 import { CATEGORY_STYLES, VERTICALS as CATEGORY_LABELS, type Prompt } from "@/types/prompt";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -22,6 +22,7 @@ import { PROOF_PROJECTS } from "./work/projects";
 import HomeSearch from "./HomeSearch";
 import MediaFeed from "@/components/MediaFeed";
 import { formatReviewDate } from "@/lib/revisiones";
+import VerticalArt from "@/components/VerticalArt";
 import { getMediaFeed, MEDIA_FEED_LABELS } from "@/lib/media-feed";
 
 /* Each vertical maps to the catalog filter on /prompts. The code stays as
@@ -144,9 +145,10 @@ export default async function HomePage({ params }: Props) {
   const withCount = (s: string) => s.replace(/\{n\}/g, promptsTotal);
 
   /* Franja de cifras (2026-11-05): nada escrito a mano que envejezca. Prompts de la base,
-   * verticales del catalogo de tipos, skills con paquete descargable en el repo. El «15+» es
+   * verticales del catalogo de tipos, skills publicados del catalogo efectivo (hasta el
+   * 7 dic 2026 contaba solo los 9 del Edit Bundle). El «15+» es
    * la cifra que el sitio ya usa para los anos de ARTO (seo.ts, dictionaries.ts). */
-  const skillsAvailable = EDIT_SKILLS.filter((s) => packageAvailable(s.slug)).length;
+  const skillsAvailable = (await getCatalog()).publicSkills().filter((s) => s.status === "published").length;
   const figures = [
     { value: promptsTotal, label: v2.fig_prompts },
     { value: String(VERTICAL_COUNT), label: v2.fig_verticals },
@@ -386,13 +388,18 @@ export default async function HomePage({ params }: Props) {
             <Link
               key={v.code}
               href={lp(`/prompts?category=${v.category}`)}
-              className="flex items-center justify-between rounded-[var(--radius-md)] border border-[var(--line)] bg-white px-4 py-3 transition hover:border-black hover:shadow-[var(--shadow-sm)]"
+              className="flex flex-col overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-white transition hover:border-black hover:shadow-[var(--shadow-sm)]"
             >
-              <div>
-                <p className="font-mono text-[11px] font-medium text-[var(--ink-2)]">{v.code}</p>
-                <p className="text-sm font-medium text-black">{t.verticals_labels[v.category]}</p>
+              <div className="flex h-[84px] items-center justify-center border-b border-[var(--line)] bg-[var(--lime-hover)] sm:h-[100px]">
+                <VerticalArt category={v.category} className="h-[56px] w-auto sm:h-[68px]" />
               </div>
-              <p className="font-mono text-xs text-[var(--ink-2)]">{v.count}</p>
+              <div className="flex flex-1 items-center justify-between gap-2 px-4 py-3">
+                <div>
+                  <p className="font-mono text-[11px] font-medium text-[var(--ink-2)]">{v.code}</p>
+                  <p className="text-sm font-medium text-black">{t.verticals_labels[v.category]}</p>
+                </div>
+                <p className="font-mono text-xs text-[var(--ink-2)]">{v.count}+</p>
+              </div>
             </Link>
           ))}
         </div>
