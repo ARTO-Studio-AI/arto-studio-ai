@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getFeaturedPrompts } from "@/lib/supabase/queries";
 import { getHomeFigures } from "@/lib/home-figures-server";
 import { VERTICAL_COUNT, formatPromptCount, type HomeTool } from "@/lib/home-figures";
-import { EDIT_SKILLS, packageAvailable } from "@/lib/edit-bundle/catalog";
+import { getCatalog } from "@/lib/catalogo/efectivo";
 import { getRecentBlogPosts, type RecentBlogPost } from "@/lib/learn-pages";
 import { CATEGORY_STYLES, VERTICALS as CATEGORY_LABELS, type Prompt } from "@/types/prompt";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -145,9 +145,10 @@ export default async function HomePage({ params }: Props) {
   const withCount = (s: string) => s.replace(/\{n\}/g, promptsTotal);
 
   /* Franja de cifras (2026-11-05): nada escrito a mano que envejezca. Prompts de la base,
-   * verticales del catalogo de tipos, skills con paquete descargable en el repo. El «15+» es
+   * verticales del catalogo de tipos, skills publicados del catalogo efectivo (hasta el
+   * 7 dic 2026 contaba solo los 9 del Edit Bundle). El «15+» es
    * la cifra que el sitio ya usa para los anos de ARTO (seo.ts, dictionaries.ts). */
-  const skillsAvailable = EDIT_SKILLS.filter((s) => packageAvailable(s.slug)).length;
+  const skillsAvailable = (await getCatalog()).publicSkills().filter((s) => s.status === "published").length;
   const figures = [
     { value: promptsTotal, label: v2.fig_prompts },
     { value: String(VERTICAL_COUNT), label: v2.fig_verticals },
