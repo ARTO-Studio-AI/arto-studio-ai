@@ -48,7 +48,9 @@ export async function listPrompts(filters: PromptFilters = {}, page = 1) {
 
   const from = (page - 1) * PER_PAGE;
   const to = from + PER_PAGE - 1;
-  q = q.order("id", { ascending: true }).range(from, to);
+  /* Lo mas nuevo primero (7 dic 2026). Por id, la primera pagina eran 24 prompts de Arquitectura
+   * seguidos; por fecha se mezclan las verticales. El id desempata para que la paginacion no salte. */
+  q = q.order("created_at", { ascending: false }).order("id", { ascending: false }).range(from, to);
 
   const { data, count, error } = await q;
   if (error) throw new Error(error.message);

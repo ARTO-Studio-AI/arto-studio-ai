@@ -409,6 +409,7 @@ y la marca v2.0, que en Notion son otras decisiones; al citarlas, di «D21 del r
 |---|---|
 | **Quién** | Plan de D28, aprobado por Victor el 23 oct 2026 (fila P1 de Tasks «Portadas en las tarjetas del catálogo»). Implementó Code el 7 dic 2026 en `feat/portadas-catalogo` |
 | **Qué se decidió** | Cada una de las 12 verticales tiene su propio dibujo de formas planas (el estilo aprobado el 2026-10-10 para el blog), en negro, blanco y un acento azul sobre lima. Lo llevan las tarjetas de /prompts y de /inicio, y la cuadrícula de verticales de la home. El código del prompt y el plan van sobre la portada |
+| **Orden de /prompts** | Sin búsqueda, lo más nuevo primero (`created_at`, desempata `id`). Antes iba por `id` y la primera página eran 24 prompts de Arquitectura |
 | **Por qué** | Que se reconozca la vertical sin leer el chip, sin gastar en imágenes y sin descargar nada: son SVG en línea de menos de 2 KB |
 | **Qué NO hacer** | No cambiar estos dibujos por fotos o imágenes generadas sin decisión de Victor. No usar rosa en los dibujos: es solo marcatexto. No poner texto dentro del SVG: es decorativo (`aria-hidden`) y el nombre de la vertical ya va en el chip |
 | **Dónde** | `src/components/VerticalArt.tsx`, `src/components/PromptCard.tsx`, `src/app/[locale]/(marketing)/page.tsx` |
