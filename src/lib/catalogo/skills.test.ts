@@ -71,10 +71,11 @@ describe("catalogo real", () => {
     ]);
     // Los 9 del Edit Bundle llevan su lámina del carrusel ASAI06 como segunda imagen (11 nov 2026).
     for (const slug of EB_SLUGS) expect(real.ejemplosOf(slug)).toEqual([`/skills/demos/${slug}-ejemplo-1.jpg`]);
-    // Sin video: poster y una imagen de ejemplo cada uno (Victor, 11 nov 2026).
+    // Regla 16 completa (9 dic 2026): video corto, poster y dos imagenes de ejemplo cada uno.
+    // Antes, 11 nov 2026, solo poster y una imagen (pedido de Victor: imagen para los que no tenian nada).
     for (const slug of ["arto-arranque-negocio-local", "arto-cotizacion-creativa"]) {
-      expect(real.demoOf(slug)).toEqual({ video: null, poster: `/skills/demos/${slug}.jpg` });
-      expect(real.ejemplosOf(slug)).toEqual([`/skills/demos/${slug}-ejemplo-1.jpg`]);
+      expect(real.demoOf(slug)).toEqual({ video: `/skills/demos/${slug}.mp4`, poster: `/skills/demos/${slug}.jpg` });
+      expect(real.ejemplosOf(slug)).toEqual([`/skills/demos/${slug}-ejemplo-1.jpg`, `/skills/demos/${slug}-ejemplo-2.jpg`]);
     }
   });
 });

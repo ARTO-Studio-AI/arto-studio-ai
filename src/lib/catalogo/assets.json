@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T16:23:53.680Z",
+  "generatedAt": "2026-12-09T16:16:49.658Z",
   "demos": {
     "arto-edit-cortes": {
       "mp4": true,
@@ -47,14 +47,14 @@
       "ejemplos": 1
     },
     "arto-arranque-negocio-local": {
-      "mp4": false,
+      "mp4": true,
       "jpg": true,
-      "ejemplos": 1
+      "ejemplos": 2
     },
     "arto-cotizacion-creativa": {
-      "mp4": false,
+      "mp4": true,
       "jpg": true,
-      "ejemplos": 1
+      "ejemplos": 2
     },
     "arto-anima": {
       "mp4": true,
