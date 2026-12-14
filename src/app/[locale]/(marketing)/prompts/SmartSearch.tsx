@@ -20,15 +20,16 @@ interface SearchResult {
   lang: Lang;
 }
 
+// Ejemplos para los dos publicos de D23: solopreneurs de servicios y agencias creativas chicas (14 dic 2026).
 const EXAMPLES_EN = [
-  "I'm launching a craft beer brand and need naming + visual identity",
-  "I'm directing a 30-second product video and need shot list + script ideas",
-  "I need landing page copy for a B2B SaaS",
+  "I'm a freelance photographer and want to raise my prices in January without losing clients",
+  "We're a small creative agency and want a one-hour month-end close: invoices and hours",
+  "I'm opening a laundromat and need a name, colors and a storefront sign",
 ];
 const EXAMPLES_ES = [
-  "Estoy lanzando una marca de cerveza artesanal y necesito naming + identidad visual",
-  "Voy a dirigir un video de producto de 30 segundos y necesito shot list + ideas de guion",
-  "Necesito copy para una landing de SaaS B2B",
+  "Soy fotógrafa independiente y quiero subir mis precios en enero sin perder clientes",
+  "Tenemos una agencia creativa chica y queremos un cierre de mes de una hora: cobranza y horas",
+  "Voy a abrir una lavandería y necesito nombre, colores y letrero",
 ];
 
 // Render **bold** segments inside the explanation text.
