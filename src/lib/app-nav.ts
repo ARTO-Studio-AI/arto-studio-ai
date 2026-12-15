@@ -24,6 +24,7 @@ export type AppNavId =
   | "new"
   | "favorites"
   | "collections"
+  | "requests"
   | "smart_search"
   | "roast"
   | "ai_tools"
@@ -57,6 +58,8 @@ export const APP_NAV_GROUPS: AppNavGroup[] = [
       { id: "new", href: "/inicio", match: ["/inicio"] },
       { id: "favorites", href: "/favorites", match: ["/favorites"] },
       { id: "collections", href: "/collections", match: ["/collections"] },
+      /* Peticiones Pro (15 dic 2026): la pagina decide si muestra el formulario o la invitacion a Pro. */
+      { id: "requests", href: "/peticiones", match: ["/peticiones"] },
     ],
   },
   {
