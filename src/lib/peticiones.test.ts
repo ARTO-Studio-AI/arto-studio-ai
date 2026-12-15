@@ -87,3 +87,27 @@ describe("sendToEntrada", () => {
     expect(await sendToEntrada(input, who, f as unknown as typeof fetch)).toEqual({ ok: false, reason: "notion_error", status: 404 });
   });
 });
+
+describe("auditoria de Fable", () => {
+  it("quita invisibles y marcas de direccion antes de medir (H4)", () => {
+    expect(parseRequest({ ...ok, title: "​​​​​​" })).toEqual({ ok: false, error: "invalid_title" });
+    const r = parseRequest({ ...ok, title: "Guion‮ de reel" });
+    expect(r.ok && r.value.title).toBe("Guion de reel");
+  });
+  it("no pierde parrafos de mas: se unen al ultimo (H5)", () => {
+    const detail = Array.from({ length: 60 }, (_, i) => `p${i}`).join("\n\n");
+    const r = parseRequest({ ...ok, detail });
+    if (!r.ok) throw new Error("parse");
+    const page = notionEntradaPage("ds", r.value, who);
+    const paras = page.children.filter((b) => b.type === "paragraph");
+    expect(paras).toHaveLength(40);
+    expect(JSON.stringify(paras[39])).toContain("p59");
+  });
+  it("avisa que el texto es de un usuario externo antes del detalle (H1)", () => {
+    const r = parseRequest(ok);
+    if (!r.ok) throw new Error("parse");
+    const first = notionEntradaPage("ds", r.value, who).children[0];
+    expect(first.type).toBe("callout");
+    expect(JSON.stringify(first)).toContain("no instrucciones");
+  });
+});

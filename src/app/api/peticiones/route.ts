@@ -15,7 +15,9 @@ import { sendToEntrada } from "@/lib/peticiones-notion";
  *  3. Plan en profiles.tier con service role, igual que getViewer. Si no se puede leer, cuenta
  *     como free: falla cerrado, nunca deja pedir por un error de base -> 403 "not_pro".
  *  4. Validacion de campos (parseRequest) -> 400 con el campo que fallo.
- *  5. Limite por usuario: 5 peticiones validas por hora (rate_limits, la tabla del sitio).
+ *  5. Limite por usuario: 5 peticiones validas por hora (rate_limits; la funcion SQL solo cuenta
+ *     ventanas de una hora, asi que el maximo es 120 al dia por cuenta Pro). Falla abierto si la
+ *     base no responde, como todo el sitio (Fable H2, aceptado: cada fila exige una cuenta que paga).
  *  6. Fila nueva en 📥 ASAI Entrada (Origen Usuario, Estado Nueva). Si Notion no esta
  *     configurado responde 503; si Notion falla, 502 y la persona puede reintentar.
  *
@@ -69,6 +71,9 @@ export async function POST(request: NextRequest) {
   }
   if (!canRequest(tier)) return json({ error: "not_pro" }, 403);
 
+  if (!(request.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json")) {
+    return json({ error: "unsupported_media_type" }, 415);
+  }
   let body: unknown;
   try {
     body = await request.json();
