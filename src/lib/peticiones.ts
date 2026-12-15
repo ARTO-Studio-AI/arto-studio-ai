@@ -48,11 +48,11 @@ export type RequestError = "invalid_kind" | "invalid_title" | "invalid_detail" |
 /* Quita caracteres de control (deja salto de linea y tabulador) y espacios de las orillas. */
 /* Invisibles y marcas de direccion: con ellos un titulo vacio pasa el minimo o se disfraza en
  * Notion (auditoria de Fable, H4). */
-const INVISIBLE = /[\u0085\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u2064\u2066-\u2069\ufeff]/g;
+const INVISIBLE = /[\u0080-\u009f\u00ad\u034f\u061c\u17b4\u17b5\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\u2800\u3164\ufe00-\ufe0f\uffa0\ufeff\u{E0000}-\u{E007F}]/gu;
 
 function clean(raw: unknown, multiline: boolean): string {
   if (typeof raw !== "string") return "";
-  const noCtrl = raw.replace(INVISIBLE, "").replace(multiline ? /[\u0000-\u0008\u000b-\u001f\u007f]/g : /[\u0000-\u001f\u007f]/g, multiline ? "" : " ");
+  const noCtrl = raw.replace(/[\u2028\u2029]/g, "\n").replace(INVISIBLE, "").replace(multiline ? /[\u0000-\u0008\u000b-\u001f\u007f]/g : /[\u0000-\u001f\u007f]/g, multiline ? "" : " ");
   return noCtrl.replace(/\r\n?/g, "\n").trim();
 }
 

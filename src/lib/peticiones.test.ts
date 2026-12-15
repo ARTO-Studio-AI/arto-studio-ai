@@ -90,8 +90,8 @@ describe("sendToEntrada", () => {
 
 describe("auditoria de Fable", () => {
   it("quita invisibles y marcas de direccion antes de medir (H4)", () => {
-    expect(parseRequest({ ...ok, title: "​​​​​​" })).toEqual({ ok: false, error: "invalid_title" });
-    const r = parseRequest({ ...ok, title: "Guion‮ de reel" });
+    expect(parseRequest({ ...ok, title: "\u200b\u3164\u2800\u180e\u{E0041}\u{E0042}\u0080" })).toEqual({ ok: false, error: "invalid_title" });
+    const r = parseRequest({ ...ok, title: "Guion\u202e de reel\u{E0049}" });
     expect(r.ok && r.value.title).toBe("Guion de reel");
   });
   it("no pierde parrafos de mas: se unen al ultimo (H5)", () => {
