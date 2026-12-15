@@ -19,7 +19,7 @@ export async function generateMetadata({
 }
 
 const CONTACT = "contact@artogroup.com";
-const UPDATED = { es: "5 de noviembre de 2026", en: "November 5, 2026" };
+const UPDATED = { es: "15 de diciembre de 2026", en: "December 15, 2026" };
 
 type Cookie = { name: string; purpose: string; duration: string; kind: string };
 
@@ -61,6 +61,7 @@ const PROVIDERS: Record<"es" | "en", Provider[]> = {
     { name: "Anthropic", what: "Escribe las recomendaciones de la búsqueda y el análisis del Brand Roast. Recibe el texto de tu búsqueda o, en el roast, el nombre, industria, tamaño, sitio y descripción de la marca, más el texto público que leemos de ese sitio." },
     { name: "OpenAI", what: "Convierte el texto de tu búsqueda en un vector para encontrar los prompts más parecidos." },
     { name: "Google", what: "Si eliges iniciar sesión con Google, nos comparte tu nombre, correo y foto. Y, solo si aceptas la analítica en el aviso de cookies, Google Analytics mide visitas y páginas vistas con un identificador seudónimo (un número aleatorio, no tu nombre ni tu correo); tenemos apagadas sus funciones de publicidad y Google Signals." },
+    { name: "Notion", what: "Si tienes plan Pro o superior y mandas una petición en /peticiones, guardamos en Notion lo que escribiste, tu correo, tu plan, tu número de usuario y el idioma de la página, para que el equipo la revise y te conteste. Solo entra ahí lo que mandas en ese formulario." },
     { name: "Stripe", what: "Procesa los pagos si contratas un plan. Nosotros solo guardamos tu id de cliente y el estado de la suscripción, nunca tu tarjeta." },
     { name: "Meta", what: "Solo si eliges «Aceptar todo» en el aviso de cookies, el pixel de Meta registra las páginas que ves, si haces el Brand Roast (industria y calificación), si dejas tu correo para recibir el reporte y si creas una cuenta. Esos mismos eventos también los mandamos a Meta desde nuestro servidor, con tu dirección IP, tu navegador y las cookies _fbp y _fbc. Cuando ya nos diste tu correo (al pedir el reporte o al crear la cuenta), va también cifrado: un código irreversible, nunca el correo en claro. Al crear una cuenta mandamos además un código irreversible de tu número de usuario y si entraste con Google o con correo. Nunca mandamos el nombre de la marca ni lo que escribes. Meta lo cruza con tu cuenta de Instagram o Facebook, si tienes una, y lo usa para medir nuestros anuncios y mostrarlos a personas parecidas. En las páginas de un roast compartido no se manda nada." },
   ],
@@ -72,6 +73,7 @@ const PROVIDERS: Record<"es" | "en", Provider[]> = {
     { name: "Anthropic", what: "Writes the search recommendations and the Brand Roast analysis. Receives your search text or, in the roast, the brand's name, industry, size, website and description, plus the public text we read from that website." },
     { name: "OpenAI", what: "Turns your search text into a vector to find the closest prompts." },
     { name: "Google", what: "If you choose to sign in with Google, it shares your name, email and photo with us. And, only if you accept analytics in the cookie notice, Google Analytics measures visits and page views with a pseudonymous identifier (a random number, not your name or email); its advertising features and Google Signals are turned off." },
+    { name: "Notion", what: "If you have a Pro plan or higher and send a request on /peticiones, we store what you wrote, your email, your plan, your user ID and the page language in Notion, so the team can review it and reply. Only what you send through that form goes there." },
     { name: "Stripe", what: "Processes payments if you buy a plan. We only keep your customer id and subscription status, never your card." },
     { name: "Meta", what: "Only if you choose \"Accept all\" in the cookie notice, the Meta pixel records the pages you see, whether you run the Brand Roast (industry and score), whether you leave your email to get the report and whether you create an account. We also send those same events to Meta from our server, with your IP address, your browser and the _fbp and _fbc cookies. Once you have given us your email (to get the report or to create an account), it goes too, hashed: an irreversible code, never the email itself. When you create an account we also send an irreversible code of your user ID and whether you signed up with Google or with email. We never send the brand name or anything you type. Meta matches it with your Instagram or Facebook account, if you have one, and uses it to measure our ads and show them to similar people. Nothing is sent on shared roast pages." },
   ],
@@ -239,8 +241,8 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
         <h2>{es ? "Cuánto tiempo los guardamos" : "How long we keep it"}</h2>
         <p>
           {es
-            ? "Tu cuenta y lo que guardas en ella se conservan mientras la cuenta exista. El texto de tus búsquedas se borra a los 12 meses. Si pides borrarla, eliminamos tus datos personales en un plazo de 30 días, salvo lo que la ley nos obligue a conservar (por ejemplo, registros de pago). Si te das de baja de la lista de correo, guardamos tu correo marcado como baja para no volver a escribirte."
-            : "Your account and what you save in it are kept while the account exists. Your search text is deleted after 12 months. If you ask us to delete it, we remove your personal data within 30 days, except what the law requires us to keep (for example, payment records). If you unsubscribe from the mailing list, we keep your email marked as unsubscribed so we don't write to you again."}
+            ? "Tu cuenta y lo que guardas en ella se conservan mientras la cuenta exista. El texto de tus búsquedas se borra a los 12 meses. Si pides borrarla, eliminamos tus datos personales en un plazo de 30 días, también las peticiones que mandaste, salvo lo que la ley nos obligue a conservar (por ejemplo, registros de pago). Si te das de baja de la lista de correo, guardamos tu correo marcado como baja para no volver a escribirte."
+            : "Your account and what you save in it are kept while the account exists. Your search text is deleted after 12 months. If you ask us to delete it, we remove your personal data within 30 days, including the requests you sent, except what the law requires us to keep (for example, payment records). If you unsubscribe from the mailing list, we keep your email marked as unsubscribed so we don't write to you again."}
         </p>
 
         <h2>{es ? "Tus derechos" : "Your rights"}</h2>
