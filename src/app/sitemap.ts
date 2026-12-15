@@ -48,6 +48,8 @@ const marketingPaths = (publishedSkills: readonly string[], modPages: readonly s
   // Revisiones publicas que viven en creative (19 nov 2026, REA).
   ...REVIEWS.filter((r) => getReviewPage(r.slug)).map((r) => ({ path: r.href, changeFrequency: "monthly" as ChangeFreq, priority: 0.6 })),
   { path: "/agents", changeFrequency: "monthly" as ChangeFreq, priority: 0.7 },
+  // Peticiones Pro (15 dic 2026): la pagina es publica; el formulario solo sale con Pro.
+  { path: "/peticiones", changeFrequency: "monthly" as ChangeFreq, priority: 0.5 },
   { path: "/work", changeFrequency: "monthly" as ChangeFreq, priority: 0.7 },
   { path: "/prompts", changeFrequency: "daily" as ChangeFreq, priority: 0.9 },
   { path: "/learn", changeFrequency: "weekly" as ChangeFreq, priority: 0.8 },

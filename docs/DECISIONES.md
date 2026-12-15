@@ -413,3 +413,14 @@ y la marca v2.0, que en Notion son otras decisiones; al citarlas, di «D21 del r
 | **Por qué** | Que se reconozca la vertical sin leer el chip, sin gastar en imágenes y sin descargar nada: son SVG en línea de menos de 2 KB |
 | **Qué NO hacer** | No cambiar estos dibujos por fotos o imágenes generadas sin decisión de Victor. No usar rosa en los dibujos: es solo marcatexto. No poner texto dentro del SVG: es decorativo (`aria-hidden`) y el nombre de la vertical ya va en el chip |
 | **Dónde** | `src/components/VerticalArt.tsx`, `src/components/PromptCard.tsx`, `src/app/[locale]/(marketing)/page.tsx` |
+
+### Peticiones Pro: solo Pro y planes superiores, y cada petición entra a 📥 ASAI Entrada
+
+| | |
+|---|---|
+| **Quién** | Victor, 15 dic 2026, al saber que el sitio no tenía dónde pedir prompts ni servicios: «la idea es que estas peticiones solamente pueden ser para la gente que está en el programa de Pro». Implementó Code en `feat/peticiones-pro`; auditoría de Fable en el PR |
+| **Qué se decidió** | `/peticiones` usa la plantilla de páginas internas. Sin sesión pide entrar; con plan Free muestra la invitación a subir a Pro; con `pro`, `skills`, `agents` o `enterprise` muestra el formulario (tipo, nombre corto, detalle, herramienta). `/api/peticiones` revisa otra vez sesión y plan en el servidor (falla cerrado), valida, limita a 5 por usuario por hora y crea una fila en 📥 ASAI Entrada con Origen «Usuario» y Estado «Nueva». El correo y el plan salen de la sesión, nunca del cuerpo. Entra a la barra lateral como «Peticiones» |
+| **Por qué** | Las peticiones son un beneficio de Pro y un dato de qué falta en el catálogo. Entrada ya tiene la regla de revisar el lunes y contestar en siete días, que es lo que la página promete |
+| **Qué NO hacer** | No abrir el formulario a Free ni a visitantes sin sesión. No confiar en el plan que mande el navegador. No mandar correos automáticos de confirmación sin decisión aparte (es área de email). No guardar el token de Notion en el repo: vive en Vercel como `NOTION_TOKEN` |
+| **Configuración** | `NOTION_TOKEN` (integración interna del workspace de ARTO conectada a la base 📥 ASAI Entrada) y, opcional, `NOTION_ENTRADA_DATA_SOURCE_ID`. Sin token la ruta responde 503 y la página avisa que el buzón no está abierto |
+| **Dónde** | `src/app/[locale]/(marketing)/peticiones/`, `src/app/api/peticiones/route.ts`, `src/lib/peticiones.ts`, `src/lib/peticiones-notion.ts`, `src/lib/peticiones-copy.ts`, `src/lib/app-nav.ts` |
