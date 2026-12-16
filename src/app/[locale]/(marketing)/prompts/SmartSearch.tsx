@@ -257,6 +257,17 @@ export default function SmartSearch({ lang = "en" }: { lang?: Lang }) {
               })}
             </ul>
           )}
+          {/* Puente a /peticiones (16 dic 2026): Pro pide lo que falta; Free ve ahi la invitacion a Pro. */}
+          <p className="text-sm text-[var(--ink-2)]">
+            {dict.smart_search_request_lead}{" "}
+            <Link
+              href={`/${result.lang}/peticiones`}
+              onClick={() => track("search_request_clicked", { lang: result.lang, results_count: result.prompts.length })}
+              className="font-medium text-black underline underline-offset-4 hover:no-underline"
+            >
+              {dict.smart_search_request_link}
+            </Link>
+          </p>
         </div>
       )}
     </section>

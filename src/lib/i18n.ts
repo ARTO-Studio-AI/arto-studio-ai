@@ -21,6 +21,8 @@ type Dict = {
   smart_search_explaining: string;
   smart_search_cta: string;
   smart_search_recommendation: string;
+  smart_search_request_lead: string;
+  smart_search_request_link: string;
   smart_search_more: string;
   back_to_catalog: string;
   prompt_label: string;
@@ -74,6 +76,8 @@ const en: Dict = {
   smart_search_explaining: "These are the closest prompts. Writing how to use them together…",
   smart_search_cta: "Find prompts →",
   smart_search_recommendation: "Recommendation",
+  smart_search_request_lead: "Not the prompt you needed?",
+  smart_search_request_link: "Request it and we will write it",
   smart_search_more: "More from the catalog →",
   back_to_catalog: "← Back to catalog",
   prompt_label: "Prompt",
@@ -127,6 +131,8 @@ const es: Dict = {
   smart_search_explaining: "Estos son los prompts más cercanos. Estoy escribiendo cómo usarlos juntos…",
   smart_search_cta: "Buscar prompts →",
   smart_search_recommendation: "Recomendación",
+  smart_search_request_lead: "¿No es el prompt que necesitabas?",
+  smart_search_request_link: "Pídelo y lo escribimos",
   smart_search_more: "Más del catálogo →",
   back_to_catalog: "← Volver al catálogo",
   prompt_label: "Prompt",
