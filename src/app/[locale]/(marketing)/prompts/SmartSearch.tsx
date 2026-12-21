@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type KeyboardEvent } from "react";
 import {
   AI_GROUPS,
   CATEGORY_STYLES,
@@ -136,6 +136,13 @@ export default function SmartSearch({ lang = "en" }: { lang?: Lang }) {
     }
   }
 
+  // Enter busca y Shift+Enter hace salto de linea. isComposing: no enviar a media composicion de texto.
+  function onKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    e.currentTarget.form?.requestSubmit();
+  }
+
   return (
     <section className="rounded-[var(--radius-md)] border border-[var(--line)] bg-white p-5 shadow-sm">
       <div className="flex items-center gap-2">
@@ -154,6 +161,9 @@ export default function SmartSearch({ lang = "en" }: { lang?: Lang }) {
         <textarea
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={onKeyDown}
+          enterKeyHint="search"
+          aria-label={dict.smart_search}
           rows={3}
           placeholder={dict.smart_search_placeholder}
           className="block w-full resize-none rounded-[var(--radius-sm)] border border-black/30 px-3 py-2 text-sm focus:border-zinc-900 focus:outline-none"
