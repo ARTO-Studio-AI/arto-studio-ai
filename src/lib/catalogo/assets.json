@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T16:29:15.699Z",
+  "generatedAt": "2026-12-21T09:07:59.955Z",
   "demos": {
     "arto-edit-cortes": {
       "mp4": true,
@@ -60,6 +60,11 @@
       "mp4": true,
       "jpg": true,
       "ejemplos": 2
+    },
+    "arto-marca-personal": {
+      "mp4": false,
+      "jpg": true,
+      "ejemplos": 1
     }
   },
   "packages": {
@@ -140,8 +145,8 @@
       "sha256": "e18a2caf1c2e15dc808c652546ab465f2073f075163e0668cff63bb5216e5bcd"
     },
     "arto-marca-personal": {
-      "bytes": 10688,
-      "sha256": "6fd0b172860034e1a75a620299ebccbe7dd72fa1056740a6247b7e1fad7634ce"
+      "bytes": 10608,
+      "sha256": "b8ae49805bc1234cad8ab5ea53e73b8ce5a75ded25b891e1175a8c84edb717ac"
     },
     "arto-edit-bundle-1": {
       "bytes": 2566629,

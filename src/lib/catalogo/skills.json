@@ -1067,7 +1067,7 @@
     },
     {
       "slug": "arto-marca-personal",
-      "status": "hidden",
+      "status": "published",
       "ficha": {
         "slug": "arto-marca-personal",
         "order": 12,
@@ -1110,7 +1110,7 @@
           "es": "unos 10 minutos de conversación",
           "en": "about 10 minutes of conversation"
         },
-        "version": "1.3",
+        "version": "1.4",
         "chatgpt_note": {
           "es": "Lo probamos en Claude. En ChatGPT todavía no lo probamos.",
           "en": "Tested in Claude. Not yet tested in ChatGPT."
