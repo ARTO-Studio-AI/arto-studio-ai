@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T09:14:32.148Z",
+  "generatedAt": "2026-12-21T09:17:27.836Z",
   "demos": {
     "arto-edit-cortes": {
       "mp4": true,
@@ -67,6 +67,11 @@
       "ejemplos": 1
     },
     "arto-voz-de-marca": {
+      "mp4": false,
+      "jpg": true,
+      "ejemplos": 1
+    },
+    "arto-campana": {
       "mp4": false,
       "jpg": true,
       "ejemplos": 1
@@ -156,6 +161,10 @@
     "arto-voz-de-marca": {
       "bytes": 7265,
       "sha256": "49a078aece454141bf221e2e3a7206afca0cc3302479a0e60522973a488531b2"
+    },
+    "arto-campana": {
+      "bytes": 7615,
+      "sha256": "0010e2f75e5539a8fc089c104ce8974b4e7a4a03c65ac2f281a430377a4c4212"
     },
     "arto-edit-bundle-1": {
       "bytes": 2566629,
