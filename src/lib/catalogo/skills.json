@@ -1168,6 +1168,58 @@
           "en": "Tested in Claude. Not yet tested in ChatGPT."
         }
       }
+    },
+    {
+      "slug": "arto-campana",
+      "status": "published",
+      "ficha": {
+        "slug": "arto-campana",
+        "order": 13,
+        "category": "estrategia-y-negocio",
+        "name": {
+          "es": "Campaña",
+          "en": "Campaign"
+        },
+        "tagline": {
+          "es": "Una campaña dice una sola cosa. Primero el problema, después la idea y al final las piezas.",
+          "en": "A campaign says one thing. First the problem, then the idea, and the pieces last."
+        },
+        "what": {
+          "es": "Para cuando tienes que comunicar una sola cosa durante unas semanas: un producto nuevo, una fecha o una promoción. Le dices qué quieres lograr, qué ofreces, por dónde lo comunicas, cuántas horas tienes y cuánto puedes gastar. Te entrega el problema en una frase, tres rutas creativas distintas con su frase principal, la recomendada con su razón, seis piezas con el texto completo, un prompt para cada imagen, el calendario dentro de tus horas y los datos que puedes contar para saber si funcionó. Si ya tienes un brief, lo pegas y se salta las preguntas. Sirve para tu negocio o para un cliente de tu agencia. Lo que no le dijiste queda marcado, y no promete ventas ni que algo se vuelva viral.",
+          "en": "For when you have to communicate one thing over a few weeks: a new product, a date or a promotion. Tell it what you want to achieve, what you offer, where you communicate, how many hours you have and how much you can spend. You get the problem in one sentence, three different creative routes with their main line, the recommended one with its reason, six pieces with full copy, a prompt for each image, a calendar that fits your hours and the numbers you can count to know if it worked. If you already have a brief, paste it and it skips the questions. Works for your business or for an agency client. Whatever you did not tell it stays marked, and it never promises sales or virality."
+        },
+        "you_say": {
+          "es": [
+            "Hazme una campaña para apartar pedidos antes de una fecha",
+            "Tengo este brief, dame rutas creativas",
+            "Campaña para un cliente de mi agencia"
+          ],
+          "en": [
+            "Build a campaign to get orders before a date",
+            "Here is the brief, give me creative routes",
+            "Campaign for an agency client"
+          ]
+        },
+        "needs": {
+          "es": [
+            "Claude, no necesita herramientas. La versión para ChatGPT todavía no está lista",
+            "Qué quieres lograr, qué ofreces, tus canales, tus horas y tu presupuesto"
+          ],
+          "en": [
+            "Claude, no tools needed. The ChatGPT version is not ready yet",
+            "What you want to achieve, what you offer, your channels, your hours and your budget"
+          ]
+        },
+        "version": "1.1",
+        "time": {
+          "es": "una respuesta, o dos si te faltan datos",
+          "en": "one reply, or two if details are missing"
+        },
+        "chatgpt_note": {
+          "es": "Lo probamos en Claude. En ChatGPT todavía no lo probamos.",
+          "en": "Tested in Claude. Not yet tested in ChatGPT."
+        }
+      }
     }
   ]
 }
