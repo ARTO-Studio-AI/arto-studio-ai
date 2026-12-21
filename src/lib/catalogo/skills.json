@@ -1116,6 +1116,58 @@
           "en": "Tested in Claude. Not yet tested in ChatGPT."
         }
       }
+    },
+    {
+      "slug": "arto-voz-de-marca",
+      "status": "published",
+      "ficha": {
+        "slug": "arto-voz-de-marca",
+        "order": 14,
+        "category": "estrategia-y-negocio",
+        "name": {
+          "es": "Voz de Marca",
+          "en": "Brand Voice"
+        },
+        "tagline": {
+          "es": "Para que lo que escribes con IA suene a ti. Cada rasgo sale de un texto que ya escribiste.",
+          "en": "So what you write with AI sounds like you. Every trait comes from something you already wrote."
+        },
+        "what": {
+          "es": "Para quien escribe con IA y siente que todo suena igual, o para el equipo donde varias personas escriben por la misma marca. Pegas de tres a cinco textos tuyos que te gusten y uno que no. Te entrega una guía de voz de unas dos páginas (hasta cuatro rasgos con la cita de donde salen, un «así sí» y un «así no», las palabras que usas y las que evitas, el largo de tus frases, cómo saludas, cómo das una mala noticia y cómo vendes), una instrucción de menos de 1,500 caracteres para pegar en Claude o ChatGPT y, si traes un texto, tu texto editado con cada cambio explicado. No agrega hechos: lo que falta queda entre corchetes. Si no tienes textos, te hace cinco preguntas primero. No imita a otras personas ni marcas.",
+          "en": "For people who write with AI and feel it all sounds the same, or for teams where several people write for one brand. Paste three to five texts of yours that you like and one you do not. You get a voice guide of about two pages (up to four traits with the quote each one comes from, a «do» and a «do not», the words you use and avoid, your sentence length, how you say hello, give bad news and sell), an instruction under 1,500 characters to paste into Claude or ChatGPT and, if you bring a text, your text edited with every change explained. It adds no facts: what is missing stays in brackets. If you have no texts, it asks five questions first. It does not imitate other people or brands."
+        },
+        "you_say": {
+          "es": [
+            "Todo lo que escribo con IA suena igual",
+            "Hazme la guía de voz de mi marca",
+            "Mejora este texto para que suene a mí"
+          ],
+          "en": [
+            "Everything I write with AI sounds the same",
+            "Make a voice guide for my brand",
+            "Edit this so it sounds like us"
+          ]
+        },
+        "needs": {
+          "es": [
+            "Claude, no necesita herramientas. La versión del skill para ChatGPT todavía no está lista",
+            "De tres a cinco textos tuyos que te gusten y uno que no"
+          ],
+          "en": [
+            "Claude, no tools needed. The ChatGPT version of the skill is not ready yet",
+            "Three to five texts of yours that you like and one you do not"
+          ]
+        },
+        "version": "1.1",
+        "time": {
+          "es": "una respuesta, o dos si te faltan datos",
+          "en": "one reply, or two if details are missing"
+        },
+        "chatgpt_note": {
+          "es": "Lo probamos en Claude. En ChatGPT todavía no lo probamos.",
+          "en": "Tested in Claude. Not yet tested in ChatGPT."
+        }
+      }
     }
   ]
 }
