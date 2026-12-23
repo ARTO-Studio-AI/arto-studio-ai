@@ -46,6 +46,12 @@ const nextConfig: NextConfig = {
        * /api/stripe/checkout sigue vivo para los clientes existentes. */
       { source: "/upgrade", destination: "/pricing", statusCode: 301 as const },
       { source: "/upgrade/:path*", destination: "/pricing", statusCode: 301 as const },
+      /* /sign-in y parecidos (23 dic 2026): son las rutas de Clerk y de otros sitios, y la
+       * gente las escribe a mano. Daban 404; ahora llevan a /login, con o sin idioma. */
+      ...["sign-in", "signin", "sign-up", "signup", "registro"].flatMap((r) => [
+        { source: `/${r}`, destination: "/login", statusCode: 301 as const },
+        { source: `/:locale(es|en)/${r}`, destination: "/:locale/login", statusCode: 301 as const },
+      ]),
     ];
   },
   /* Imagenes OG (2026-10-07): fuentes TTF y PNG de marca que se leen del repo en tiempo
