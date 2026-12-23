@@ -1220,6 +1220,58 @@
           "en": "Tested in Claude. Not yet tested in ChatGPT."
         }
       }
+    },
+    {
+      "slug": "arto-identidad-visual",
+      "status": "published",
+      "ficha": {
+        "slug": "arto-identidad-visual",
+        "order": 15,
+        "category": "estrategia-y-negocio",
+        "name": {
+          "es": "Identidad Visual",
+          "en": "Visual Identity"
+        },
+        "tagline": {
+          "es": "Dos caminos visuales con sus razones, antes de que alguien dibuje el logo.",
+          "en": "Two visual routes with their reasons, before anyone draws the logo."
+        },
+        "what": {
+          "es": "Para cuando tu marca ya tiene nombre y sabes a quién le vendes, y hoy eliges colores por gusto. Le dices qué vendes, a quién, cómo se ven dos o tres competidores, qué marcas admiras, dónde va a vivir la marca y qué no quieres parecer. Te entrega lo que la marca tiene que comunicar y evitar, dos rutas visuales distintas con paleta en códigos HEX, dos tipografías gratuitas, tipo de logo y estilo de imagen, la recomendada con lo que se pierde con la otra, la hoja de estilo, tres aplicaciones descritas, los prompts para explorar el logo y las imágenes, y el encargo listo para mandar a un diseñador. Si ya tienes tu posicionamiento, lo pegas y se salta las preguntas. Sirve para tu negocio o para un cliente de tu agencia. No entrega archivos de logo, no dice si tu marca está registrada (te explica cómo comprobarlo) y no copia a otra marca.",
+          "en": "For when your brand already has a name and you know who you sell to, and today you pick colors by taste. Tell it what you sell, to whom, how two or three competitors look, which brands you admire, where the brand will live and what you do not want to look like. You get what the brand has to communicate and avoid, two different visual routes with HEX color codes, two free typefaces, logo type and image style, the recommended route with what you lose with the other one, the stylesheet, three applications described, prompts to explore the logo and images, and a brief ready to send to a designer. If you already have your positioning, paste it and it skips the questions. Works for your business or for an agency client. It does not deliver logo files, does not say whether your brand is registered (it explains how to check) and does not copy another brand."
+        },
+        "you_say": {
+          "es": [
+            "Necesito la identidad visual de mi negocio",
+            "Dame dos propuestas de identidad para un cliente",
+            "Este es mi posicionamiento, ¿qué colores y letras uso?"
+          ],
+          "en": [
+            "I need a visual identity for my business",
+            "Give me two identity routes for a client",
+            "Here is my positioning, which colors and fonts should I use?"
+          ]
+        },
+        "needs": {
+          "es": [
+            "Claude, no necesita herramientas. La versión para ChatGPT todavía no está lista",
+            "El nombre, qué vendes y a quién, tus competidores, dónde vive la marca y qué no quieres parecer"
+          ],
+          "en": [
+            "Claude, no tools needed. The ChatGPT version is not ready yet",
+            "The name, what you sell and to whom, your competitors, where the brand lives and what you do not want to look like"
+          ]
+        },
+        "version": "1.1",
+        "time": {
+          "es": "una respuesta, o dos si te faltan datos",
+          "en": "one reply, or two if details are missing"
+        },
+        "chatgpt_note": {
+          "es": "Lo probamos en Claude. En ChatGPT todavía no lo probamos.",
+          "en": "Tested in Claude. Not yet tested in ChatGPT."
+        }
+      }
     }
   ]
 }
