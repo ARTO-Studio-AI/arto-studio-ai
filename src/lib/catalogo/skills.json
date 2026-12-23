@@ -1272,6 +1272,58 @@
           "en": "Tested in Claude. Not yet tested in ChatGPT."
         }
       }
+    },
+    {
+      "slug": "arto-articulo-con-postura",
+      "status": "published",
+      "ficha": {
+        "slug": "arto-articulo-con-postura",
+        "order": 16,
+        "category": "estrategia-y-negocio",
+        "name": {
+          "es": "Artículo con Postura",
+          "en": "Article with a Stance"
+        },
+        "tagline": {
+          "es": "Primero lo que piensas y la objeción más fuerte. Después el artículo.",
+          "en": "First what you think and the strongest objection. Then the article."
+        },
+        "what": {
+          "es": "Para cuando sabes mucho de tu oficio y lo que escribes sale igual que lo de los demás. Le dices el tema, qué piensas tú que otros de tu giro no dirían, un caso que viviste, para quién escribes, dónde lo publicas y qué fuentes tienes. Te entrega tu postura en una frase y la objeción más fuerte en su contra, el esqueleto de cinco partes, el artículo de 700 a 1,000 palabras con cada dato ligado a tu fuente o entre corchetes, tres títulos, la entrada para LinkedIn, tu sitio o Substack, y la lista de lo que hay que comprobar antes de publicar. Si no traes postura, te propone dos o tres sacadas de lo que dijiste y te pregunta. Sirve para ti o para un cliente de tu agencia. Nunca inventa citas, estudios, cifras ni casos.",
+          "en": "For when you know your craft well and what you write comes out like everyone else's. Tell it the topic, what you think that others in your field would not say, a case you lived, who you write for, where you publish and what sources you have. You get your stance in one sentence and the strongest objection against it, a five part outline, the article of 700 to 1,000 words with every fact tied to your source or in brackets, three titles, the intro post for LinkedIn, your site or Substack, and the list of what to check before publishing. If you have no stance yet, it offers two or three drawn from what you said and asks. Works for you or for an agency client. It never makes up quotes, studies, numbers or cases."
+        },
+        "you_say": {
+          "es": [
+            "Quiero escribir un artículo para LinkedIn con lo que pienso de mi giro",
+            "Tengo estas notas y dos ligas, ayúdame a armar el artículo",
+            "Artículo a nombre de un cliente de mi agencia"
+          ],
+          "en": [
+            "I want to write a LinkedIn article with what I think about my field",
+            "Here are my notes and two links, help me build the article",
+            "An article under an agency client's name"
+          ]
+        },
+        "needs": {
+          "es": [
+            "Claude, no necesita herramientas; con búsqueda web puede leer las ligas que pegues. La versión para ChatGPT todavía no está lista",
+            "El tema, tu postura, un caso, para quién escribes, dónde publicas y tus fuentes"
+          ],
+          "en": [
+            "Claude, no tools needed; with web search it can read the links you paste. The ChatGPT version is not ready yet",
+            "The topic, your stance, a case, who you write for, where you publish and your sources"
+          ]
+        },
+        "version": "1.2",
+        "time": {
+          "es": "una respuesta, o dos si falta la postura o es obvia",
+          "en": "one reply, or two if the stance is missing or obvious"
+        },
+        "chatgpt_note": {
+          "es": "Lo probamos en Claude. En ChatGPT todavía no lo probamos.",
+          "en": "Tested in Claude. Not yet tested in ChatGPT."
+        }
+      }
     }
   ]
 }
