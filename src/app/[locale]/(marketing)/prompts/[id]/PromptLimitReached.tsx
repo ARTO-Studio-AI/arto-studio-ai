@@ -16,6 +16,8 @@ interface Props {
   promptId: string;
   signedIn: boolean;
   resetsAtUtc: string;
+  /** Inicio del prompt, solo sin sesion, para que se reconozca que prompt es. */
+  teaser?: string;
 }
 
 function localTime(iso: string, timeZone: string): string {
@@ -27,7 +29,7 @@ function localTime(iso: string, timeZone: string): string {
   }).format(new Date(iso));
 }
 
-export default async function PromptLimitReached({ locale, title, promptId, signedIn, resetsAtUtc }: Props) {
+export default async function PromptLimitReached({ locale, title, promptId, signedIn, resetsAtUtc, teaser }: Props) {
   const es = locale === "es";
   const madrid = localTime(resetsAtUtc, "Europe/Madrid");
   const hermosillo = localTime(resetsAtUtc, "America/Hermosillo");
@@ -60,6 +62,7 @@ export default async function PromptLimitReached({ locale, title, promptId, sign
       <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ink-2)]">{copy.eyebrow}</p>
       <h2 className="mt-2 text-xl font-bold tracking-tight text-black">{title}</h2>
       <p className="mt-1 font-mono text-[11px] text-[var(--ink-2)]">{promptId}</p>
+      {teaser && <p className="mt-4 whitespace-pre-wrap break-words text-sm text-[var(--ink-2)]">{teaser}</p>}
       <p className="mt-4 max-w-xl text-sm text-black">{copy.body}</p>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <TrackedLink

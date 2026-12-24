@@ -85,7 +85,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: OG.ink, borderRadius: 18, padding: "20px 28px" }}>
           <span style={{ fontFamily: "Manrope", fontSize: 28, color: OG.white, letterSpacing: -0.5 }}>
-            {es ? "Ábrelo gratis con tu cuenta" : "Open it free with your account"}
+            {es ? "Ábrelo gratis" : "Open it free"}
           </span>
           <span style={{ fontFamily: "Geist", fontSize: 20, color: OG.lime }}>{SITE_HOST}/prompts →</span>
         </div>

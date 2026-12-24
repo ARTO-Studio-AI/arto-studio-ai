@@ -145,7 +145,20 @@ y la marca v2.0, que en Notion son otras decisiones; al citarlas, di «D21 del r
 | **Qué NO hacer** | No apuntar `ANTHROPIC_MODEL` a Opus 5.5 o Sonnet 5.5 sin migrar los demás skills: usan `tool_choice` forzado y esos modelos lo rechazan con 400. No volver a mostrar `roast-fallback.ts` como si fuera un análisis. No quitar las guardas de SSRF de `site-snapshot.ts` (IP validada al conectar, redirecciones revalidadas) |
 | **Dónde** | `src/lib/roast-runner.ts`, `src/lib/roast-prompt.ts`, `src/lib/site-snapshot.ts`, `src/lib/skills/engine.ts` (`customRun`), `src/app/api/roast/route.ts`, `src/app/roast/page.tsx` |
 
+### Prompts free completos sin registro
+
+| | |
+|---|---|
+| **Quién** | Alicia, CEO de Creative, en su pedido del 2026-12-24 (https://app.notion.com/p/440f185925c48129bd17da0e379ed3dd). Victor lo autorizó ese día en el hilo de pedidos: «adelante con todo». Implementó Code; auditoría de Fable en el PR |
+| **Qué se decidió** | Un prompt free se abre completo sin cuenta. Se conserva el tope de D7: 3 prompts al día también sin sesión, contados por la cookie `asai_vid`. Quien no guarda cookies recibe una nueva en cada visita y no llega al tope; se acepta, y así los buscadores leen la ficha completa. Debajo del prompt abierto va una invitación a crear la cuenta, que sirve para guardar favoritos y colecciones. Los prompts Pro siguen bloqueados |
+| **Reemplaza** | La parte de «sin sesión se ven ~280 letras» de la decisión del 2026-10-06 (abajo). El consentimiento de correos de esa decisión sigue igual |
+| **Al llegar al tope** | Sin sesión se ve el inicio del prompt y la pantalla de tope, con el mismo texto que ve quien tiene cuenta Free |
+| **Qué NO hacer** | No quitar el tope sin decisión de Victor: es lo que distingue Free de Pro. No decir que crear la cuenta da más aperturas: las del día se pasan a la cuenta (`adoptOpens`) |
+| **Dónde** | `src/app/[locale]/(marketing)/prompts/[id]/page.tsx`, `PromptLimitReached.tsx` y `SignupInvite.tsx`, `src/app/[locale]/(marketing)/prompts/page.tsx` |
+
 ### Registro obligatorio para la versión free y consentimiento de correos
+
+> Desde el 2026-12-24 ya no se pide cuenta para ver un prompt free completo. Ver la sección de arriba. Lo demás sigue vigente.
 
 | | |
 |---|---|
@@ -158,7 +171,7 @@ y la marca v2.0, que en Notion son otras decisiones; al citarlas, di «D21 del r
 | **Reactivación** | Volver a marcar la casilla reactiva a quien estaba `unsubscribed`: es un nuevo sí expreso. Revisado por Fable el 2026-10-07 |
 | **Fuente de verdad del consentimiento** | `attribution_events.metadata.marketing_opt_in` (escrito con service role, con fecha y versión). `user_metadata` lo puede editar el propio usuario y en magic link no lleva fecha: sirve de espejo, no de prueba. El roast tiene su propia casilla; dejar el correo para ver el reporte no es aceptar promociones |
 | **H-61 (2026-10-09)** | Hasta la migración 0013 la fila de signup **nunca se escribió**: el callback ponía el usuario en `target_id`, que tiene FK a `outreach_targets`, y el insert fallaba en silencio (0 filas en producción). Desde 0013 el usuario va en `user_id` (FK a `auth.users`). Para quien se registró antes, la única prueba fechada escrita por servidor es `newsletter_subscribers.subscribed_at`. **Qué NO hacer:** no volver a usar `target_id` para usuarios; es de outreach |
-| **Dónde** | `src/app/[locale]/(marketing)/prompts/[id]/page.tsx` y `SignupWall.tsx`, `src/app/[locale]/(marketing)/login/`, `src/app/api/roast/email/route.ts`, `src/app/roast/page.tsx`, `src/app/auth/callback/route.ts`, `src/lib/attribution.ts`, aviso de privacidad |
+| **Dónde** | `src/app/[locale]/(marketing)/prompts/[id]/page.tsx`, `src/app/[locale]/(marketing)/login/`, `src/app/api/roast/email/route.ts`, `src/app/roast/page.tsx`, `src/app/auth/callback/route.ts`, `src/lib/attribution.ts`, aviso de privacidad |
 
 ### Lista de espera del Pack ARTO: aviso de apertura aparte de las promociones
 
@@ -433,7 +446,7 @@ y la marca v2.0, que en Notion son otras decisiones; al citarlas, di «D21 del r
 | **Filtros** | Entregable (brief, naming, pitch, guion, carrusel, identidad, cotización) y herramienta (Claude, ChatGPT, Midjourney, Kling / Veo, ElevenLabs, Suno), en los dos idiomas. Uno sin prompts no se pinta: hoy no hay ninguno de Kling ni Veo y la píldora sale sola cuando entre el primero. Se quitaron «Enterprise» del plan y «Cualquiera» de la herramienta |
 | **Etiquetas de la ficha** | Se muestra la lista cerrada (vertical, entregable, negocios locales), en el idioma de la página. Las etiquetas de la base no se borran: alimentan la búsqueda |
 | **Acentos** | `scripts/acentos-catalogo.ts` corrige títulos y textos en español. Corre en simulacro si no lleva `--apply`, deja respaldo y se puede regresar con `--restaurar` |
-| **Qué NO hacer** | No crear una vertical nueva en la base para negocios locales: es un filtro. Para meter un prompt que la lista de palabras no reconoce, ponle la etiqueta `negocio local`. El registro para abrir prompts gratis no cambia: es decisión de Victor del 2026-10-06 |
+| **Qué NO hacer** | No crear una vertical nueva en la base para negocios locales: es un filtro. Para meter un prompt que la lista de palabras no reconoce, ponle la etiqueta `negocio local`. El registro para abrir prompts gratis se decide aparte (ver «Prompts free completos sin registro») |
 | **Dónde** | `src/lib/catalog-order.ts`, `src/lib/catalog-search-server.ts`, `src/app/[locale]/(marketing)/prompts/`, `src/lib/acentos.ts` |
 
 ### Peticiones Pro: solo Pro y planes superiores, y cada petición entra a 📥 ASAI Entrada

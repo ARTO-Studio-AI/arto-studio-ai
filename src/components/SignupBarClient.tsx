@@ -41,7 +41,7 @@ import { usePromo } from "./promo/promo-store";
 
 const COPY = {
   es: {
-    title: (n: string | null) => (n ? `Abre ${n} prompts gratis con tu cuenta` : "Abre los prompts gratis con tu cuenta"),
+    title: (n: string | null) => (n ? `${n} prompts gratis: guarda tus favoritos en tu cuenta` : "Guarda tus prompts favoritos en tu cuenta gratis"),
     sub: "Sin tarjeta. Con Google entras en un clic.",
     cta: "Crear cuenta gratis",
     cta_short: "Crear cuenta",
@@ -49,7 +49,7 @@ const COPY = {
     region: "Cuenta gratis",
   },
   en: {
-    title: (n: string | null) => (n ? `Open ${n} free prompts with your account` : "Open the free prompts with your account"),
+    title: (n: string | null) => (n ? `${n} free prompts: save your favorites to your account` : "Save your favorite prompts to your free account"),
     sub: "No card needed. One click with Google.",
     cta: "Create free account",
     cta_short: "Sign up free",
