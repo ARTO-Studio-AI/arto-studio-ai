@@ -210,12 +210,12 @@ export const PAGE_SEO: Record<SeoPageKey, SeoPage> = {
       en: {
         title: "Pricing · ARTO Studio AI",
         description:
-          "Start free with 3 prompts a day. Unlock all 3,001 prompts for $9 USD a month. Studio and AI Agents are coming soon.",
+          "Start free with 3 prompts a day. Unlock the full catalog, skills and mods for $9 USD a month. Studio and AI Agents are coming soon.",
       },
       es: {
         title: "Precios · ARTO Studio AI",
         description:
-          "Empieza gratis con 3 prompts al día. Desbloquea los 3,001 prompts por $9 USD al mes. Studio y Agentes de IA, próximamente.",
+          "Empieza gratis con 3 prompts al día. Desbloquea el catálogo completo, los skills y los mods por $9 USD al mes. Studio y Agentes de IA, próximamente.",
       },
     },
   },

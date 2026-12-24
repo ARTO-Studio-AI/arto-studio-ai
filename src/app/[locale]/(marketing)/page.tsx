@@ -22,6 +22,8 @@ import { PROOF_PROJECTS } from "./work/projects";
 import HomeSearch from "./HomeSearch";
 import MediaFeed from "@/components/MediaFeed";
 import { formatReviewDate } from "@/lib/revisiones";
+import { fillFigures } from "@/lib/plan-figures";
+import { getPlanFigures } from "@/lib/plan-figures-server";
 import VerticalArt from "@/components/VerticalArt";
 import { getMediaFeed, MEDIA_FEED_LABELS } from "@/lib/media-feed";
 
@@ -113,7 +115,7 @@ export default async function HomePage({ params }: Props) {
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;
   const dict = getDictionary(locale);
-  const t = dict.home;
+  const t = fillFigures(dict.home, await getPlanFigures(), locale);
   const v2 = HOME_V2[locale];
   const mediaFeed = getMediaFeed(locale);
   const mf = MEDIA_FEED_LABELS[locale];
