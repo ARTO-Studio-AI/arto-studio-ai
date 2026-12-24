@@ -319,6 +319,9 @@ export const DICTIONARIES = {
       tier_pro_price: "$9",
       tier_pro_period: "USD / month",
       tier_pro_cta: "Subscribe",
+      founder_left: "Founder price: {left} of {seats} spots left",
+      founder_open: "Founder price for the first {seats} subscribers",
+      founder_after: "$19 USD a month after that. If you join now, you keep $9.",
       tier_pro_features: [
         "All {total} prompts (EN / ES), no daily limit",
         "{skills} runnable skills, ARTO Edit Bundle #1 and Mods included",
@@ -949,6 +952,9 @@ export const DICTIONARIES = {
       tier_pro_price: "$9",
       tier_pro_period: "USD / mes",
       tier_pro_cta: "Suscribirme",
+      founder_left: "Precio Fundador: quedan {left} de {seats} lugares",
+      founder_open: "Precio Fundador para los primeros {seats} suscriptores",
+      founder_after: "Después, $19 USD al mes. Si entras ahora, te quedas en $9.",
       tier_pro_features: [
         "Los {total} prompts (EN / ES) sin límite diario",
         "{skills} skills ejecutables, ARTO Edit Bundle #1 y Mods incluidos",

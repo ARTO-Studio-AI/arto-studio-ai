@@ -12,6 +12,7 @@ import { promoSigningReady } from "@/lib/promo-server";
 import { anyLivePromo } from "@/lib/promos/estado";
 import { fillFigures } from "@/lib/plan-figures";
 import { getPlanFigures } from "@/lib/plan-figures-server";
+import { FOUNDER_SEATS, getFounderSeats } from "@/lib/founder-seats";
 import ProCheckoutButton from "./ProCheckoutButton";
 import PromoPrice from "./PromoPrice";
 
@@ -48,8 +49,13 @@ export default async function PricingPage({ params, searchParams }: Props) {
   const promoUnavailable = sp.error === "promo_unavailable";
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;
-  const figures = await getPlanFigures();
+  const [figures, founder] = await Promise.all([getPlanFigures(), getFounderSeats()]);
   const t = fillFigures(getDictionary(locale).pricing, figures, locale);
+  const founderText = !founder.open
+    ? null
+    : (founder.left === null ? t.founder_open : t.founder_left)
+        .replace("{left}", String(founder.left))
+        .replace("{seats}", String(FOUNDER_SEATS));
   // FAQ copy is shared with the homepage (lives in the `home` dict block).
   const faqDict = fillFigures(getDictionary(locale).home, figures, locale);
   const lp = (p: string) => `/${locale}${p.startsWith("/") ? p : "/" + p}`;
@@ -213,6 +219,12 @@ export default async function PricingPage({ params, searchParams }: Props) {
                 </PromoPrice>
               )}
             </div>
+            {tier.key === "pro" && founderText && (
+              <div className="mt-4 rounded-[var(--radius-md)] bg-[var(--lime)] px-3 py-2 text-black" data-testid="founder-seats">
+                <p className="text-sm font-semibold">{founderText}</p>
+                <p className="mt-0.5 text-xs">{t.founder_after}</p>
+              </div>
+            )}
             <ul className="mt-6 flex-1 space-y-2">
               {tier.features.map((f) => (
                 <li key={f} className="flex items-start gap-2 text-sm">
