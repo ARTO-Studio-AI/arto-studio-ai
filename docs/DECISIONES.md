@@ -91,6 +91,17 @@ y la marca v2.0, que en Notion son otras decisiones; al citarlas, di «D21 del r
 | **Qué NO hacer** | No subir precios ni cambiar productos de Stripe sin decisión escrita de Victor. No contar búsquedas en el tope |
 | **Dónde** | `src/lib/prompt-limit.ts`, página de pricing, migración `0009_prompt_opens` |
 
+### Precio Fundador de Pro: $9 USD para los primeros 20
+
+| | |
+|---|---|
+| **Quién** | Alicia, CEO de Creative, en su pedido del 2026-12-24 (https://app.notion.com/p/440f185925c48197bf8afe62354c1e75). Victor lo autorizó ese día en el hilo de pedidos: «adelante con todo». Implementó Code; auditoría de Fable en el PR |
+| **Qué se decidió** | Los $9 USD al mes de Pro son Precio Fundador para los primeros 20 usuarios de pago, con los lugares que quedan a la vista en `/pricing`. El precio regular será $19 USD al mes o $149 USD al año, a partir del usuario 21. Quien entra a $9 se queda en $9 |
+| **Cómo se cuenta** | Cuentas con suscripción de Stripe en `active` o `past_due`. Un Pro regalado desde el admin no ocupa lugar; quien cancela libera el suyo. Si la base no responde, el aviso sale sin número |
+| **Qué falta** | El checkout sigue cobrando `STRIPE_PRICE_ID_PRO` ($9) a todos, también después del lugar 20. Antes de llenarse hay que crear en Stripe los precios de $19 y $149 y hacer el cambio de precio en el checkout, con auditoría de Fable |
+| **Qué NO hacer** | No subir el precio a quien ya paga $9. No cobrar $19 mientras la página muestre $9 |
+| **Dónde** | `src/lib/founder-seats.ts`, página de pricing |
+
 ### D8 · Testimonios y secuencia de emails ASAP, sin inventar testimonios
 
 | | |
