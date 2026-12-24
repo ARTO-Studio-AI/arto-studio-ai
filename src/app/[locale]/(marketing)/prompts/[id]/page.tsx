@@ -9,6 +9,7 @@ import ProUnlockBanner from "@/components/ProUnlockBanner";
 import LockIcon from "@/components/LockIcon";
 import TrackedLink from "@/components/analytics/TrackedLink";
 import { getProPromptCount } from "@/lib/pro-count";
+import { DELIVERABLE_LABEL, deliverablesOf, isLocalBusiness, LOCAL_LABEL, SECTOR_LOCAL } from "@/lib/catalog-order";
 import { subcategoryLabel } from "@/lib/subcategory-labels";
 import { getDictionary } from "@/i18n/dictionaries";
 import TrackOnMount from "@/components/analytics/TrackOnMount";
@@ -247,9 +248,11 @@ export default async function PromptDetail({ params }: Props) {
             <div className="mt-3 flex flex-wrap gap-1.5 text-[11px]">
               <span className={`rounded-full ${cat.chip} px-2 py-0.5 font-medium`}>{catLabel}</span>
               <DifficultyChip level={prompt.difficulty} label={diffLabel} />
-              <span className={`rounded-full ${aiInfo.chip} px-2 py-0.5`}>
-                {aiGroupLabel} · {aiModelLabel(prompt.ai_model)}
-              </span>
+              {aiGroup !== "any" && (
+                <span className={`rounded-full ${aiInfo.chip} px-2 py-0.5`}>
+                  {aiGroupLabel} · {aiModelLabel(prompt.ai_model)}
+                </span>
+              )}
             </div>
             <p className="mt-3 text-xs text-[var(--ink-2)]">{subcategoryLabel(prompt.subcategory, lang)}</p>
             {/* Inline EN/ES switcher removed — the global LangSwitcher in the
@@ -367,16 +370,22 @@ export default async function PromptDetail({ params }: Props) {
         <ProUnlockBanner locale={locale} count={proCount} placement="prompt_detail" className="mt-6" />
       )}
 
-      {prompt.tags?.length > 0 && (
-        <section className="mt-8">
-          <h3 className="text-eyebrow text-[var(--ink-2)]">{dict.tags}</h3>
-          <div className="mt-2 flex flex-wrap gap-2 text-xs">
-            {prompt.tags.map((tag) => (
-              <span key={tag} className="rounded-full bg-[var(--lime-hover)] px-2 py-1 text-[var(--ink-2)]">{tag}</span>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* Etiquetas de lista cerrada, en el idioma de la pagina, que llevan al filtro. Las de la base
+        * estan en ingles o mezcladas: solo alimentan la busqueda. */}
+      <section className="mt-8">
+        <h3 className="text-eyebrow text-[var(--ink-2)]">{dict.tags}</h3>
+        <div className="mt-2 flex flex-wrap gap-2 text-xs">
+          {[
+            { href: `category=${prompt.category}`, label: catLabel },
+            ...deliverablesOf(prompt).map((d) => ({ href: `deliverable=${d}`, label: DELIVERABLE_LABEL[d][lang] })),
+            ...(isLocalBusiness(prompt) ? [{ href: `sector=${SECTOR_LOCAL}`, label: LOCAL_LABEL[lang] }] : []),
+          ].map((tag) => (
+            <Link key={tag.href} href={`/${locale}/prompts?${tag.href}`} className="rounded-full bg-[var(--lime-hover)] px-3 py-1.5 text-black underline-offset-2 hover:underline">
+              {tag.label}
+            </Link>
+          ))}
+        </div>
+      </section>
     </article>
   );
 }

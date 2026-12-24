@@ -64,7 +64,7 @@ export default function PromptCard({ prompt: p, locale, locked, lockedTitle, loc
         <div className="mt-3 flex flex-wrap gap-1.5 text-[11px]">
           <span className={`rounded-full ${cat.chip} px-2 py-0.5 font-medium`}>{categoryLabel}</span>
           <DifficultyChip level={p.difficulty} label={difficultyLabel} />
-          <span className={`rounded-full ${aiInfo.chip} px-2 py-0.5`}>{aiLabel}</span>
+          {aiGroup !== "any" && <span className={`rounded-full ${aiInfo.chip} px-2 py-0.5`}>{aiLabel}</span>}
         </div>
         {locked && (
           <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-2)] group-hover:text-[var(--accent)]">

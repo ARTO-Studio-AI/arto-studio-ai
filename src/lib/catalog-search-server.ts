@@ -5,11 +5,12 @@
  * getPrompt(), porque la anon key no lee prompts desde la migracion 0017; por eso el filtro de
  * publicados va explicito. PostgREST corta en 1,000 filas, asi que se pide por bloques. */
 import { createAdminClient } from "@/lib/supabase/admin";
-import { buildIndex, searchCatalog, type CatalogFilters, type CatalogIndex, type CatalogRow } from "./catalog-search";
+import { availableFacets, matchesFilters, orderCatalog, type ListFilters } from "./catalog-order";
+import { buildIndex, searchCatalog, type CatalogIndex, type CatalogRow } from "./catalog-search";
 
 const TTL_MS = 10 * 60 * 1000;
 const BLOCK = 1000;
-const COLUMNS = "id, title_en, title_es, category, subcategory, ai_model, difficulty, tier, tags, is_featured";
+const COLUMNS = "id, title_en, title_es, category, subcategory, ai_model, difficulty, tier, tags, is_featured, created_at";
 
 let cached: { index: CatalogIndex; at: number } | null = null;
 let inflight: Promise<CatalogIndex> | null = null;
@@ -47,9 +48,28 @@ async function getIndex(): Promise<CatalogIndex> {
   return inflight;
 }
 
-export async function searchPrompts(q: string, filters: CatalogFilters, lang: "es" | "en", page: number, perPage = 24) {
-  const all = searchCatalog(await getIndex(), q, filters, lang);
-  const totalPages = Math.ceil(all.length / perPage);
-  const from = (page - 1) * perPage;
-  return { prompts: all.slice(from, from + perPage), total: all.length, totalPages };
+const PER_PAGE = 24;
+
+function pageOf(all: CatalogRow[], page: number) {
+  const from = (page - 1) * PER_PAGE;
+  return { prompts: all.slice(from, from + PER_PAGE), total: all.length, totalPages: Math.ceil(all.length / PER_PAGE) };
 }
+
+export async function searchPrompts(q: string, filters: ListFilters, lang: "es" | "en", page: number) {
+  const all = searchCatalog(await getIndex(), q, {}, lang).filter((r) => matchesFilters(r, filters));
+  return pageOf(all, page);
+}
+
+/** Catalogo sin busqueda, con el orden de catalog-order.ts. */
+export async function browsePrompts(filters: ListFilters, page: number) {
+  const { rows } = await getIndex();
+  return pageOf(orderCatalog(rows.map((r) => r.row), filters), page);
+}
+
+/** Filtros que tienen prompts. Se calcula una vez por carga del indice. */
+export async function catalogFacets() {
+  const index = await getIndex();
+  if (facetsFor?.index !== index) facetsFor = { index, facets: availableFacets(index.rows.map((r) => r.row)) };
+  return facetsFor.facets;
+}
+let facetsFor: { index: CatalogIndex; facets: ReturnType<typeof availableFacets> } | null = null;
