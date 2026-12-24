@@ -8,6 +8,7 @@ import { EDIT_BUNDLE_PAGE } from "@/lib/edit-bundle/catalog";
 import { getAllTutorials } from "@/lib/tutorials";
 import { getModPage } from "@/lib/mod-pages";
 import { getReviewPage, REVIEWS } from "@/lib/revisiones";
+import { allSitemapPrompts } from "@/lib/sitemap-prompts";
 
 const SITE_URL = siteUrl();
 
@@ -97,24 +98,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     if (url && key) {
       const supabase = createClient(url, key);
-      const { data } = await supabase
-        .from("prompts")
-        .select("id, updated_at")
-        .order("updated_at", { ascending: false })
-        .limit(5000);
-      if (data) {
-        promptEntries = data.flatMap((p: { id: string; updated_at: string | null }) =>
-          LOCALES.map((loc) => ({
-            ...localizedEntry(loc, `/prompts/${p.id}`),
-            lastModified: p.updated_at ? new Date(p.updated_at) : now,
-            changeFrequency: "monthly" as ChangeFreq,
-            priority: 0.5,
-          })),
-        );
-      }
+      const prompts = await allSitemapPrompts((from, to) =>
+        supabase.from("prompts").select("id, updated_at").eq("is_published", true).order("id", { ascending: true }).range(from, to),
+      );
+      promptEntries = prompts.flatMap((p) =>
+        LOCALES.map((loc) => ({
+          // Sin alternates: cada ficha ya trae su hreflang en el HTML, y con ellos el archivo pesaba
+          // 3.3 MB; una funcion de Vercel no responde mas de 4.5 MB.
+          url: `${SITE_URL}${localizedPath(loc, `/prompts/${p.id}`)}`,
+          lastModified: p.updated_at ? new Date(p.updated_at) : now,
+          changeFrequency: "monthly" as ChangeFreq,
+          priority: 0.5,
+        })),
+      );
     }
-  } catch {
-    // Supabase not reachable at sitemap-gen time — ship the static slice and try again on the next revalidation.
+  } catch (error) {
+    // En el build sale solo la parte fija. En una revalidacion se lanza: Next sigue sirviendo el
+    // ultimo sitemap completo en vez de guardar una hora uno sin prompts.
+    if (process.env.NEXT_PHASE !== "phase-production-build") throw error;
+    console.warn("[sitemap] build sin prompts:", error instanceof Error ? error.message : error);
   }
 
   return [...localized, ...learnEntries, ...promptEntries];

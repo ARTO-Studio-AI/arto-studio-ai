@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { buildMetadata, localeOf, pageMetadata, siteUrl } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { offerLd, softwareLd } from "@/lib/json-ld";
+import { absoluteUrl, buildMetadata, localeOf, PAGE_SEO, pageMetadata, siteUrl } from "@/lib/seo";
 import { readShareParams } from "@/lib/roast-share";
 import RoastClient from "./RoastClient";
 import { ROAST_OG_VERSION } from "@/lib/roast-og-version";
@@ -59,5 +61,21 @@ export default async function RoastPage({ params, searchParams }: Props) {
   const [{ locale }, sp] = await Promise.all([params, searchParams]);
   const lang = localeOf(locale);
   const share = readShareParams((k) => first(sp[k]), lang);
-  return <RoastClient lang={lang} verifiedHeadline={share?.h || undefined} />;
+  return (
+    <>
+      <JsonLd
+        nodes={[
+          softwareLd({
+            locale: lang,
+            path: "/roast",
+            name: "Brand Roast",
+            description: PAGE_SEO.roast.copy[lang].description,
+            category: "BusinessApplication",
+            offers: offerLd({ usd: 0, url: absoluteUrl(`/${lang}/roast`) }),
+          }),
+        ]}
+      />
+      <RoastClient lang={lang} verifiedHeadline={share?.h || undefined} />
+    </>
+  );
 }

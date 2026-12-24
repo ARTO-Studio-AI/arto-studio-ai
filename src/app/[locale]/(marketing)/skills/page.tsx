@@ -5,11 +5,13 @@ import NewsletterForm from "@/components/NewsletterForm";
 import BundleCard from "@/components/edit-bundle/BundleCard";
 import SkillCard from "@/components/edit-bundle/SkillCard";
 import { Badge, Card } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
+import { itemListLd, offerLd, softwareLd } from "@/lib/json-ld";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getCatalog } from "@/lib/catalogo/efectivo";
 import { EDIT_BUNDLE_SLUG } from "@/lib/edit-bundle/catalog";
-import { localeOf, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, localeOf, PAGE_SEO, pageMetadata } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -43,6 +45,21 @@ export default async function SkillsPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
+      <JsonLd
+        nodes={[
+          softwareLd({
+            locale,
+            path: "/skills",
+            name: "ARTO Skills",
+            description: PAGE_SEO.skills.copy[locale].description,
+            offers: offerLd({ name: "Pro", usd: 9, url: absoluteUrl(lp("/pricing")), monthly: true }),
+          }),
+          itemListLd(
+            locale,
+            catalog.publicSkills().filter((s) => s.status === "published").map((s) => ({ name: s.name[locale], path: `/skills/${s.slug}` })),
+          ),
+        ]}
+      />
       <div className="mb-12 max-w-3xl">
         <h1 className="text-h1">{t.h1}</h1>
         <span className="accent-rule mt-4" />

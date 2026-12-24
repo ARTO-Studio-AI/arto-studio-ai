@@ -9,7 +9,7 @@ import { getRecentBlogPosts, type RecentBlogPost } from "@/lib/learn-pages";
 import { CATEGORY_STYLES, VERTICALS as CATEGORY_LABELS, type Prompt } from "@/types/prompt";
 import { isLocale, type Locale } from "@/i18n/config";
 import type { Metadata } from "next";
-import { localeOf, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, localeOf, PAGE_SEO, pageMetadata } from "@/lib/seo";
 import { getDictionary } from "@/i18n/dictionaries";
 import { Badge, Button, Card } from "@/components/ui";
 import Testimonials from "@/components/Testimonials";
@@ -20,7 +20,9 @@ import BlogCover from "@/components/BlogCover";
 import { HOME_V2 } from "./home-v2-copy";
 import { PROOF_PROJECTS } from "./work/projects";
 import HomeSearch from "./HomeSearch";
+import JsonLd from "@/components/JsonLd";
 import MediaFeed from "@/components/MediaFeed";
+import { offerLd, organizationLd, softwareLd, websiteLd } from "@/lib/json-ld";
 import { formatReviewDate } from "@/lib/revisiones";
 import { fillFigures } from "@/lib/plan-figures";
 import { getPlanFigures } from "@/lib/plan-figures-server";
@@ -189,6 +191,22 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-6">
+      <JsonLd
+        nodes={[
+          organizationLd(),
+          websiteLd(locale),
+          softwareLd({
+            locale,
+            path: "/",
+            name: "ARTO Studio AI",
+            description: PAGE_SEO.home.copy[locale].description,
+            offers: [
+              offerLd({ name: "Free", usd: 0, url: absoluteUrl(lp("/pricing")) }),
+              offerLd({ name: "Pro", usd: 9, url: absoluteUrl(lp("/pricing")), monthly: true }),
+            ],
+          }),
+        ]}
+      />
       {/* HERO v2 (2026-10-07): titular con palabra en serif. Ilustracion de siluetas
         * (estilo A, aprobado por Victor el 2026-10-10) en la columna derecha; el grafico de
         * tres pasos baja a su propia seccion justo debajo. */}

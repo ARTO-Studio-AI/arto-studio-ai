@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import DownloadCta from "@/components/edit-bundle/DownloadCta";
 import InstallSteps from "@/components/edit-bundle/InstallSteps";
 import SkillCard from "@/components/edit-bundle/SkillCard";
+import JsonLd from "@/components/JsonLd";
+import { faqLd, offerLd, softwareLd } from "@/lib/json-ld";
 import { Badge } from "@/components/ui";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -11,7 +13,7 @@ import { editBundleMetaDescription, isPromoActive } from "@/lib/edit-bundle/acce
 import { getCatalog } from "@/lib/catalogo/efectivo";
 import { EDIT_BUNDLE_CATEGORY, EDIT_BUNDLE_PAGE, EDIT_BUNDLE_SLUG } from "@/lib/edit-bundle/catalog";
 import { getViewer } from "@/lib/edit-bundle/viewer";
-import { buildMetadata, localeOf } from "@/lib/seo";
+import { absoluteUrl, buildMetadata, localeOf } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -45,6 +47,21 @@ export default async function EditBundleLanding({ params }: Props) {
 
   return (
     <div>
+      <JsonLd
+        nodes={[
+          softwareLd({
+            locale,
+            path: EDIT_BUNDLE_PAGE,
+            name: t.bundle_name,
+            description: editBundleMetaDescription(t, now),
+            category: "MultimediaApplication",
+            offers: promo
+              ? offerLd({ usd: 0, url: absoluteUrl(`/${locale}${EDIT_BUNDLE_PAGE}`) })
+              : offerLd({ name: "Pro", usd: 9, url: absoluteUrl(`/${locale}/pricing`), monthly: true }),
+          }),
+          faqLd(t.faq),
+        ]}
+      />
       <section className="border-b border-zinc-200 bg-[var(--bg)]">
         <div className="mx-auto max-w-5xl px-6 py-16 text-center sm:py-24">
           <p className="font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">{t.hero_kicker}</p>

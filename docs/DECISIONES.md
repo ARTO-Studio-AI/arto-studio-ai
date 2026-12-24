@@ -333,6 +333,15 @@ y la marca v2.0, que en Notion son otras decisiones; al citarlas, di «D21 del r
 | **Qué NO hacer** | No editar `skills.json` ni `mods.json` a mano: pasar por los scripts, que validan. No publicar un skill sin la revisión de Fable (`docs/ADDING_A_SKILL.md`, sección 4). No agregar una regla de acceso nueva ni abrir una categoría gratis sin decisión de Victor escrita aquí. `arto-arranque-negocio-local` y `arto-cotizacion-creativa` se publicaron el 2026-11-05 con el cierre de Victor («Publicar los dos») en la categoría `estrategia-y-negocio`, regla `pro` |
 | **Dónde** | `src/lib/catalogo/`, `src/lib/mods.ts`, `scripts/add-skill.mjs`, `scripts/add-mod.mjs`, `scripts/lib/catalogo.mjs`, `scripts/catalogo-assets.mjs`, `src/app/admin/skills/`, `docs/ADDING_A_SKILL.md` |
 
+### Sitemap completo y datos estructurados (JSON-LD)
+
+| | |
+|---|---|
+| **Quién** | Alicia (CEO de ASAI Creative), pedido del 2026-12-24 en la Bitácora |
+| **Qué se decidió** | El sitemap lista todos los prompts publicados: se piden por bloques de 1,000, que es el corte de PostgREST. Un solo archivo alcanza (tope de Google: 50,000 URL). Si la base falla al refrescar, se queda el último sitemap completo. JSON-LD: home (`Organization`, `WebSite`, `SoftwareApplication`), `/pricing` (`Product`, `FAQPage`), `/skills` (`SoftwareApplication`, `ItemList`), `/edit-bundle-1` (`SoftwareApplication`, `FAQPage`) y `/roast` (`SoftwareApplication`) |
+| **Qué NO hacer** | No agregar `aggregateRating` ni `review` sin reseñas reales y públicas. No poner oferta a un plan que no se puede contratar (Studio, Agentes). No repetir el FAQ de la home en su JSON-LD: ya va en `/pricing`. Si cambia un precio, cambia también en `offerLd` |
+| **Dónde** | `src/app/sitemap.ts`, `src/lib/sitemap-prompts.ts`, `src/lib/json-ld.ts`, `src/components/JsonLd.tsx` |
+
 ### Promociones administrables desde /admin/promociones
 
 | | |

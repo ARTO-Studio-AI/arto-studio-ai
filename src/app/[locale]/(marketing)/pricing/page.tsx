@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { localeOf, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, localeOf, PAGE_SEO, pageMetadata } from "@/lib/seo";
 import { createClient } from "@/lib/supabase/server";
 import { Badge, Button, Card } from "@/components/ui";
 import TrackOnMount from "@/components/analytics/TrackOnMount";
+import JsonLd from "@/components/JsonLd";
+import { faqLd, offerLd, productLd } from "@/lib/json-ld";
 import { promoSigningReady } from "@/lib/promo-server";
 import { anyLivePromo } from "@/lib/promos/estado";
 import { fillFigures } from "@/lib/plan-figures";
@@ -146,6 +148,21 @@ export default async function PricingPage({ params, searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
+      {/* Solo los planes que se pueden contratar hoy: Studio y Agentes no llevan oferta. */}
+      <JsonLd
+        nodes={[
+          productLd({
+            locale,
+            path: "/pricing",
+            name: `ARTO Studio AI ${t.tier_pro_name}`,
+            description: PAGE_SEO.pricing.copy[locale].description,
+            offers: TIERS.filter((x) => !x.soon && x.usd !== null).map((x) =>
+              offerLd({ name: x.name, usd: x.usd ?? 0, url: absoluteUrl(lp("/pricing")), monthly: x.key === "pro" }),
+            ),
+          }),
+          faqLd(faqDict.faq),
+        ]}
+      />
       <TrackOnMount event="pricing_viewed" props={{ locale, signed_in: signedIn }} />
       <div className="mb-12 text-center">
         <h1 className="text-h1 tracking-tight">{t.h1}</h1>
