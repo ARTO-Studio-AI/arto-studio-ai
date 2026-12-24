@@ -1,5 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import { FREE_DAILY_OPENS } from "@/lib/prompt-limit";
+import { fillFigures } from "@/lib/plan-figures";
+import { getPlanFigures } from "@/lib/plan-figures-server";
 import TrackedLink from "@/components/analytics/TrackedLink";
 
 /* Pantalla de tope del contador free. No renderiza el cuerpo del prompt.
@@ -25,17 +27,17 @@ function localTime(iso: string, timeZone: string): string {
   }).format(new Date(iso));
 }
 
-export default function PromptLimitReached({ locale, title, promptId, signedIn, resetsAtUtc }: Props) {
+export default async function PromptLimitReached({ locale, title, promptId, signedIn, resetsAtUtc }: Props) {
   const es = locale === "es";
   const madrid = localTime(resetsAtUtc, "Europe/Madrid");
   const hermosillo = localTime(resetsAtUtc, "America/Hermosillo");
   const n = FREE_DAILY_OPENS;
 
-  const copy = es
+  const base = es
     ? {
         eyebrow: "Tope diario",
         body: `Abriste tus ${n} prompts gratis de hoy. Se reinicia a las 00:00 UTC (${madrid} en Madrid, ${hermosillo} en Hermosillo).`,
-        primary: "Pasa a Pro por $9 USD al mes: los 3,001 prompts sin límite",
+        primary: "Pasa a Pro por $9 USD al mes: los {total} prompts sin límite",
         secondary: "Volver a la biblioteca",
         signup: "Crea tu cuenta gratis",
         signupNote: "No da más aperturas, pero guarda tus favoritos y colecciones.",
@@ -43,11 +45,12 @@ export default function PromptLimitReached({ locale, title, promptId, signedIn, 
     : {
         eyebrow: "Daily limit",
         body: `You opened your ${n} free prompts for today. Resets at 00:00 UTC (${madrid} in Madrid, ${hermosillo} in Hermosillo).`,
-        primary: "Go Pro for $9 USD a month: all 3,001 prompts, no daily limit",
+        primary: "Go Pro for $9 USD a month: all {total} prompts, no daily limit",
         secondary: "Back to the library",
         signup: "Create your free account",
         signupNote: "It does not add opens, but it saves your favorites and collections.",
       };
+  const copy = fillFigures(base, await getPlanFigures(), locale);
 
   return (
     <section

@@ -130,7 +130,7 @@ export const DICTIONARIES = {
       hero_cta_roast: "Try Brand Roast — Free",
       hero_cta_pricing: "See pricing →",
       hero_cta_work: "See our work →",
-      hero_microcopy: "Free plan, no credit card. 736 free prompts, 3 opens a day. Pro is $9 USD a month.",
+      hero_microcopy: "Free plan, no credit card. {free} free prompts, 3 opens a day. Pro is $9 USD a month.",
       hero_trust: "3,000+ bilingual prompts · 12 creative verticals · built on work for Grupo Modelo, Herdez, Sigma, Kavak.",
       tiers_eyebrow: "Live today",
       tiers_h2: "Two things you can use right now.",
@@ -141,7 +141,7 @@ export const DICTIONARIES = {
         "12 verticals: branding to architecture",
         "English and Spanish, side by side",
         "Collections, favorites, smart search",
-        "736 free prompts, 3 opens a day",
+        "{free} free prompts, 3 opens a day",
       ],
       tier_library_cta: "Browse catalog",
       tier_skills_title: "Skills Studio",
@@ -215,7 +215,7 @@ export const DICTIONARIES = {
         },
         {
           q: "Do I need a credit card to start?",
-          a: "No. The Free plan opens 3 prompts a day from the 736 free ones, with smart search, favorites, and the Brand Roast, without entering any payment details.",
+          a: "No. The Free plan opens 3 prompts a day from the {free} free ones, with smart search, favorites, and the Brand Roast, without entering any payment details.",
         },
         {
           q: "What is Brand Roast, and is it really free?",
@@ -230,8 +230,8 @@ export const DICTIONARIES = {
           a: "Yes. Pro is $9 USD month to month, processed by Stripe. You cancel from your account page and keep access until the period ends.",
         },
         {
-          q: "When do Skills Studio and AI Agents ship?",
-          a: "They are in development and have no launch date yet. The Skills and Agents pages show what each one will do; leave your email there and we tell you when it opens.",
+          q: "Are skills and AI Agents available yet?",
+          a: "Skills are: {skills} are published and included in Pro, with the ARTO Edit Bundle #1 and the Mods. ARTO Anima is free with an account. The Studio plan and AI Agents are still in development and have no launch date; leave your email on the Agents page and we tell you when they open.",
         },
       ],
       compare_h2: "How ARTO Studio AI compares",
@@ -244,7 +244,7 @@ export const DICTIONARIES = {
       ],
       final_h2: "Ready to see ARTO Studio AI in action?",
       final_body:
-        "Start with the free Brand Roast. Browse the Library. Skills Studio and AI Agents are on the way.",
+        "Start with the free Brand Roast. Browse the Library. Pro includes {skills} runnable skills.",
       final_cta_roast: "Try Brand Roast",
       final_cta_pricing: "See pricing",
       verticals_labels: {
@@ -308,7 +308,7 @@ export const DICTIONARIES = {
       tier_free_period: "USD / forever",
       tier_free_cta: "Browse free prompts",
       tier_free_features: [
-        "3 prompts a day from the 736 free ones",
+        "3 prompts a day from the {free} free ones",
         "Bilingual EN / ES",
         "Smart Search with recommendations",
         "Save favorites and collections",
@@ -320,7 +320,8 @@ export const DICTIONARIES = {
       tier_pro_period: "USD / month",
       tier_pro_cta: "Subscribe",
       tier_pro_features: [
-        "All 3,001 prompts (EN / ES), no daily limit",
+        "All {total} prompts (EN / ES), no daily limit",
+        "{skills} runnable skills, ARTO Edit Bundle #1 and Mods included",
         "Email support",
         "Cancel anytime",
       ],
@@ -353,18 +354,18 @@ export const DICTIONARIES = {
         "Dedicated support",
       ],
       compare_rows: [
-        ["Free prompts (736)", "yes", "yes", "yes", "soon"],
-        ["Pro prompts (2,265)", "no", "yes", "yes", "soon"],
+        ["Free prompts ({free})", "yes", "yes", "yes", "soon"],
+        ["Pro prompts ({pro})", "no", "yes", "yes", "soon"],
         ["Prompt opens per day", "3", "Unlimited", "Unlimited", "soon"],
         ["Collections + Favorites", "yes", "yes", "yes", "soon"],
         ["Smart Search", "yes", "yes", "yes", "soon"],
         ["Brand Roast", "yes", "yes", "yes", "soon"],
-        ["AI Skills", "no", "no", "yes", "soon"],
+        ["AI Skills", "no", "Included ({skills} runnable skills + ARTO Edit Bundle #1 + Mods as auto-handoff)", "yes", "soon"],
         ["AI Agents", "no", "no", "no", "soon"],
         ["Support", "Community", "Email", "Priority", "soon"],
       ],
       meta_title: "Pricing — ARTO Studio AI",
-      meta_description: "Start free with 3 prompts a day. Unlock all 3,001 prompts for $9 USD a month. Studio and AI Agents coming soon.",
+      meta_description: "Start free with 3 prompts a day. Unlock the full catalog for $9 USD a month. Studio and AI Agents coming soon.",
     },
     // Lo Pro a la vista (D28, 2026-11-05): franja con conteo real, candado en tarjetas y ficha Pro bloqueada.
     // {count} se reemplaza por el numero de prompts Pro leido de la base.
@@ -456,6 +457,10 @@ export const DICTIONARIES = {
       part_of_bundle: "Part of the ARTO Edit Bundle #1",
       cta_signup: "Create a free account and download",
       cta_signup_bundle: "Create a free account and download the bundle",
+      cta_pro_bundle: "Go Pro and download the bundle",
+      cta_pro_skill: "Go Pro and download",
+      note_pro_signed_out: "Included in Pro: 9 USD a month, cancel anytime.",
+      cta_pro_signin: "Already on Pro? Sign in and download",
       cta_signin_hint: "Already have an account? The same button signs you in.",
       cta_download_skill: "Download the .skill",
       cta_download_bundle: "Download the full bundle",
@@ -501,8 +506,8 @@ export const DICTIONARIES = {
           a: "In ChatGPT it helps you plan; it does not edit. To edit the video you need Claude Code, which runs ffmpeg on your computer.",
         },
         {
-          q: "What happens on December 1?",
-          a: "Whatever you already downloaded is yours and keeps working. From Dec 1, downloads and new versions are for Pro (9 USD a month).",
+          q: "Is the bundle free?",
+          a: "It is part of Pro (9 USD a month). The free download with an account ended on November 30. If you downloaded it before then, it is yours and keeps working; new versions are for Pro. If you want to try a free skill, ARTO Anima downloads with a free account.",
         },
         {
           q: "Vertical video only?",
@@ -756,7 +761,7 @@ export const DICTIONARIES = {
       hero_cta_roast: "Prueba Brand Roast — Gratis",
       hero_cta_pricing: "Ver precios →",
       hero_cta_work: "Ver nuestro trabajo →",
-      hero_microcopy: "Plan gratis, sin tarjeta. 736 prompts gratis, 3 aperturas al día. Pro cuesta $9 USD al mes.",
+      hero_microcopy: "Plan gratis, sin tarjeta. {free} prompts gratis, 3 aperturas al día. Pro cuesta $9 USD al mes.",
       hero_trust: "3,000+ prompts bilingües · 12 verticales creativas · construidos sobre trabajo para Grupo Modelo, Herdez, Sigma y Kavak.",
       tiers_eyebrow: "Disponible hoy",
       tiers_h2: "Dos cosas que puedes usar ahora mismo.",
@@ -767,7 +772,7 @@ export const DICTIONARIES = {
         "12 verticales: branding hasta arquitectura",
         "Inglés y español, lado a lado",
         "Colecciones, favoritos y búsqueda inteligente",
-        "736 prompts gratis, 3 aperturas al día",
+        "{free} prompts gratis, 3 aperturas al día",
       ],
       tier_library_cta: "Ver catálogo",
       tier_skills_title: "Skills Studio",
@@ -841,7 +846,7 @@ export const DICTIONARIES = {
         },
         {
           q: "¿Necesito tarjeta para empezar?",
-          a: "No. El plan gratis abre 3 prompts al día de los 736 gratuitos, con búsqueda inteligente, favoritos y el Brand Roast, sin meter ningún dato de pago.",
+          a: "No. El plan gratis abre 3 prompts al día de los {free} gratuitos, con búsqueda inteligente, favoritos y el Brand Roast, sin meter ningún dato de pago.",
         },
         {
           q: "¿Qué es Brand Roast y de verdad es gratis?",
@@ -856,8 +861,8 @@ export const DICTIONARIES = {
           a: "Sí. Pro cuesta $9 USD mes a mes, procesado por Stripe. Cancelas desde tu página de cuenta y conservas el acceso hasta que termine el periodo.",
         },
         {
-          q: "¿Cuándo salen Skills Studio y los Agentes de IA?",
-          a: "Están en desarrollo y todavía no tienen fecha. Las páginas de Skills y Agentes muestran qué va a hacer cada uno; deja tu correo ahí y te avisamos cuando abra.",
+          q: "¿Ya puedo usar los skills y los Agentes de IA?",
+          a: "Los skills sí: hay {skills} publicados e incluidos en Pro, junto con el ARTO Edit Bundle #1 y los Mods. ARTO Anima es gratis con cuenta. El plan Studio y los Agentes de IA siguen en desarrollo y no tienen fecha; deja tu correo en la página de Agentes y te avisamos cuando abran.",
         },
       ],
       compare_h2: "Cómo se compara ARTO Studio AI",
@@ -870,7 +875,7 @@ export const DICTIONARIES = {
       ],
       final_h2: "¿Listo para ver ARTO Studio AI en acción?",
       final_body:
-        "Empieza con el Brand Roast gratuito. Explora la biblioteca. Skills Studio y los Agentes de IA vienen en camino.",
+        "Empieza con el Brand Roast gratuito. Explora la biblioteca. Pro incluye {skills} skills ejecutables.",
       final_cta_roast: "Probar Brand Roast",
       final_cta_pricing: "Ver precios",
       verticals_labels: {
@@ -933,7 +938,7 @@ export const DICTIONARIES = {
       tier_free_period: "USD / siempre",
       tier_free_cta: "Ver prompts gratis",
       tier_free_features: [
-        "3 prompts al día del catálogo de 736 gratis",
+        "3 prompts al día del catálogo de {free} gratis",
         "Bilingüe EN / ES",
         "Búsqueda inteligente con recomendaciones",
         "Guardar favoritos y colecciones",
@@ -945,7 +950,8 @@ export const DICTIONARIES = {
       tier_pro_period: "USD / mes",
       tier_pro_cta: "Suscribirme",
       tier_pro_features: [
-        "Los 3,001 prompts (EN / ES) sin límite diario",
+        "Los {total} prompts (EN / ES) sin límite diario",
+        "{skills} skills ejecutables, ARTO Edit Bundle #1 y Mods incluidos",
         "Soporte por email",
         "Cancela cuando quieras",
       ],
@@ -978,18 +984,18 @@ export const DICTIONARIES = {
         "Soporte dedicado",
       ],
       compare_rows: [
-        ["Prompts Free (736)", "yes", "yes", "yes", "soon"],
-        ["Prompts Pro (2,265)", "no", "yes", "yes", "soon"],
+        ["Prompts Free ({free})", "yes", "yes", "yes", "soon"],
+        ["Prompts Pro ({pro})", "no", "yes", "yes", "soon"],
         ["Prompts abiertos al día", "3", "Ilimitado", "Ilimitado", "soon"],
         ["Colecciones + Favoritos", "yes", "yes", "yes", "soon"],
         ["Búsqueda inteligente", "yes", "yes", "yes", "soon"],
         ["Brand Roast", "yes", "yes", "yes", "soon"],
-        ["AI Skills", "no", "no", "yes", "soon"],
+        ["AI Skills", "no", "Incluido ({skills} skills ejecutables + ARTO Edit Bundle #1 + Mods como auto-handoff)", "yes", "soon"],
         ["Agentes de IA", "no", "no", "no", "soon"],
         ["Soporte", "Comunidad", "Email", "Prioritario", "soon"],
       ],
       meta_title: "Precios — ARTO Studio AI",
-      meta_description: "Empieza gratis con 3 prompts al día. Desbloquea los 3,001 prompts por $9 USD al mes. Studio y Agentes de IA, próximamente.",
+      meta_description: "Empieza gratis con 3 prompts al día. Desbloquea el catálogo completo por $9 USD al mes. Studio y Agentes de IA, próximamente.",
     },
     // Lo Pro a la vista (D28, 2026-11-05): franja con conteo real, candado en tarjetas y ficha Pro bloqueada.
     // {count} se reemplaza por el numero de prompts Pro leido de la base.
@@ -1081,6 +1087,10 @@ export const DICTIONARIES = {
       part_of_bundle: "Es parte del ARTO Edit Bundle #1",
       cta_signup: "Crea tu cuenta gratis y descarga",
       cta_signup_bundle: "Crea tu cuenta gratis y descarga el bundle",
+      cta_pro_bundle: "Hazte Pro y descarga el bundle",
+      cta_pro_skill: "Hazte Pro y descarga",
+      note_pro_signed_out: "Incluido en Pro: 9 USD al mes, cancelas cuando quieras.",
+      cta_pro_signin: "¿Ya eres Pro? Entra y descarga",
       cta_signin_hint: "¿Ya tienes cuenta? Con el mismo botón entras.",
       cta_download_skill: "Descargar el .skill",
       cta_download_bundle: "Descargar el bundle completo",
@@ -1126,8 +1136,8 @@ export const DICTIONARIES = {
           a: "En ChatGPT sirve para planear, no edita. Para editar el video necesitas Claude Code, que corre ffmpeg en tu computadora.",
         },
         {
-          q: "¿Qué pasa el 1 de diciembre?",
-          a: "Lo que ya bajaste es tuyo y sigue funcionando. Desde el 1 dic la descarga y las versiones nuevas son para Pro (9 USD al mes).",
+          q: "¿El bundle es gratis?",
+          a: "Es parte de Pro (9 USD al mes). La descarga gratis con cuenta terminó el 30 de noviembre. Si lo bajaste antes, es tuyo y sigue funcionando; las versiones nuevas son para Pro. Si quieres probar un skill gratis, ARTO Anima se descarga con una cuenta gratis.",
         },
         {
           q: "¿Solo sirve para video vertical?",

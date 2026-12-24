@@ -33,10 +33,7 @@ export default function Footer({ locale, footer }: Props) {
             <p className="text-eyebrow mb-2 text-[var(--lime)]">{footer.product}</p>
             <div className="flex flex-col gap-1.5 text-sm">
               <Link href={lp("/prompts")} className={link}>{footer.prompts}</Link>
-              <Link href={lp("/skills")} className={soon}>
-                {footer.skills}
-                <Badge tone="soon">{locale === "es" ? "Pronto" : "Soon"}</Badge>
-              </Link>
+              <Link href={lp("/skills")} className={link}>{footer.skills}</Link>
               <Link href={lp("/mods")} className={link}>{footer.mods}</Link>
               <Link href={lp("/agents")} className={soon}>
                 {footer.agents}

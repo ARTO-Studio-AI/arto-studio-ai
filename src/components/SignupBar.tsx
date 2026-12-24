@@ -1,6 +1,8 @@
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getSignupStats } from "@/lib/signup-stats";
+import { fillFigures } from "@/lib/plan-figures";
+import { getPlanFigures } from "@/lib/plan-figures-server";
 import { formatCount } from "@/lib/signup-bar";
 import { promoSigningReady } from "@/lib/promo-server";
 import SignupBarClient from "./SignupBarClient";
@@ -17,6 +19,6 @@ export default async function SignupBar({ locale }: { locale: Locale }) {
   const stats = await getSignupStats();
   const dict = getDictionary(locale);
   // Sin secreto de firma no hay promos: ni los textos viajan a la pagina.
-  const promo = promoSigningReady() ? { copy: dict.promo, features: dict.pricing.tier_pro_features } : null;
+  const promo = promoSigningReady() ? { copy: dict.promo, features: fillFigures(dict.pricing.tier_pro_features, await getPlanFigures(), locale) } : null;
   return <SignupBarClient locale={locale} free={stats ? formatCount(stats.free, locale) : null} promo={promo} />;
 }

@@ -88,7 +88,9 @@ const T = {
     cta_shared_body: "Haz tu propio roast gratis: leemos tu sitio y lo calificamos con la metodología real de ARTO.",
     cta_shared_btn: "Roastea mi marca",
     cta_h: "¿Y ahora qué?",
-    cta_body: "Empieza hoy con más de 3,000 prompts de marca y marketing hechos por estrategas de ARTO. Si prefieres que lo arreglemos contigo, escríbenos.",
+    cta_body: "Corrige lo que salió en tu roast con los skills de ARTO: los corres en Claude y trabajan sobre tu marca. Vienen en Pro, junto con todo el catálogo de prompts. Si prefieres que lo arreglemos contigo, escríbenos.",
+    cta_skills: "Ver los skills",
+    cta_pricing: "Ver planes y precios",
     cta_prompts: "Explorar prompts gratis",
     cta_contact: "Hablar con ARTO",
     cta_again: "Roastear otra marca",
@@ -163,7 +165,9 @@ const T = {
     cta_shared_body: "Get your own free roast: we read your site and score it with ARTO's real methodology.",
     cta_shared_btn: "Roast my brand",
     cta_h: "Now what?",
-    cta_body: "Start today with 3,000+ brand and marketing prompts written by ARTO strategists. If you'd rather fix it with us, get in touch.",
+    cta_body: "Fix what your roast found with ARTO skills: you run them in Claude and they work on your brand. They come with Pro, along with the full prompt catalog. If you'd rather fix it with us, get in touch.",
+    cta_skills: "See the skills",
+    cta_pricing: "See plans and pricing",
     cta_prompts: "Browse free prompts",
     cta_contact: "Talk to ARTO",
     cta_again: "Roast another brand",
@@ -1231,27 +1235,33 @@ function BrandRoastInner({ lang, verifiedHeadline }: { lang: Lang; verifiedHeadl
                     ) : (
                       <>
                         <Link
-                          href={`/${lang}/prompts`}
-                          className="inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-white px-8 py-3.5 text-base font-medium text-foreground transition-colors hover:bg-zinc-100"
+                          href={`/${lang}/skills`}
+                          className="inline-flex w-full items-center justify-center rounded-[var(--radius-sm)] bg-[var(--lime)] px-8 py-3.5 text-base font-medium text-black transition-colors hover:bg-[var(--lime-hover)] sm:w-auto"
                         >
-                          {t.cta_prompts}
+                          {t.cta_skills}
                         </Link>
-                        <a
-                          href={contactHref}
-                          className="inline-flex items-center justify-center rounded-[var(--radius-sm)] border border-zinc-600 px-8 py-3.5 text-base font-medium transition-colors hover:bg-zinc-800"
+                        <Link
+                          href={`/${lang}/pricing`}
+                          className="inline-flex w-full items-center justify-center rounded-[var(--radius-sm)] bg-white px-8 py-3.5 text-base font-medium text-black transition-colors hover:bg-zinc-100 sm:w-auto"
                         >
-                          {t.cta_contact}
-                        </a>
-                        <button
-                          type="button"
-                          onClick={handleReset}
-                          className="inline-flex items-center justify-center px-4 py-3.5 text-sm font-medium text-zinc-400 underline-offset-4 transition-colors hover:text-white hover:underline"
-                        >
-                          {t.cta_again}
-                        </button>
+                          {t.cta_pricing}
+                        </Link>
                       </>
                     )}
                   </div>
+                  {!isSharedView && (
+                    <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-medium text-white">
+                      <Link href={`/${lang}/prompts`} className="underline underline-offset-4 hover:text-[var(--lime)]">
+                        {t.cta_prompts}
+                      </Link>
+                      <a href={contactHref} className="underline underline-offset-4 hover:text-[var(--lime)]">
+                        {t.cta_contact}
+                      </a>
+                      <button type="button" onClick={handleReset} className="underline underline-offset-4 hover:text-[var(--lime)]">
+                        {t.cta_again}
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

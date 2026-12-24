@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export const dynamic = "force-dynamic";
 
 /* Landing del ARTO Edit Bundle #1 (Victor, 27 oct 2026): es el enlace del DM «Comenta EDITA». Hero con el
- * boton principal (crear cuenta y descargar el bundle completo), las 9 tarjetas con su demo,
+ * boton principal (Pro desde el 1 dic; durante la promo, crear cuenta y descargar), las 9 tarjetas con su demo,
  * como instalarlo y las preguntas frecuentes. */
 export default async function EditBundleLanding({ params }: Props) {
   const { locale: localeParam } = await params;

@@ -1,4 +1,6 @@
 import { getDictionary } from "@/i18n/dictionaries";
+import { fillFigures } from "@/lib/plan-figures";
+import { getPlanFigures } from "@/lib/plan-figures-server";
 import { envPromo, promoSigningReady } from "@/lib/promo-server";
 import { changedFields, recentChanges } from "@/lib/promos/admin-server";
 import { collisions, isLive, winners, audienceKey } from "@/lib/promos/eleccion";
@@ -92,6 +94,7 @@ async function loadView() {
 
 export default async function Promociones() {
   await guardAdmin();
+  const figures = await getPlanFigures();
   const { state, env, site, log, rows, changes, clashes, draft } = await loadView();
   const dict = { es: getDictionary("es"), en: getDictionary("en") };
 
@@ -172,8 +175,8 @@ export default async function Promociones() {
         canWrite={state.ok}
         envDraft={draft}
         preview={{
-          es: { promo: dict.es.promo, features: dict.es.pricing.tier_pro_features },
-          en: { promo: dict.en.promo, features: dict.en.pricing.tier_pro_features },
+          es: { promo: dict.es.promo, features: fillFigures(dict.es.pricing.tier_pro_features, figures, "es") },
+          en: { promo: dict.en.promo, features: fillFigures(dict.en.pricing.tier_pro_features, figures, "en") },
         }}
       />
     </div>

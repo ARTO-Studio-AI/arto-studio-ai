@@ -21,7 +21,7 @@ export default function InstallSteps({ t, fileName, bundle = false, chatgptNote 
     <section>
       <h2 className="text-2xl font-bold">{t.install_h2}</h2>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <div className="rounded-[var(--radius-md)] border border-zinc-200 bg-white p-5">
+        <div className="min-w-0 rounded-[var(--radius-md)] border border-zinc-200 bg-white p-5">
           <h3 className="font-bold">{t.install_code_h3}</h3>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-zinc-600">
             {t.install_code_steps.map((s) => (
@@ -32,7 +32,7 @@ export default function InstallSteps({ t, fileName, bundle = false, chatgptNote 
             <code>{cmd}</code>
           </pre>
         </div>
-        <div className="rounded-[var(--radius-md)] border border-zinc-200 bg-white p-5">
+        <div className="min-w-0 rounded-[var(--radius-md)] border border-zinc-200 bg-white p-5">
           <h3 className="font-bold">{t.install_web_h3}</h3>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-zinc-600">
             {t.install_web_steps.map((s) => (

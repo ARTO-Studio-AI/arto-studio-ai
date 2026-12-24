@@ -8,6 +8,8 @@ import { Badge, Button, Card } from "@/components/ui";
 import TrackOnMount from "@/components/analytics/TrackOnMount";
 import { promoSigningReady } from "@/lib/promo-server";
 import { anyLivePromo } from "@/lib/promos/estado";
+import { fillFigures } from "@/lib/plan-figures";
+import { getPlanFigures } from "@/lib/plan-figures-server";
 import ProCheckoutButton from "./ProCheckoutButton";
 import PromoPrice from "./PromoPrice";
 
@@ -44,9 +46,10 @@ export default async function PricingPage({ params, searchParams }: Props) {
   const promoUnavailable = sp.error === "promo_unavailable";
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;
-  const t = getDictionary(locale).pricing;
+  const figures = await getPlanFigures();
+  const t = fillFigures(getDictionary(locale).pricing, figures, locale);
   // FAQ copy is shared with the homepage (lives in the `home` dict block).
-  const faqDict = getDictionary(locale).home;
+  const faqDict = fillFigures(getDictionary(locale).home, figures, locale);
   const lp = (p: string) => `/${locale}${p.startsWith("/") ? p : "/" + p}`;
   const showMxn = locale === "es" && t.mxn_note.length > 0;
   // Promos (5 nov 2026): sin ninguna promo viva (de /admin/promociones o la de
@@ -249,7 +252,7 @@ export default async function PricingPage({ params, searchParams }: Props) {
                       ) : val === "soon" ? (
                         <span className={i === 1 ? "text-white" : "text-[var(--ink-2)]"}>{t.compare_soon}</span>
                       ) : (
-                        val
+                        <span className="block max-w-[15rem]">{val}</span>
                       )}
                     </td>
                   ))}

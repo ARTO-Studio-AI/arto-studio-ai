@@ -1,14 +1,16 @@
+import Link from "next/link";
 import { buttonClass } from "@/components/ui";
 import Button from "@/components/ui/Button";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { accessFor } from "@/lib/catalogo/access";
+import { accessFor, priceLabelFor } from "@/lib/catalogo/access";
 import { getCatalog } from "@/lib/catalogo/efectivo";
 import { isProTier, type Viewer } from "@/lib/edit-bundle/access";
 import { EDIT_BUNDLE_SLUG } from "@/lib/edit-bundle/catalog";
 
 /* Boton de descarga del ARTO Edit Bundle #1 con la regla de Victor del 27 oct 2026:
- *   sin sesion             -> crear cuenta o entrar, y regresa a esta misma pagina
+ *   sin sesion, gratis     -> crear cuenta o entrar, y regresa a esta misma pagina
+ *   sin sesion, de Pro     -> a Pro (pricing), con enlace para entrar si ya es Pro
  *   gratis en promocion    -> descarga
  *   gratis desde el 1 dic -> a Pro (pricing)
  *   Pro                    -> descarga siempre
@@ -42,6 +44,24 @@ export default async function DownloadCta({ locale, slug, viewer, t, size = "lg"
   const isBundle = slug === EDIT_BUNDLE_SLUG;
   const access = accessFor(item.access, viewer, now);
   const back = `/${locale}${item.pagePath}`;
+
+  /* Sin sesion y el paquete ya es de Pro: una cuenta gratis no alcanza, asi que el boton lleva a Pro y
+   * quien ya paga entra por el enlace de abajo (24 dic 2026; antes ofrecia la cuenta gratis). */
+  if (access === "signin" && priceLabelFor(item.access, now) === "pro") {
+    return (
+      <div>
+        <Button href={`/${locale}/pricing`} size={size}>
+          {isBundle ? t.cta_pro_bundle : t.cta_pro_skill}
+        </Button>
+        <p className="mt-2 text-xs text-zinc-500">
+          {t.note_pro_signed_out}{" "}
+          <Link href={`/${locale}/login?next=${encodeURIComponent(back)}`} className="font-medium text-black underline underline-offset-2">
+            {t.cta_pro_signin}
+          </Link>
+        </p>
+      </div>
+    );
+  }
 
   if (access === "signin") {
     return (
