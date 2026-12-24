@@ -112,8 +112,8 @@ Todos los eventos llevan además lo que PostHog añade solo (`$current_url`, `$r
 | `login_completed` | cualquier otro login | `provider` | `src/app/auth/callback/route.ts` (servidor) |
 | `prompt_opened` | al renderizar el cuerpo de un prompt (no cuenta el bloqueado por tier ni el tope) | `prompt_id`, `prompt_tier`, `used`, `limit`, `tier` (`anon` \| `free` \| `pro` \| `enterprise`), `locale` | `src/app/[locale]/(marketing)/prompts/[id]/page.tsx` |
 | `free_limit_reached` | al renderizar la pantalla de tope | `prompt_id`, `tier`, `signed_in`, `locale` | misma página, rama `limitHit` |
-| `signup_wall_viewed` | al renderizar un prompt free sin sesion (registro free, 2026-10-06) | `prompt_id`, `locale` | `src/app/[locale]/(marketing)/prompts/[id]/page.tsx` |
-| `signup_wall_clicked` | clic en "Crear cuenta gratis" del muro | `prompt_id`, `locale` | `src/app/[locale]/(marketing)/prompts/[id]/SignupWall.tsx` |
+| `signup_invite_viewed` | al abrir un prompt free sin sesion (desde 2026-12-24; antes `signup_wall_viewed`) | `prompt_id`, `locale` | `src/app/[locale]/(marketing)/prompts/[id]/page.tsx` |
+| `signup_invite_clicked` | clic en "Crear cuenta gratis" bajo el prompt (antes `signup_wall_clicked`) | `prompt_id`, `locale` | `src/app/[locale]/(marketing)/prompts/[id]/SignupInvite.tsx` |
 | `login_viewed` | al renderizar `/[locale]/login` sin sesión (2026-11-05) | `locale`, `has_next`, `next_section` (sección de la ruta de vuelta, sin ids) | `src/app/[locale]/(marketing)/login/page.tsx` |
 | `signup_google_clicked` | clic en «Continuar con Google», antes de redirigir | `locale`, `has_next`, `marketing_opt_in` | `src/app/[locale]/(marketing)/login/LoginForm.tsx` |
 | `signup_email_submitted` | envío del enlace por correo (también el reenvío) | `locale`, `has_next`, `marketing_opt_in`, `has_company`, `has_role`, `resend` | `src/app/[locale]/(marketing)/login/LoginForm.tsx` |

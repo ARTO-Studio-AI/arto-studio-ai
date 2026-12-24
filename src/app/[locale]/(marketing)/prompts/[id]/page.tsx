@@ -37,7 +37,7 @@ import CopyButton from "./CopyButton";
 import AddToCollectionButton from "./AddToCollectionButton";
 import FavoriteButton from "./FavoriteButton";
 import PromptLimitReached from "./PromptLimitReached";
-import SignupWall from "./SignupWall";
+import SignupInvite from "./SignupInvite";
 import DifficultyChip from "@/components/DifficultyChip";
 import { Badge, buttonClass } from "@/components/ui";
 
@@ -47,7 +47,7 @@ interface Props {
 
 const TIER_RANK: Record<string, number> = { free: 0, pro: 1, enterprise: 2 };
 
-/** Primeras ~280 letras del prompt, cortadas en una palabra, para el muro de registro. */
+/** Primeras ~280 letras del prompt, cortadas en una palabra, para la pantalla de tope sin sesion. */
 function teaserOf(body: string): string {
   const clean = body.trim();
   if (clean.length <= 280) return clean.slice(0, Math.max(60, Math.floor(clean.length / 2))) + "…";
@@ -125,17 +125,15 @@ export default async function PromptDetail({ params }: Props) {
   }
 
   const isLocked = (TIER_RANK[prompt.tier] ?? 0) > (TIER_RANK[userTier] ?? 0);
-  /* Registro free (2026-10-06): sin sesion, un prompt free muestra solo el inicio y pide
-   * crear la cuenta gratis. No pasa por el contador (no es una apertura). */
-  const needsSignup = !user && !isLocked;
-
   /* Contador free (D7): abrir un prompt cuenta; 3 al dia para free y anonimos.
    * Se comprueba en el servidor antes de renderizar el cuerpo. Un prompt Pro
-   * bloqueado para free no cuenta: no se ve el cuerpo. */
+   * bloqueado para free no cuenta: no se ve el cuerpo.
+   * Desde el 2026-12-24 un prompt free se abre completo sin cuenta (Victor); sin sesion el
+   * sujeto es la cookie asai_vid, que src/proxy.ts pone desde la primera visita. */
   let limitHit = false;
   let resetsAtUtc = "";
   let quotaUsed: number | null = null;
-  if (user && !isUnlimitedTier(userTier)) {
+  if (!isUnlimitedTier(userTier)) {
     const [cookieStore, hdrs] = await Promise.all([cookies(), headers()]);
     const subject = getSubject({
       vid: cookieStore.get("asai_vid")?.value,
@@ -203,6 +201,7 @@ export default async function PromptDetail({ params }: Props) {
           promptId={prompt.id}
           signedIn={!!user}
           resetsAtUtc={resetsAtUtc}
+          teaser={user ? undefined : teaserOf(body)}
         />
       </article>
     );
@@ -210,10 +209,7 @@ export default async function PromptDetail({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-12">
-      {needsSignup && (
-        <TrackOnMount event="signup_wall_viewed" props={{ prompt_id: prompt.id, locale }} />
-      )}
-      {!isLocked && !needsSignup && (
+      {!isLocked && (
         <TrackOnMount
           event="prompt_opened"
           props={{
@@ -270,15 +266,15 @@ export default async function PromptDetail({ params }: Props) {
       </header>
 
       {/* Marca v2.0: con el prompt abierto, el recuadro va en azul con letra blanca y boton blanco
-        * «Copiar prompt». Bloqueado o con muro de registro se queda blanco. */}
+        * «Copiar prompt». Bloqueado se queda blanco. */}
       <section
         className={`mt-6 rounded-[var(--radius-lg)] p-6 ${
-          !isLocked && !needsSignup ? "asai-blue bg-[var(--accent)] text-white" : "border border-[var(--line)] bg-white"
+          !isLocked ? "asai-blue bg-[var(--accent)] text-white" : "border border-[var(--line)] bg-white"
         }`}
       >
         <div className="flex items-start justify-between">
-          <h2 className={`text-eyebrow ${!isLocked && !needsSignup ? "text-white" : "text-[var(--ink-2)]"}`}>{dict.prompt_label}</h2>
-          {!isLocked && !needsSignup && (
+          <h2 className={`text-eyebrow ${!isLocked ? "text-white" : "text-[var(--ink-2)]"}`}>{dict.prompt_label}</h2>
+          {!isLocked && (
             <div className="flex items-center gap-2">
               <AddToCollectionButton promptId={prompt.id} lang={lang} signedIn={!!user} />
               <CopyButton
@@ -293,9 +289,7 @@ export default async function PromptDetail({ params }: Props) {
           )}
         </div>
         <div className="relative mt-3">
-          {needsSignup ? (
-            <SignupWall locale={locale} promptId={prompt.id} teaser={teaserOf(body)} />
-          ) : isLocked ? (
+          {isLocked ? (
             <div className="relative overflow-hidden rounded-[var(--radius-md)]" data-testid="pro-locked">
               {/* Relleno sin texto real: antes iban los primeros 400 caracteres del prompt bajo
                 * un blur de CSS, y cualquiera los leia en el HTML (H-65, 2026-10-12). */}
@@ -344,12 +338,14 @@ export default async function PromptDetail({ params }: Props) {
         </div>
       </section>
 
+      {!user && !isLocked && <SignupInvite locale={locale} promptId={prompt.id} />}
+
       {isLocked && prompt.tier === "pro" && (
         <p className="mt-3 text-xs text-[var(--ink-2)]">{proDict.preview_note}</p>
       )}
 
       {/* Bloqueado se ve igual: para que sirve y que entrega ayuda a decidir si vale Pro (D28). */}
-      {(useCase || expectedOutput) && !needsSignup && (
+      {(useCase || expectedOutput) && (
         <section className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           {useCase && (
             <div className="rounded-[var(--radius-lg)] border border-[var(--line)] bg-white p-5">

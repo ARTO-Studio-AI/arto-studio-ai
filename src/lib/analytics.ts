@@ -61,8 +61,8 @@ export interface AnalyticsEvents {
   };
   free_limit_reached: { prompt_id: string; tier: AnalyticsTier; signed_in: boolean; locale: string };
   limit_cta_clicked: { cta: "pricing" | "library" | "signup"; prompt_id: string; locale: string };
-  signup_wall_viewed: { prompt_id: string; locale: string };
-  signup_wall_clicked: { prompt_id: string; locale: string };
+  signup_invite_viewed: { prompt_id: string; locale: string };
+  signup_invite_clicked: { prompt_id: string; locale: string };
   /* Embudo de registro (2026-11-05, 0 registros en 7 dias): /login visto, clic en Google,
    * envio del enlace por correo y la barra de registro de visitantes (SignupBarClient). */
   login_viewed: { locale: string; has_next: boolean; next_section: string };

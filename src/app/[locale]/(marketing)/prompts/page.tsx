@@ -127,8 +127,8 @@ export default async function CatalogPage({ params, searchParams }: Props) {
       tier = (profile?.tier as string | null) ?? "free";
       viewerUnlimited = isUnlimitedTier(tier) || (await isAdminEmailAsync(user.email));
     }
-    // Sin sesion no hay contador: abrir un prompt pide cuenta gratis (2026-10-06).
-    if (user && !isUnlimitedTier(tier)) {
+    // Free y sin sesion comparten el contador de 3 al dia (2026-12-24).
+    if (!isUnlimitedTier(tier)) {
       const [cookieStore, hdrs] = await Promise.all([cookies(), headers()]);
       const subject = getSubject({
         vid: cookieStore.get("asai_vid")?.value,
@@ -268,7 +268,7 @@ export default async function CatalogPage({ params, searchParams }: Props) {
             className="inline-flex items-center gap-2 rounded-full border border-black/30 bg-white px-3 py-1.5 text-xs font-medium text-black transition hover:border-black"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-            {locale === "es" ? "Crea tu cuenta gratis para abrir los prompts" : "Create your free account to open the prompts"}
+            {locale === "es" ? "Crea tu cuenta gratis para guardar tus favoritos" : "Create your free account to save your favorites"}
           </Link>
         )}
       </div>

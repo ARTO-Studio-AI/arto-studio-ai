@@ -23,7 +23,7 @@ type Section = { h: string; p: string[]; list?: string[] };
 const COPY: Record<"es" | "en", { title: string; updated: string; intro: string; sections: Section[]; see: string; privacy: string }> = {
   es: {
     title: "Términos del servicio",
-    updated: "Última actualización: 9 de octubre de 2026",
+    updated: "Última actualización: 24 de diciembre de 2026",
     intro:
       "Estos son los Términos del servicio («Términos») de ARTO Studio AI (creative.artostudio.ai, el «Servicio»), un producto de ARTO Group operado por ARTO Inc., sociedad constituida en Delaware, Estados Unidos, con domicilio en 101 Avenue of the Americas, Fl 8, New York, NY 10013 («nosotros»). Al usar el Servicio aceptas estos Términos. Si no estás de acuerdo, no uses el Servicio.",
     sections: [
@@ -36,7 +36,7 @@ const COPY: Record<"es" | "en", { title: string; updated: string; intro: string;
       {
         h: "Cuentas",
         p: [
-          "Para abrir los prompts completos necesitas una cuenta gratis. La cuenta gratis permite abrir 3 prompts al día. Eres responsable de lo que pase con tu cuenta: no compartas tu enlace de acceso ni tu sesión y avísanos si crees que alguien más entró.",
+          "Los prompts gratis se abren completos sin cuenta, hasta 3 al día. La cuenta gratis tiene el mismo tope y permite guardar favoritos y colecciones. Los prompts Pro necesitan el plan Pro. Eres responsable de lo que pase con tu cuenta: no compartas tu enlace de acceso ni tu sesión y avísanos si crees que alguien más entró.",
         ],
       },
       {
@@ -109,7 +109,7 @@ const COPY: Record<"es" | "en", { title: string; updated: string; intro: string;
   },
   en: {
     title: "Terms of Service",
-    updated: "Last updated: October 9, 2026",
+    updated: "Last updated: December 24, 2026",
     intro:
       "These are the Terms of Service (\"Terms\") for ARTO Studio AI (creative.artostudio.ai, the \"Service\"), an ARTO Group product operated by ARTO Inc., a Delaware corporation located at 101 Avenue of the Americas, Fl 8, New York, NY 10013 (\"we\"). By using the Service you agree to these Terms. If you don't agree, please don't use the Service.",
     sections: [
@@ -122,7 +122,7 @@ const COPY: Record<"es" | "en", { title: string; updated: string; intro: string;
       {
         h: "Accounts",
         p: [
-          "You need a free account to open full prompts. The free account lets you open 3 prompts a day. You are responsible for activity on your account: don't share your sign-in link or session, and tell us if you think someone else got in.",
+          "Free prompts open in full without an account, up to 3 a day. The free account has the same limit and lets you save favorites and collections. Pro prompts need the Pro plan. You are responsible for activity on your account: don't share your sign-in link or session, and tell us if you think someone else got in.",
         ],
       },
       {
