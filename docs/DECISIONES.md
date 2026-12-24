@@ -409,10 +409,22 @@ y la marca v2.0, que en Notion son otras decisiones; al citarlas, di «D21 del r
 |---|---|
 | **Quién** | Plan de D28, aprobado por Victor el 23 oct 2026 (fila P1 de Tasks «Portadas en las tarjetas del catálogo»). Implementó Code el 7 dic 2026 en `feat/portadas-catalogo` |
 | **Qué se decidió** | Cada una de las 12 verticales tiene su propio dibujo de formas planas (el estilo aprobado el 2026-10-10 para el blog), en negro, blanco y un acento azul sobre lima. Lo llevan las tarjetas de /prompts y de /inicio, y la cuadrícula de verticales de la home. El código del prompt y el plan van sobre la portada |
-| **Orden de /prompts** | Sin búsqueda, lo más nuevo primero (`created_at`, desempata `id`). Antes iba por `id` y la primera página eran 24 prompts de Arquitectura |
+| **Orden de /prompts** | Desde el 2026-12-24 manda la sección «Página 1 del catálogo». Antes: lo más nuevo primero (`created_at`, desempata `id`), y antes de eso por `id` |
 | **Por qué** | Que se reconozca la vertical sin leer el chip, sin gastar en imágenes y sin descargar nada: son SVG en línea de menos de 2 KB |
 | **Qué NO hacer** | No cambiar estos dibujos por fotos o imágenes generadas sin decisión de Victor. No usar rosa en los dibujos: es solo marcatexto. No poner texto dentro del SVG: es decorativo (`aria-hidden`) y el nombre de la vertical ya va en el chip |
 | **Dónde** | `src/components/VerticalArt.tsx`, `src/components/PromptCard.tsx`, `src/app/[locale]/(marketing)/page.tsx` |
+
+### Página 1 del catálogo, negocios locales y filtros por entregable y herramienta
+
+| | |
+|---|---|
+| **Quién** | Alicia (CEO de ASAI Creative), pedido del 2026-12-24 en la Bitácora. Implementó Code en `feat/catalogo-pagina-1` |
+| **Qué se decidió** | Sin filtros, la página 1 son 24 prompts escogidos de agencia, marca, video y copy (`PINNED_IDS`, 8 gratis). Sigue lo más nuevo. Los prompts de giros de barrio (taquería, fiestas, cocina económica, consultorio, local) van al final y se juntan en el filtro «Negocios locales»; siguen en su vertical y en la búsqueda |
+| **Filtros** | Entregable (brief, naming, pitch, guion, carrusel, identidad, cotización) y herramienta (Claude, ChatGPT, Midjourney, Kling / Veo, ElevenLabs, Suno), en los dos idiomas. Uno sin prompts no se pinta: hoy no hay ninguno de Kling ni Veo y la píldora sale sola cuando entre el primero. Se quitaron «Enterprise» del plan y «Cualquiera» de la herramienta |
+| **Etiquetas de la ficha** | Se muestra la lista cerrada (vertical, entregable, negocios locales), en el idioma de la página. Las etiquetas de la base no se borran: alimentan la búsqueda |
+| **Acentos** | `scripts/acentos-catalogo.ts` corrige títulos y textos en español. Corre en simulacro si no lleva `--apply`, deja respaldo y se puede regresar con `--restaurar` |
+| **Qué NO hacer** | No crear una vertical nueva en la base para negocios locales: es un filtro. Para meter un prompt que la lista de palabras no reconoce, ponle la etiqueta `negocio local`. El registro para abrir prompts gratis no cambia: es decisión de Victor del 2026-10-06 |
+| **Dónde** | `src/lib/catalog-order.ts`, `src/lib/catalog-search-server.ts`, `src/app/[locale]/(marketing)/prompts/`, `src/lib/acentos.ts` |
 
 ### Peticiones Pro: solo Pro y planes superiores, y cada petición entra a 📥 ASAI Entrada
 

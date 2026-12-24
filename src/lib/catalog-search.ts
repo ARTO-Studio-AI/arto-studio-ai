@@ -21,7 +21,7 @@ import { VERTICAL_LABEL_ES } from "@/lib/i18n";
 
 export type CatalogRow = Pick<
   Prompt,
-  "id" | "title_en" | "title_es" | "category" | "subcategory" | "ai_model" | "difficulty" | "tier" | "tags" | "is_featured"
+  "id" | "title_en" | "title_es" | "category" | "subcategory" | "ai_model" | "difficulty" | "tier" | "tags" | "is_featured" | "created_at"
 >;
 
 export interface CatalogFilters {
@@ -132,7 +132,7 @@ export function buildIndex(rows: CatalogRow[]): CatalogIndex {
 }
 
 /* Mismo criterio que listPrompts() en src/lib/supabase/queries.ts para el filtro de herramienta. */
-function modelsForGroup(group: AiGroup): Set<string> {
+export function modelsForGroup(group: AiGroup): Set<string> {
   const models = AI_TOOLS.filter((t) => t.group === group).map((t) => t.key);
   if (group === "image") models.push("dall-e");
   if (group === "any") models.push("generic");

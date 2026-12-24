@@ -5,6 +5,7 @@ type Dict = {
   language: string;
   category: string;
   ai_tool: string;
+  deliverable: string;
   difficulty: string;
   tier: string;
   filters: string;
@@ -60,6 +61,7 @@ const en: Dict = {
   language: "Language",
   category: "Category",
   ai_tool: "AI tool",
+  deliverable: "Deliverable",
   difficulty: "Difficulty",
   tier: "Tier",
   filters: "Filters",
@@ -114,7 +116,8 @@ const es: Dict = {
   catalog: "Catálogo",
   language: "Idioma",
   category: "Categoría",
-  ai_tool: "Herramienta AI",
+  ai_tool: "Herramienta",
+  deliverable: "Entregable",
   difficulty: "Dificultad",
   tier: "Plan",
   filters: "Filtros",

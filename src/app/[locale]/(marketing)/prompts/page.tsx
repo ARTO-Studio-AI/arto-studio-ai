@@ -2,7 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cookies, headers } from "next/headers";
 import { listPrompts } from "@/lib/supabase/queries";
-import { searchPrompts } from "@/lib/catalog-search-server";
+import { browsePrompts, catalogFacets, searchPrompts } from "@/lib/catalog-search-server";
+import {
+  DELIVERABLE_LABEL, DELIVERABLES, LOCAL_LABEL, oneOf, SECTOR_LOCAL, TOOL_LABEL, TOOLS, type ListFilters,
+} from "@/lib/catalog-order";
 import { MAX_QUERY_LENGTH } from "@/lib/catalog-search";
 import { createClient } from "@/lib/supabase/server";
 import { getSubject, getUsed, isUnlimitedTier } from "@/lib/prompt-limit";
@@ -13,7 +16,6 @@ import { getProPromptCount } from "@/lib/pro-count";
 import { isAdminEmailAsync } from "@/lib/auth";
 import { getDictionary } from "@/i18n/dictionaries";
 import {
-  AI_GROUPS,
   CATEGORY_STYLES,
   DIFFICULTY_STYLES,
   TIER_STYLES,
@@ -26,7 +28,6 @@ import {
 import {
   t,
   type Lang,
-  AI_GROUP_LABEL_ES,
   DIFFICULTY_LABEL_ES,
   VERTICAL_LABEL_ES,
 } from "@/lib/i18n";
@@ -40,8 +41,7 @@ const CATEGORIES: Category[] = [
   "branding","graphic_design","copywriting","photography","video","ux_ui","illustration","marketing","music","architecture","fashion","creative_productivity",
 ];
 const DIFFICULTIES: Difficulty[] = ["beginner","intermediate","advanced","expert"];
-const TIERS: Tier[] = ["free","pro","enterprise"];
-const AI_GROUP_LIST: AiGroup[] = ["text","image","video","music","voice","any"];
+const TIERS: Tier[] = ["free","pro"];
 
 /* Pildoras de filtro (H-70, D28): solo la activa va rellena; las demas en contorno. En celular
  * miden 44 px de alto para el dedo; desde sm vuelven a su tamano compacto. */
@@ -53,7 +53,10 @@ interface SearchParams {
   category?: string;
   difficulty?: string;
   tier?: string;
-  group?: string;
+  group?: string; // enlaces viejos: ya no hay pildora, el filtro sigue funcionando
+  tool?: string;
+  deliverable?: string;
+  sector?: string;
   q?: string;
   page?: string;
 }
@@ -81,20 +84,30 @@ export default async function CatalogPage({ params, searchParams }: Props) {
   const page = Math.max(1, parseInt(sp.page || "1", 10));
 
   const q = (sp.q ?? "").trim().slice(0, MAX_QUERY_LENGTH);
-  const filters = {
+  const filters: ListFilters = {
     category: sp.category as Category | undefined,
     difficulty: sp.difficulty as Difficulty | undefined,
     tier: sp.tier as Tier | undefined,
     aiGroup: sp.group as AiGroup | undefined,
+    tool: oneOf(TOOLS, sp.tool),
+    deliverable: oneOf(DELIVERABLES, sp.deliverable),
+    local: sp.sector === SECTOR_LOCAL,
   };
-  // Con palabra, el indice en memoria (acentos, ambos idiomas, errores de dedo); sin ella, la base.
-  const { prompts, total, totalPages } = q
-    ? await searchPrompts(q, filters, lang, page)
-    : await listPrompts({ ...filters, lang }, page);
+  /* Todo sale del indice en memoria: la busqueda (acentos, ambos idiomas, errores de dedo) y el orden
+   * de catalog-order.ts. Si no se puede cargar, la lista sale de la base por fecha. */
+  const [{ prompts, total, totalPages }, facets] = await Promise.all([
+    q
+      ? searchPrompts(q, filters, lang, page)
+      : browsePrompts(filters, page).catch((error) => {
+          console.error("[prompts] sin indice, lista por fecha:", error instanceof Error ? error.message : error);
+          return listPrompts({ category: filters.category, difficulty: filters.difficulty, tier: filters.tier, aiGroup: filters.aiGroup, lang }, page);
+        }),
+    catalogFacets().catch(() => ({ tools: [], deliverables: [], local: false })),
+  ]);
 
   // Filtros activos sin q ni page, para que el campo de busqueda no los pierda.
   const activeFilters: Record<string, string> = {};
-  for (const k of ["category", "difficulty", "tier", "group"] as const) {
+  for (const k of ["category", "difficulty", "tier", "group", "tool", "deliverable", "sector"] as const) {
     if (sp[k]) activeFilters[k] = sp[k] as string;
   }
 
@@ -145,8 +158,15 @@ export default async function CatalogPage({ params, searchParams }: Props) {
     lang === "es" ? VERTICAL_LABEL_ES[c] ?? VERTICALS[c].label_en : VERTICALS[c].label_en;
   const labelDifficulty = (d: Difficulty): string =>
     lang === "es" ? DIFFICULTY_LABEL_ES[d] ?? DIFFICULTY_STYLES[d].label : DIFFICULTY_STYLES[d].label;
-  const labelAiGroup = (g: AiGroup): string =>
-    lang === "es" ? AI_GROUP_LABEL_ES[g] ?? AI_GROUPS[g].label : AI_GROUPS[g].label;
+  const pill = (key: "tool" | "deliverable" | "sector", value: string, label: string) => {
+    const active = sp[key] === value;
+    return (
+      <Link key={value} href={qs({ [key]: active ? "" : value, page: "1" })} className={active ? PILL_ACTIVE : PILL_OUTLINE} aria-current={active ? "true" : undefined}>
+        {active && <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />}
+        {label}
+      </Link>
+    );
+  };
 
   const activeCount = Object.keys(activeFilters).length;
   // Mismas filas en celular (plegadas) y en escritorio (a la vista).
@@ -166,23 +186,22 @@ export default async function CatalogPage({ params, searchParams }: Props) {
               </Link>
             );
           })}
+          {facets.local && pill("sector", SECTOR_LOCAL, LOCAL_LABEL[lang])}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="w-24 shrink-0 text-[var(--ink-2)]">{dict.ai_tool}</span>
-          {AI_GROUP_LIST.map((v) => {
-            const active = sp.group === v;
-            const meta = AI_GROUPS[v];
-            const next = qs({ group: active ? "" : v, page: "1" });
-            const cls = active ? PILL_ACTIVE : `${PILL} ${meta.chip} hover:bg-[var(--lime)]`;
-            return (
-              <Link key={v} href={next} className={cls} aria-current={active ? "true" : undefined}>
-                {active && <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />}
-                {labelAiGroup(v)}
-              </Link>
-            );
-          })}
-        </div>
+        {facets.deliverables.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="w-24 shrink-0 text-[var(--ink-2)]">{dict.deliverable}</span>
+            {facets.deliverables.map((d) => pill("deliverable", d, DELIVERABLE_LABEL[d][lang]))}
+          </div>
+        )}
+
+        {facets.tools.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="w-24 shrink-0 text-[var(--ink-2)]">{dict.ai_tool}</span>
+            {facets.tools.map((x) => pill("tool", x, TOOL_LABEL[x]))}
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-2">
           <span className="w-24 shrink-0 text-[var(--ink-2)]">{dict.difficulty}</span>
@@ -223,9 +242,9 @@ export default async function CatalogPage({ params, searchParams }: Props) {
           })}
         </div>
 
-        {(sp.category || sp.difficulty || sp.tier || sp.group || sp.q) && (
+        {(activeCount > 0 || sp.q) && (
           <div>
-            <Link href={qs({ category: "", difficulty: "", tier: "", group: "", q: "", page: "1" })} className="inline-flex min-h-[44px] items-center text-xs text-[var(--ink-2)] underline sm:min-h-0">
+            <Link href={qs({ category: "", difficulty: "", tier: "", group: "", tool: "", deliverable: "", sector: "", q: "", page: "1" })} className="inline-flex min-h-[44px] items-center text-xs text-[var(--ink-2)] underline sm:min-h-0">
               {dict.clear_filters}
             </Link>
           </div>
