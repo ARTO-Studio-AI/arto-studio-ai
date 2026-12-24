@@ -36,19 +36,15 @@ const VERTICAL_COUNT = Object.keys(VERTICALS).length;
 const COPY = {
   es: {
     eyebrow: "Cuenta gratis · ARTO Studio AI",
-    h1_before: "Abre",
+    h1_before: "Guarda",
     h1_accent: (free: string) => `${free} prompts gratis`,
-    h1_after: "con tu cuenta",
+    h1_after: "en tu cuenta",
     h1_plain: "Crea tu cuenta gratis",
     lead: "Prompts de branding, diseño, copy, video y marketing escritos con la metodología de ARTO. Entras con Google en un clic o con un enlace a tu correo. Si ya tienes cuenta, entras igual.",
     benefits: (s: { free: string; total: string } | null) => [
       {
-        title: s ? `${s.free} prompts gratis completos` : "Prompts gratis completos",
-        body: `Ábrelos y cópialos enteros, hasta ${FREE_DAILY_OPENS} al día.`,
-      },
-      {
         title: s ? `${s.total} prompts en ${VERTICAL_COUNT} verticales` : `Todo el catálogo en ${VERTICAL_COUNT} verticales`,
-        body: "Busca en todo el catálogo, en español y en inglés.",
+        body: `Busca en todo el catálogo y abre ${FREE_DAILY_OPENS} gratis al día, en español y en inglés.`,
       },
       { title: "Favoritos y colecciones", body: "Guarda los que te sirven y ármalos por proyecto." },
       { title: "Lo nuevo primero", body: "Te avisamos antes que a nadie cuando salgan los packs de skills." },
@@ -61,19 +57,15 @@ const COPY = {
   },
   en: {
     eyebrow: "Free account · ARTO Studio AI",
-    h1_before: "Open",
+    h1_before: "Save",
     h1_accent: (free: string) => `${free} free prompts`,
-    h1_after: "with your account",
+    h1_after: "to your account",
     h1_plain: "Create your free account",
     lead: "Branding, design, copy, video and marketing prompts written with ARTO's method. Sign in with Google in one click or with a link to your email. Already have an account? Same way in.",
     benefits: (s: { free: string; total: string } | null) => [
       {
-        title: s ? `${s.free} full free prompts` : "Full free prompts",
-        body: `Open and copy them whole, up to ${FREE_DAILY_OPENS} a day.`,
-      },
-      {
         title: s ? `${s.total} prompts across ${VERTICAL_COUNT} verticals` : `The whole catalog across ${VERTICAL_COUNT} verticals`,
-        body: "Search the full catalog, in English and Spanish.",
+        body: `Search the full catalog and open ${FREE_DAILY_OPENS} free prompts a day, in English and Spanish.`,
       },
       { title: "Favorites and collections", body: "Save the ones that work and group them by project." },
       { title: "New stuff first", body: "We tell you before anyone else when the skill packs ship." },

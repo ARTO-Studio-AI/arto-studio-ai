@@ -29,7 +29,7 @@ export const TUTORIALS: Tutorial[] = [
           "El guion de un reel de 30 segundos y la lista de tomas para grabarlo en una hora.",
         ],
         closing:
-          "Cuatro de los cinco prompts de este tutorial son gratis: con tu cuenta los abres hoy mismo. El de nombre e identidad verbal es Pro.",
+          "Cuatro de los cinco prompts de este tutorial son gratis: abres tres al día, sin cuenta. El de nombre e identidad verbal es Pro.",
         coverWord: "Abre.",
       },
       en: {
@@ -46,7 +46,7 @@ export const TUTORIALS: Tutorial[] = [
           "A 30-second reel script and the shot list to film it in one hour.",
         ],
         closing:
-          "Four of the five prompts in this tutorial are free: open them today with your account. The name and verbal identity prompt is Pro.",
+          "Four of the five prompts in this tutorial are free: open three a day, no account needed. The name and verbal identity prompt is Pro.",
         coverWord: "Open.",
       },
     },

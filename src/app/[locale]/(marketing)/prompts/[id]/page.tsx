@@ -129,7 +129,7 @@ export default async function PromptDetail({ params }: Props) {
    * Se comprueba en el servidor antes de renderizar el cuerpo. Un prompt Pro
    * bloqueado para free no cuenta: no se ve el cuerpo.
    * Desde el 2026-12-24 un prompt free se abre completo sin cuenta (Victor); sin sesion el
-   * sujeto es la cookie asai_vid, o la IP si no hay cookie. */
+   * sujeto es la cookie asai_vid, que src/proxy.ts pone desde la primera visita. */
   let limitHit = false;
   let resetsAtUtc = "";
   let quotaUsed: number | null = null;
