@@ -169,5 +169,10 @@ group by 1, 2 order by 3 desc;
   debe traer `asai_utm=` con esos valores.
 - PostHog: en el HTML de producción aparece el chunk de `posthog-js` y el navegador hace peticiones a
   `us.i.posthog.com/e/`. En PostHog → Activity, los eventos llegan con nombre y propiedades de la tabla §4.
+- **Comprobado en producción el 24 dic 2026** (navegador limpio, `/es/pricing` y `/es/prompts`, «Aceptar todo»): GA4
+  `G-3FSDZTH3NZ` manda `page_view` y `promo_modal_shown`; el Pixel de Meta `1786082372609082` manda `PageView`; PostHog
+  manda a `us.i.posthog.com/e/`. Antes de aceptar no sale nada de ninguno (D10, D17, D19): que el HTML no traiga los ids es
+  correcto. PostHog no manda nada si detecta un navegador automático (`webdriver` o `HeadlessChrome` en
+  `navigator.userAgentData`): una prueba con Playwright sin ocultarlo parece un fallo y no lo es.
 - Vercel: en el HTML están los scripts `/_vercel/insights/script.js` y `/_vercel/speed-insights/script.js`.
 - Base: `select column_name from information_schema.columns where table_name = 'profiles' and column_name in ('company','role','signup_source','utm_source','signup_locale');` devuelve las cinco.
