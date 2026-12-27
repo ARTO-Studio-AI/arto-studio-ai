@@ -41,7 +41,7 @@ describe("isCrawlerOnFilterCombo", () => {
     }
   });
   it("no toca a personas, telefonos Cubot, vistas previas ni peticiones sin user agent", () => {
-    for (const ua of [CHROME, "Mozilla/5.0 (Linux; Android 13; CUBOT NOTE 30) Chrome/120.0 Mobile", "Twitterbot/1.0", null]) {
+    for (const ua of [CHROME, "Mozilla/5.0 (Linux; Android 13; CUBOT NOTE 30) Chrome/120.0 Mobile", "Twitterbot/1.0", "Mozilla/5.0 (compatible; ChatGPT-User/1.0; +https://openai.com/bot)", "AdsBot-Google (+http://www.google.com/adsbot.html)", null]) {
       expect(combo("category=branding&tier=free", ua), String(ua)).toBe(false);
     }
   });

@@ -20,14 +20,14 @@ export function catalogQuery(values: Partial<Record<(typeof FILTER_KEYS)[number]
 /** Reglas de robots.txt: un filtro que va despues de otro parametro es una combinacion. */
 export const ROBOTS_FILTER_COMBOS = FILTER_KEYS.map((key) => `/*/prompts?*&${key}=`);
 
-/* Rastreadores que se identifican. Fuera quedan los telefonos Cubot y los que arman la vista previa
- * de una liga compartida. */
+/* Rastreadores que se identifican. Fuera quedan los telefonos Cubot, los que arman la vista previa de
+ * una liga compartida, los que abren una liga porque una persona lo pidio y la revision de anuncios. */
 const CRAWLER = /(?<!cu)bot\b|crawler|spider/i;
-const LINK_PREVIEW = /twitterbot|linkedinbot|slackbot|telegrambot|discordbot|pinterestbot/i;
+const ALLOWED = /twitterbot|linkedinbot|slackbot|telegrambot|discordbot|pinterestbot|redditbot|mastodon|chatgpt-user|adsbot-google/i;
 
 /** true si un rastreador pide el listado con dos o mas filtros combinados. */
 export function isCrawlerOnFilterCombo(pathname: string, params: URLSearchParams, userAgent: string | null): boolean {
   if (!/^\/(?:es|en)\/prompts\/?$/.test(pathname)) return false;
   if (FILTER_KEYS.filter((key) => params.get(key)).length < 2) return false;
-  return !!userAgent && CRAWLER.test(userAgent) && !LINK_PREVIEW.test(userAgent);
+  return !!userAgent && CRAWLER.test(userAgent) && !ALLOWED.test(userAgent);
 }
