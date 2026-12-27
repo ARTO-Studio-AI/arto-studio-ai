@@ -7,6 +7,7 @@ import { LOCALES, DEFAULT_LOCALE, type Locale, isLocale } from "@/i18n/config";
 import { LOCALE_HEADER } from "@/lib/seo";
 import { UTM_COOKIE, UTM_COOKIE_MAX_AGE, buildFirstTouch, serializeFirstTouch } from "@/lib/attribution";
 import { CONSENT_COOKIE, analyticsAllowed } from "@/lib/consent";
+import { isCrawlerOnFilterCombo } from "@/lib/catalog-crawl";
 
 /* Next.js 16 renamed middleware → proxy. This file does four things on every
  * request:
@@ -178,6 +179,12 @@ export async function proxy(request: NextRequest) {
   // 1. Locale redirect (early exit if applicable).
   const localeJump = localeRedirect(request);
   if (localeJump) return localeJump;
+
+  // Rastreador en una combinacion de filtros: se corta aqui, sin sesion ni pagina. robots.txt ya lo
+  // pide, pero cada rastreador tarda hasta un dia en volver a leerlo.
+  if (isCrawlerOnFilterCombo(request.nextUrl.pathname, request.nextUrl.searchParams, request.headers.get("user-agent"))) {
+    return new NextResponse(null, { status: 403 });
+  }
 
   // 2. Visitor id. Set on the request too so the Server Components of this
   //    same request already see it (same trick Supabase uses for its cookies).

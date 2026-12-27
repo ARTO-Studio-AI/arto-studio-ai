@@ -43,6 +43,7 @@ export default function PromptCard({ prompt: p, locale, locked, lockedTitle, loc
 
   return (
     <Link
+      prefetch={false}
       href={`/${locale}/prompts/${p.id}`}
       className="group relative block h-full overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-white transition hover:-translate-y-0.5 hover:border-black hover:shadow-[var(--shadow-md)]"
       title={locked ? lockedTitle : undefined}

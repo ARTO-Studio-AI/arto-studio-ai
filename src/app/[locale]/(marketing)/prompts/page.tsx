@@ -7,6 +7,7 @@ import {
   DELIVERABLE_LABEL, DELIVERABLES, LOCAL_LABEL, oneOf, SECTOR_LOCAL, TOOL_LABEL, TOOLS, type ListFilters,
 } from "@/lib/catalog-order";
 import { MAX_QUERY_LENGTH } from "@/lib/catalog-search";
+import { catalogQuery } from "@/lib/catalog-crawl";
 import { createClient } from "@/lib/supabase/server";
 import { getSubject, getUsed, isUnlimitedTier } from "@/lib/prompt-limit";
 import PromptQuota from "@/components/PromptQuota";
@@ -145,13 +146,13 @@ export default async function CatalogPage({ params, searchParams }: Props) {
   const proCount = viewerUnlimited ? null : await getProPromptCount();
   const proDict = getDictionary(locale).pro_unlock;
 
+  /* Los enlaces del listado van sin prefetch: con el, abrir /prompts pedia al servidor mas de 80
+   * listas y fichas que nadie habia tocado (27 dic 2026). */
   // qs() preserves filter state across links. Locale lives in the path,
   // not the query, so the language toggle moved to the Nav LangSwitcher.
   const qs = (overrides: Partial<SearchParams>) => {
-    const merged = { ...sp, ...overrides };
-    const params = new URLSearchParams();
-    for (const [k, v] of Object.entries(merged)) if (v) params.set(k, String(v));
-    return `?${params.toString()}`;
+    const query = catalogQuery({ ...sp, ...overrides });
+    return query ? `/${locale}/prompts?${query}` : `/${locale}/prompts`;
   };
 
   const labelCategory = (c: Category): string =>
@@ -161,7 +162,7 @@ export default async function CatalogPage({ params, searchParams }: Props) {
   const pill = (key: "tool" | "deliverable" | "sector", value: string, label: string) => {
     const active = sp[key] === value;
     return (
-      <Link key={value} href={qs({ [key]: active ? "" : value, page: "1" })} className={active ? PILL_ACTIVE : PILL_OUTLINE} aria-current={active ? "true" : undefined}>
+      <Link key={value} prefetch={false} rel="nofollow" href={qs({ [key]: active ? "" : value, page: "1" })} className={active ? PILL_ACTIVE : PILL_OUTLINE} aria-current={active ? "true" : undefined}>
         {active && <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />}
         {label}
       </Link>
@@ -180,7 +181,7 @@ export default async function CatalogPage({ params, searchParams }: Props) {
             const next = qs({ category: active ? "" : v, page: "1" });
             const cls = active ? PILL_ACTIVE : `${PILL} ${style.chip} hover:bg-[var(--lime)]`;
             return (
-              <Link key={v} href={next} className={cls} aria-current={active ? "true" : undefined}>
+              <Link key={v} prefetch={false} rel="nofollow" href={next} className={cls} aria-current={active ? "true" : undefined}>
                 {active && <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />}
                 {labelCategory(v)}
               </Link>
@@ -210,7 +211,7 @@ export default async function CatalogPage({ params, searchParams }: Props) {
             const next = qs({ difficulty: active ? "" : v, page: "1" });
             const dots = DIFFICULTY_STYLES[v].dots;
             return (
-              <Link key={v} href={next} className={active ? PILL_ACTIVE : PILL_OUTLINE} aria-current={active ? "true" : undefined}>
+              <Link key={v} prefetch={false} rel="nofollow" href={next} className={active ? PILL_ACTIVE : PILL_OUTLINE} aria-current={active ? "true" : undefined}>
                 {active ? (
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
                 ) : (
@@ -234,7 +235,7 @@ export default async function CatalogPage({ params, searchParams }: Props) {
             const next = qs({ tier: active ? "" : v, page: "1" });
             const cls = active ? PILL_ACTIVE : PILL_OUTLINE;
             return (
-              <Link key={v} href={next} className={cls} aria-current={active ? "true" : undefined}>
+              <Link key={v} prefetch={false} rel="nofollow" href={next} className={cls} aria-current={active ? "true" : undefined}>
                 {active && <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />}
                 {style.label}
               </Link>
@@ -244,7 +245,7 @@ export default async function CatalogPage({ params, searchParams }: Props) {
 
         {(activeCount > 0 || sp.q) && (
           <div>
-            <Link href={qs({ category: "", difficulty: "", tier: "", group: "", tool: "", deliverable: "", sector: "", q: "", page: "1" })} className="inline-flex min-h-[44px] items-center text-xs text-[var(--ink-2)] underline sm:min-h-0">
+            <Link prefetch={false} href={qs({ category: "", difficulty: "", tier: "", group: "", tool: "", deliverable: "", sector: "", q: "", page: "1" })} className="inline-flex min-h-[44px] items-center text-xs text-[var(--ink-2)] underline sm:min-h-0">
               {dict.clear_filters}
             </Link>
           </div>
@@ -319,11 +320,13 @@ export default async function CatalogPage({ params, searchParams }: Props) {
       {totalPages > 1 && (
         <nav className="mt-10 flex items-center justify-between text-sm">
           <Link
+            prefetch={false}
             href={qs({ page: String(Math.max(1, page - 1)) })}
             className={`rounded-[var(--radius-sm)] border border-black/30 px-3 py-1.5 ${page === 1 ? "pointer-events-none opacity-40" : "hover:border-black"}`}
           >{dict.previous}</Link>
           <span className="text-[var(--ink-2)]">{dict.page_label(page, totalPages)}</span>
           <Link
+            prefetch={false}
             href={qs({ page: String(Math.min(totalPages, page + 1)) })}
             className={`rounded-[var(--radius-sm)] border border-black/30 px-3 py-1.5 ${page >= totalPages ? "pointer-events-none opacity-40" : "hover:border-black"}`}
           >{dict.next}</Link>
