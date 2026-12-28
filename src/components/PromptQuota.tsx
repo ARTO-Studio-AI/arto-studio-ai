@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/config";
-import { FREE_DAILY_OPENS } from "@/lib/prompt-limit";
+import { FREE_DAILY_OPENS } from "@/lib/daily-limit";
 
 /* Indicador discreto del contador free: "Te quedan 2 de 3 prompts hoy".
  * Se renderiza solo para free y anonimos; los planes pagados no lo ven.

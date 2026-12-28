@@ -1,15 +1,16 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { LOCALES, DEFAULT_LOCALE, type Locale, isLocale } from "@/i18n/config";
-// Request header the root layout reads to set <html lang>. The root layout
-// sits above [locale] so it cannot read the segment param; the proxy sees
-// the path on every request and forwards the resolved locale here.
+// Request header with the locale of the URL. Only the 404 page reads it
+// (not-found gets no params); layouts take the locale from the segment.
 import { LOCALE_HEADER } from "@/lib/seo";
 import { UTM_COOKIE, UTM_COOKIE_MAX_AGE, buildFirstTouch, serializeFirstTouch } from "@/lib/attribution";
 import { CONSENT_COOKIE, analyticsAllowed } from "@/lib/consent";
 import { isCrawlerOnFilterCombo } from "@/lib/catalog-crawl";
+import { internalCatalogPath, isCatalogListing, isInternalCatalogPath } from "@/lib/catalog-views";
+import { hasSupabaseSessionCookie } from "@/lib/signup-bar";
 
-/* Next.js 16 renamed middleware → proxy. This file does four things on every
+/* Next.js 16 renamed middleware → proxy. This file does five things on every
  * request:
  *
  *   1. Locale routing: every public marketing path must live under /<locale>/.
@@ -39,6 +40,11 @@ import { isCrawlerOnFilterCombo } from "@/lib/catalog-crawl";
  *      Only with analytics consent (`asai_consent` = "all", H-48, 9 oct 2026).
  *      Without it nothing is written; if the visitor accepts later, the cookie
  *      banner writes the first touch of the page it was opened on.
+ *
+ *   5. Catalog cache: /<locale>/prompts is rewritten to the internal route that
+ *      is served from cache, or to the live search (src/lib/catalog-views.ts).
+ *      The address the person sees does not change. Without a session cookie
+ *      the listing does not even create the Supabase client.
  *
  * Order matters: locale redirect runs first because Supabase doesn't care
  * about pathname; redirecting cheaply avoids an auth call when we already
@@ -168,10 +174,16 @@ function localeOfPath(pathname: string): Locale {
 }
 
 /* NextResponse.next() forwarding the (possibly cookie-mutated) request
- * headers plus the resolved locale header. */
+ * headers plus the resolved locale header. The catalog listing is a rewrite
+ * to its internal route, with the same headers and query. */
 function nextWithLocale(request: NextRequest, locale: Locale): NextResponse {
   const headers = new Headers(request.headers);
   headers.set(LOCALE_HEADER, locale);
+  if (isCatalogListing(request.nextUrl.pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${locale}${internalCatalogPath(url.searchParams)}`;
+    return NextResponse.rewrite(url, { request: { headers } });
+  }
   return NextResponse.next({ request: { headers } });
 }
 
@@ -186,6 +198,13 @@ export async function proxy(request: NextRequest) {
     return new NextResponse(null, { status: 403 });
   }
 
+  // Las rutas internas del catalogo no son direcciones publicas.
+  if (isInternalCatalogPath(request.nextUrl.pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${localeOfPath(url.pathname)}/prompts`;
+    return NextResponse.redirect(url, 307);
+  }
+
   // 2. Visitor id. Set on the request too so the Server Components of this
   //    same request already see it (same trick Supabase uses for its cookies).
   let newVisitorId: string | null = null;
@@ -198,26 +217,29 @@ export async function proxy(request: NextRequest) {
 
   // 3. Supabase session refresh.
   let response = nextWithLocale(request, locale);
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-          response = nextWithLocale(request, locale);
-          cookiesToSet.forEach(({ name, value, options }) =>
-            response.cookies.set(name, value, options),
-          );
+  // El listado sin cookie de sesion no necesita Supabase: el HTML sale de la cache.
+  if (!isCatalogListing(request.nextUrl.pathname) || hasSupabaseSessionCookie(request.headers.get("cookie"))) {
+    const supabase = createServerClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      {
+        cookies: {
+          getAll() {
+            return request.cookies.getAll();
+          },
+          setAll(cookiesToSet) {
+            cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+            response = nextWithLocale(request, locale);
+            cookiesToSet.forEach(({ name, value, options }) =>
+              response.cookies.set(name, value, options),
+            );
+          },
         },
       },
-    },
-  );
+    );
 
-  await supabase.auth.getUser();
+    await supabase.auth.getUser();
+  }
 
   if (newVisitorId) {
     response.cookies.set(VISITOR_COOKIE, newVisitorId, {

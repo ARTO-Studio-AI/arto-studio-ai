@@ -126,8 +126,8 @@ Todos los eventos llevan además lo que PostHog añade solo (`$current_url`, `$r
 | `promo_expired_seen` | visitante sin sesión cuyo reloj de una promo viva ya venció (una vez por sesión del navegador) | `locale`, `path_section`, `promo_id` | `src/components/SignupBarClient.tsx` |
 | `limit_cta_clicked` | clic en un CTA de la pantalla de tope | `cta` (`pricing` \| `library` \| `signup`), `prompt_id`, `locale` | `src/app/[locale]/(marketing)/prompts/[id]/PromptLimitReached.tsx` |
 | `prompt_copied` | clic en Copiar | `prompt_id`, `prompt_tier`, `locale` | `src/app/[locale]/(marketing)/prompts/[id]/CopyButton.tsx` |
-| `search_performed` | respuesta de `/api/search` (ok o error) | `lang`, `query_length`, `results_count`, `ok` | `src/app/[locale]/(marketing)/prompts/SmartSearch.tsx` |
-| `catalog_search` | la búsqueda por palabra del catálogo mostró resultados para una consulta (D28) | `lang`, `query_length`, `results_count` | `src/app/[locale]/(marketing)/prompts/KeywordSearch.tsx` |
+| `search_performed` | respuesta de `/api/search` (ok o error) | `lang`, `query_length`, `results_count`, `ok` | `src/app/[locale]/(catalogo)/prompts/SmartSearch.tsx` |
+| `catalog_search` | la búsqueda por palabra del catálogo mostró resultados para una consulta (D28) | `lang`, `query_length`, `results_count` | `src/app/[locale]/(catalogo)/prompts/KeywordSearch.tsx` |
 | `home_search_submitted` | envío del buscador abierto de la home, con algo escrito (2026-11-05). La llegada al catálogo dispara además `catalog_search` | `locale`, `query_length` | `src/app/[locale]/(marketing)/HomeSearch.tsx` |
 | `favorite_added` | favorito guardado con éxito (quitar no cuenta) | `prompt_id` | `src/app/[locale]/(marketing)/prompts/[id]/FavoriteButton.tsx` |
 | `pricing_viewed` | al montar `/[locale]/pricing` | `locale`, `signed_in` | `src/app/[locale]/(marketing)/pricing/page.tsx` |

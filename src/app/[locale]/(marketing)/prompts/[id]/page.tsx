@@ -5,6 +5,7 @@ import { getPrompt } from "@/lib/supabase/queries";
 import { createClient } from "@/lib/supabase/server";
 import { FREE_DAILY_OPENS, getSubject, getUsed, isUnlimitedTier, openForTier } from "@/lib/prompt-limit";
 import PromptQuota from "@/components/PromptQuota";
+import RememberQuota from "@/components/RememberQuota";
 import ProUnlockBanner from "@/components/ProUnlockBanner";
 import LockIcon from "@/components/LockIcon";
 import TrackedLink from "@/components/analytics/TrackedLink";
@@ -185,6 +186,7 @@ export default async function PromptDetail({ params }: Props) {
   if (limitHit) {
     return (
       <article className="mx-auto max-w-3xl px-6 py-12">
+        {!user && quotaUsed !== null && <RememberQuota used={quotaUsed} />}
         <TrackOnMount
           event="free_limit_reached"
           props={{ prompt_id: prompt.id, tier: analyticsTier, signed_in: !!user, locale }}
@@ -209,6 +211,7 @@ export default async function PromptDetail({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-12">
+      {!user && quotaUsed !== null && <RememberQuota used={quotaUsed} />}
       {!isLocked && (
         <TrackOnMount
           event="prompt_opened"

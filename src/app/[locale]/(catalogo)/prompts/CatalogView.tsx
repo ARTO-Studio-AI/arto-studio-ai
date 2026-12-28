@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { cookies, headers } from "next/headers";
 import { listPrompts } from "@/lib/supabase/queries";
 import { browsePrompts, catalogFacets, searchPrompts } from "@/lib/catalog-search-server";
 import {
@@ -8,13 +6,9 @@ import {
 } from "@/lib/catalog-order";
 import { MAX_QUERY_LENGTH } from "@/lib/catalog-search";
 import { catalogQuery } from "@/lib/catalog-crawl";
-import { createClient } from "@/lib/supabase/server";
-import { getSubject, getUsed, isUnlimitedTier } from "@/lib/prompt-limit";
-import PromptQuota from "@/components/PromptQuota";
+import { pageNumber, type CatalogParams } from "@/lib/catalog-views";
 import ProUnlockBanner from "@/components/ProUnlockBanner";
-import PromptCard from "@/components/PromptCard";
 import { getProPromptCount } from "@/lib/pro-count";
-import { isAdminEmailAsync } from "@/lib/auth";
 import { getDictionary } from "@/i18n/dictionaries";
 import {
   CATEGORY_STYLES,
@@ -32,11 +26,9 @@ import {
   DIFFICULTY_LABEL_ES,
   VERTICAL_LABEL_ES,
 } from "@/lib/i18n";
-import { isLocale, type Locale } from "@/i18n/config";
-import type { Metadata } from "next";
-import { localeOf, pageMetadata } from "@/lib/seo";
-import SmartSearch from "./SmartSearch";
-import KeywordSearch from "./KeywordSearch";
+import type { Locale } from "@/i18n/config";
+import { PublishList } from "./CatalogShell";
+import { CatalogCards, MobileFilters, QuotaAndSignup, UnlessUnlimited } from "./Personal";
 
 const CATEGORIES: Category[] = [
   "branding","graphic_design","copywriting","photography","video","ux_ui","illustration","marketing","music","architecture","fashion","creative_productivity",
@@ -50,39 +42,17 @@ const PILL = "inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py
 const PILL_ACTIVE = `${PILL} bg-black font-semibold text-white`;
 const PILL_OUTLINE = `${PILL} border border-black/30 bg-white text-black hover:border-black`;
 
-interface SearchParams {
-  category?: string;
-  difficulty?: string;
-  tier?: string;
-  group?: string; // enlaces viejos: ya no hay pildora, el filtro sigue funcionando
-  tool?: string;
-  deliverable?: string;
-  sector?: string;
-  q?: string;
-  page?: string;
-}
-
-interface Props {
-  params: Promise<{ locale: string }>;
-  searchParams: Promise<SearchParams>;
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  return pageMetadata("prompts", localeOf(locale));
-}
-
-export default async function CatalogPage({ params, searchParams }: Props) {
-  const { locale: localeParam } = await params;
-  if (!isLocale(localeParam)) notFound();
-  const locale = localeParam as Locale;
+/* El listado, igual para todos (28 dic 2026): sin sesion, sin plan y sin contador. Lo pintan dos
+ * paginas: vista/ (en cache) y buscar/ (al momento). Lo que cambia por persona esta en Personal.tsx.
+ *
+ * cached: la version que se guarda no usa la lista de respaldo. Si el indice falla, lanza: Next
+ * conserva la ultima copia buena en vez de guardar una incompleta. */
+export default async function CatalogView({ locale, sp, cached }: { locale: Locale; sp: CatalogParams; cached: boolean }) {
   // Bridge: the catalog's older i18n module uses a Lang alias that is
   // structurally identical to Locale. Pass it through.
   const lang: Lang = locale;
   const dict = t(lang);
-
-  const sp = await searchParams;
-  const page = Math.max(1, parseInt(sp.page || "1", 10));
+  const page = pageNumber(sp.page);
 
   const q = (sp.q ?? "").trim().slice(0, MAX_QUERY_LENGTH);
   const filters: ListFilters = {
@@ -100,10 +70,14 @@ export default async function CatalogPage({ params, searchParams }: Props) {
     q
       ? searchPrompts(q, filters, lang, page)
       : browsePrompts(filters, page).catch((error) => {
+          if (cached) throw error;
           console.error("[prompts] sin indice, lista por fecha:", error instanceof Error ? error.message : error);
           return listPrompts({ category: filters.category, difficulty: filters.difficulty, tier: filters.tier, aiGroup: filters.aiGroup, lang }, page);
         }),
-    catalogFacets().catch(() => ({ tools: [], deliverables: [], local: false })),
+    catalogFacets().catch((error) => {
+      if (cached) throw error;
+      return { tools: [], deliverables: [], local: false };
+    }),
   ]);
 
   // Filtros activos sin q ni page, para que el campo de busqueda no los pierda.
@@ -112,45 +86,15 @@ export default async function CatalogPage({ params, searchParams }: Props) {
     if (sp[k]) activeFilters[k] = sp[k] as string;
   }
 
-  /* Indicador del contador free (D7): "Te quedan N de 3 prompts hoy". Solo
-   * para free y anonimos; el listado en si no cuenta como apertura. */
-  let quotaUsed: number | null = null;
-  let signedIn = false;
-  // Pro, enterprise, grants y admins ya tienen todo: no ven franja ni candados (D28, 2026-11-05).
-  let viewerUnlimited = false;
-  try {
-    const sb = await createClient();
-    const { data: { user } } = await sb.auth.getUser();
-    signedIn = !!user;
-    let tier: string | null = null;
-    if (user) {
-      const { data: profile } = await sb.from("profiles").select("tier").eq("id", user.id).maybeSingle();
-      tier = (profile?.tier as string | null) ?? "free";
-      viewerUnlimited = isUnlimitedTier(tier) || (await isAdminEmailAsync(user.email));
-    }
-    // Free y sin sesion comparten el contador de 3 al dia (2026-12-24).
-    if (!isUnlimitedTier(tier)) {
-      const [cookieStore, hdrs] = await Promise.all([cookies(), headers()]);
-      const subject = getSubject({
-        vid: cookieStore.get("asai_vid")?.value,
-        userId: user?.id,
-        ip: hdrs.get("x-forwarded-for") ?? hdrs.get("x-real-ip"),
-      });
-      quotaUsed = await getUsed(subject);
-    }
-  } catch {
-    quotaUsed = null;
-  }
-
-  // Conteo real de prompts Pro (cache de una hora) para la franja; solo si se va a pintar.
-  const proCount = viewerUnlimited ? null : await getProPromptCount();
+  // Conteo real de prompts Pro (cache de una hora) para la franja.
+  const proCount = await getProPromptCount();
   const proDict = getDictionary(locale).pro_unlock;
 
   /* Los enlaces del listado van sin prefetch: con el, abrir /prompts pedia al servidor mas de 80
    * listas y fichas que nadie habia tocado (27 dic 2026). */
   // qs() preserves filter state across links. Locale lives in the path,
   // not the query, so the language toggle moved to the Nav LangSwitcher.
-  const qs = (overrides: Partial<SearchParams>) => {
+  const qs = (overrides: CatalogParams) => {
     const query = catalogQuery({ ...sp, ...overrides });
     return query ? `/${locale}/prompts?${query}` : `/${locale}/prompts`;
   };
@@ -254,84 +198,59 @@ export default async function CatalogPage({ params, searchParams }: Props) {
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-12">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-h1">{dict.catalog}</h1>
-          <p className="mt-1 font-mono text-sm text-[var(--ink-2)]">
-            {total.toLocaleString()} {total === 1 ? "prompt" : "prompts"} · {dict.page_label(page, totalPages || 1)}
-          </p>
+    <>
+      <PublishList q={q} filters={activeFilters} total={total} />
+      <div className="order-1">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="text-h1">{dict.catalog}</h1>
+            <p className="mt-1 font-mono text-sm text-[var(--ink-2)]">
+              {total.toLocaleString()} {total === 1 ? "prompt" : "prompts"} · {dict.page_label(page, totalPages || 1)}
+            </p>
+          </div>
+          <QuotaAndSignup locale={locale} />
         </div>
-        {quotaUsed !== null && <PromptQuota locale={locale} used={quotaUsed} />}
-        {!signedIn && (
-          <Link
-            href={`/${locale}/login?next=${encodeURIComponent(`/${locale}/prompts`)}`}
-            className="inline-flex items-center gap-2 rounded-full border border-black/30 bg-white px-3 py-1.5 text-xs font-medium text-black transition hover:border-black"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-            {locale === "es" ? "Crea tu cuenta gratis para guardar tus favoritos" : "Create your free account to save your favorites"}
-          </Link>
+        <UnlessUnlimited>
+          <ProUnlockBanner locale={locale} count={proCount} placement="catalog" className="mt-6" />
+        </UnlessUnlimited>
+      </div>
+
+      <div className="order-3">
+        {/* En celular los filtros van plegados: abiertos empujaban la primera tarjeta a unos 1,700 px. */}
+        <MobileFilters label={dict.filters} count={activeCount}>{filterRows}</MobileFilters>
+        <div className="mt-4 hidden space-y-3 rounded-[var(--radius-lg)] border border-[var(--line)] bg-white p-4 text-sm sm:block">
+          {filterRows}
+        </div>
+
+        {prompts.length === 0 ? (
+          <p className="mt-12 text-[var(--ink-2)]">{dict.no_match}</p>
+        ) : (
+          <CatalogCards
+            prompts={prompts.map(({ id, title_en, title_es, category, ai_model, difficulty, tier, is_featured }) => ({
+              id, title_en, title_es, category, ai_model, difficulty, tier, is_featured,
+            }))}
+            locale={locale}
+            lockedTitle={proDict.card_locked_title}
+            lockedLabel={proDict.card_locked}
+          />
+        )}
+
+        {totalPages > 1 && (
+          <nav className="mt-10 flex items-center justify-between text-sm">
+            <Link
+              prefetch={false}
+              href={qs({ page: String(Math.max(1, page - 1)) })}
+              className={`rounded-[var(--radius-sm)] border border-black/30 px-3 py-1.5 ${page === 1 ? "pointer-events-none opacity-40" : "hover:border-black"}`}
+            >{dict.previous}</Link>
+            <span className="text-[var(--ink-2)]">{dict.page_label(page, totalPages)}</span>
+            <Link
+              prefetch={false}
+              href={qs({ page: String(Math.min(totalPages, page + 1)) })}
+              className={`rounded-[var(--radius-sm)] border border-black/30 px-3 py-1.5 ${page >= totalPages ? "pointer-events-none opacity-40" : "hover:border-black"}`}
+            >{dict.next}</Link>
+          </nav>
         )}
       </div>
-
-      {!viewerUnlimited && (
-        <ProUnlockBanner locale={locale} count={proCount} placement="catalog" className="mt-6" />
-      )}
-
-      <div className="mt-6">
-        <KeywordSearch lang={lang} q={q} filters={activeFilters} resultsCount={total} />
-      </div>
-
-      <div className="mt-4"><SmartSearch lang={lang} /></div>
-
-      {/* En celular los filtros van plegados: abiertos empujaban la primera tarjeta a unos 1,700 px. */}
-      <details className="group mt-4 rounded-[var(--radius-lg)] border border-[var(--line)] bg-white text-sm sm:hidden">
-        <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 font-medium [&::-webkit-details-marker]:hidden">
-          <span>
-            {dict.filters}
-            {activeCount > 0 && <span className="ml-2 rounded-full bg-black px-2 py-0.5 text-xs text-white">{activeCount}</span>}
-          </span>
-          <span aria-hidden="true" className="transition group-open:rotate-180">↓</span>
-        </summary>
-        <div className="space-y-3 border-t border-[var(--line)] p-4">{filterRows}</div>
-      </details>
-      <div className="mt-4 hidden space-y-3 rounded-[var(--radius-lg)] border border-[var(--line)] bg-white p-4 text-sm sm:block">
-        {filterRows}
-      </div>
-
-      {prompts.length === 0 ? (
-        <p className="mt-12 text-[var(--ink-2)]">{dict.no_match}</p>
-      ) : (
-        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {prompts.map((p) => (
-            <li key={p.id}>
-              <PromptCard
-                prompt={p}
-                locale={locale}
-                locked={p.tier !== "free" && !viewerUnlimited}
-                lockedTitle={proDict.card_locked_title}
-                lockedLabel={proDict.card_locked}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {totalPages > 1 && (
-        <nav className="mt-10 flex items-center justify-between text-sm">
-          <Link
-            prefetch={false}
-            href={qs({ page: String(Math.max(1, page - 1)) })}
-            className={`rounded-[var(--radius-sm)] border border-black/30 px-3 py-1.5 ${page === 1 ? "pointer-events-none opacity-40" : "hover:border-black"}`}
-          >{dict.previous}</Link>
-          <span className="text-[var(--ink-2)]">{dict.page_label(page, totalPages)}</span>
-          <Link
-            prefetch={false}
-            href={qs({ page: String(Math.min(totalPages, page + 1)) })}
-            className={`rounded-[var(--radius-sm)] border border-black/30 px-3 py-1.5 ${page >= totalPages ? "pointer-events-none opacity-40" : "hover:border-black"}`}
-          >{dict.next}</Link>
-        </nav>
-      )}
-    </div>
+    </>
   );
 }
