@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T08:32:57.012Z",
+  "generatedAt": "2026-12-28T09:09:32.354Z",
   "demos": {
     "arto-edit-cortes": {
       "mp4": true,
@@ -84,6 +84,11 @@
     "arto-articulo-con-postura": {
       "mp4": false,
       "jpg": true,
+      "ejemplos": 1
+    },
+    "arto-credenciales-de-agencia": {
+      "mp4": false,
+      "jpg": false,
       "ejemplos": 1
     }
   },
@@ -183,6 +188,10 @@
     "arto-articulo-con-postura": {
       "bytes": 10846,
       "sha256": "4eecfa1d7db3b53bbe1af28212b3c20e40b712b7d460fcebe374f73cebc78107"
+    },
+    "arto-credenciales-de-agencia": {
+      "bytes": 13575,
+      "sha256": "1d70e769c69469bda28f94b592b726b02d37cd5edcf2bdd2e6c4357b7224da4d"
     },
     "arto-edit-bundle-1": {
       "bytes": 2566629,
