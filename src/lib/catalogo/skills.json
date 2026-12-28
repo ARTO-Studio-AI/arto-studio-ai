@@ -1324,6 +1324,58 @@
           "en": "Tested in Claude. Not yet tested in ChatGPT."
         }
       }
+    },
+    {
+      "slug": "arto-credenciales-de-agencia",
+      "status": "published",
+      "ficha": {
+        "slug": "arto-credenciales-de-agencia",
+        "order": 25,
+        "category": "estrategia-y-negocio",
+        "name": {
+          "es": "Credenciales de Agencia",
+          "en": "Agency Credentials"
+        },
+        "tagline": {
+          "es": "La presentación de tu agencia que se manda antes de la llamada, con lo que de verdad hiciste.",
+          "en": "Your agency deck to send before the call, built only from what you actually did."
+        },
+        "what": {
+          "es": "Para la agencia o el estudio creativo chico que tiene que mandar «quiénes somos» a un prospecto y cada vez arma la presentación desde cero. Le dices qué hacen, quiénes son, cómo trabajan, qué no hacen y de 2 a 3 proyectos, y si quieres, a quién se la vas a mandar. Te entrega de 10 a 12 láminas con el texto final y la indicación visual de cada una, una versión corta de 5 para mandar por correo o WhatsApp, y el correo y el mensaje para mandarla. Si dices a quién va, pone primero el proyecto más parecido a lo que ese lector necesita. Lo que no le diste queda marcado para confirmar o fuera: nunca inventa clientes, logos, cifras, premios ni testimonios, y no pone como clientes tuyos las marcas en las que alguien del equipo trabajó en otra agencia. No lleva precios (para eso está Cotización Creativa) ni diseña las láminas.",
+          "en": "For the small agency or creative studio that has to send an about-us deck to a prospect and builds it from scratch every time. Tell it what you do, who you are, how you work, what you do not do and 2 or 3 projects, and if you want, who you are sending it to. You get 10 to 12 slides with the final copy and a visual direction for each, a 5-slide short version to send by email or WhatsApp, and the email and message to send it. If you say who it is for, the project closest to what that reader needs goes first. What you did not give stays marked to confirm or stays out: it never invents clients, logos, figures, awards or testimonials, and it does not list as your clients the brands someone on your team worked on at another agency. It has no prices (that is what Creative Quote is for) and it does not design the slides."
+        },
+        "you_say": {
+          "es": [
+            "Hazme las credenciales de mi agencia",
+            "Una marca nos pidió conocernos, ¿qué le mando?",
+            "Arma la presentación de mi estudio para prospectos industriales"
+          ],
+          "en": [
+            "Build my agency credentials deck",
+            "A brand asked to get to know us, what do I send?",
+            "Put together my studio deck for industrial prospects"
+          ]
+        },
+        "needs": {
+          "es": [
+            "Claude, no necesita herramientas. La versión para ChatGPT todavía no está lista",
+            "El nombre, qué hacen, quiénes son, de 2 a 3 proyectos con lo que puedes mostrar, y a quién se la mandas"
+          ],
+          "en": [
+            "Claude, no tools needed. The ChatGPT version is not ready yet",
+            "The name, what you do, who you are, 2 or 3 projects with what you can show, and who you are sending it to"
+          ]
+        },
+        "version": "1.2",
+        "time": {
+          "es": "una respuesta, o dos si te faltan datos",
+          "en": "one reply, or two if details are missing"
+        },
+        "chatgpt_note": {
+          "es": "Lo probamos en Claude. En ChatGPT todavía no lo probamos.",
+          "en": "Tested in Claude. Not yet tested in ChatGPT."
+        }
+      }
     }
   ]
 }
