@@ -376,7 +376,7 @@ export default async function PromptDetail({ params }: Props) {
             ...deliverablesOf(prompt).map((d) => ({ href: `deliverable=${d}`, label: DELIVERABLE_LABEL[d][lang] })),
             ...(isLocalBusiness(prompt) ? [{ href: `sector=${SECTOR_LOCAL}`, label: LOCAL_LABEL[lang] }] : []),
           ].map((tag) => (
-            <Link key={tag.href} href={`/${locale}/prompts?${tag.href}`} className="rounded-full bg-[var(--lime-hover)] px-3 py-1.5 text-black underline-offset-2 hover:underline">
+            <Link key={tag.href} prefetch={false} href={`/${locale}/prompts?${tag.href}`} className="rounded-full bg-[var(--lime-hover)] px-3 py-1.5 text-black underline-offset-2 hover:underline">
               {tag.label}
             </Link>
           ))}

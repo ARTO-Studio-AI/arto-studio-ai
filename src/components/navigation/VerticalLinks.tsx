@@ -35,6 +35,7 @@ function List({ locale, allLabel, onNavigate, className = "", active }: Props & 
         return (
           <li key={c}>
             <Link
+              prefetch={false}
               href={localeHref(locale, `/prompts?category=${c}`)}
               onClick={onNavigate}
               aria-current={isActive ? "true" : undefined}

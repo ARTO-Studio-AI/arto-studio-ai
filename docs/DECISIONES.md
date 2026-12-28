@@ -366,6 +366,16 @@ y la marca v2.0, que en Notion son otras decisiones; al citarlas, di «D21 del r
 | **Qué NO hacer** | No agregar `aggregateRating` ni `review` sin reseñas reales y públicas. No poner oferta a un plan que no se puede contratar (Studio, Agentes). No repetir el FAQ de la home en su JSON-LD: ya va en `/pricing`. Si cambia un precio, cambia también en `offerLd` |
 | **Dónde** | `src/app/sitemap.ts`, `src/lib/sitemap-prompts.ts`, `src/lib/json-ld.ts`, `src/components/JsonLd.tsx` |
 
+### Freno al consumo del catálogo: sin prefetch y sin combinaciones de filtros para rastreadores
+
+| | |
+|---|---|
+| **Quién** | Alicia (CEO de ASAI Creative), pedido del 2026-12-27 (https://app.notion.com/p/443f185925c481c3a923d2c91e25e90a), por las alertas de Vercel del 26 y 27 dic |
+| **Qué se decidió** | Los enlaces de filtros, paginación y tarjetas del catálogo van con `prefetch={false}`. En `robots.txt` se cierran las URL de `/prompts` con dos o más filtros, y el proxy responde 403 a los rastreadores identificados que las pidan. Siguen abiertos el listado, un filtro solo, la paginación, las fichas y el sitemap completo |
+| **Por qué** | Abrir `/prompts` una vez disparaba más de 80 peticiones al servidor antes de tocar nada, y cada una pasa por el proxy y por la página. Con los filtros nuevos del 24 dic, las combinaciones suman más de 40,000 URL |
+| **Qué NO hacer** | No quitar `prefetch={false}` de esos enlaces. No poner `s-maxage` ni ISR a las fichas o al listado sin separar antes el contador de 3 al día y la sesión: el HTML cambia por persona y se le serviría a otra. No recortar el sitemap por consumo |
+| **Dónde** | `src/lib/catalog-crawl.ts`, `src/app/robots.ts`, `src/proxy.ts`, `src/app/[locale]/(marketing)/prompts/page.tsx`, `src/components/PromptCard.tsx` |
+
 ### Promociones administrables desde /admin/promociones
 
 | | |
