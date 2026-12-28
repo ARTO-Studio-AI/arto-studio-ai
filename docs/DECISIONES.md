@@ -373,8 +373,20 @@ y la marca v2.0, que en Notion son otras decisiones; al citarlas, di «D21 del r
 | **Quién** | Alicia (CEO de ASAI Creative), pedido del 2026-12-27 (https://app.notion.com/p/443f185925c481c3a923d2c91e25e90a), por las alertas de Vercel del 26 y 27 dic |
 | **Qué se decidió** | Los enlaces de filtros, paginación y tarjetas del catálogo van con `prefetch={false}`. En `robots.txt` se cierran las URL de `/prompts` con dos o más filtros, y el proxy responde 403 a los rastreadores identificados que las pidan. Siguen abiertos el listado, un filtro solo, la paginación, las fichas y el sitemap completo |
 | **Por qué** | Abrir `/prompts` una vez disparaba más de 80 peticiones al servidor antes de tocar nada, y cada una pasa por el proxy y por la página. Con los filtros nuevos del 24 dic, las combinaciones suman más de 40,000 URL |
-| **Qué NO hacer** | No quitar `prefetch={false}` de esos enlaces. No poner `s-maxage` ni ISR a las fichas o al listado sin separar antes el contador de 3 al día y la sesión: el HTML cambia por persona y se le serviría a otra. No recortar el sitemap por consumo |
-| **Dónde** | `src/lib/catalog-crawl.ts`, `src/app/robots.ts`, `src/proxy.ts`, `src/app/[locale]/(marketing)/prompts/page.tsx`, `src/components/PromptCard.tsx` |
+| **Qué NO hacer** | No quitar `prefetch={false}` de esos enlaces. No poner `s-maxage` ni ISR a las fichas: su HTML cambia por persona y se le serviría a otra. El listado ya se separó el 28 dic (fila siguiente). No recortar el sitemap por consumo |
+| **Dónde** | `src/lib/catalog-crawl.ts`, `src/app/robots.ts`, `src/proxy.ts`, `src/app/[locale]/(catalogo)/prompts/`, `src/components/PromptCard.tsx` |
+
+### El listado de prompts sale de la caché, y lo personal se pinta en el navegador
+
+| | |
+|---|---|
+| **Quién** | Alicia (CEO de ASAI Creative), pedido P0 del 2026-12-28 autorizado por Victor (https://app.notion.com/p/444f185925c481bcaa04c1c791b14b7a). El sitio seguía gastando por visitas automáticas al listado con navegadores falsos |
+| **Qué se decidió** | `/es/prompts` y `/en/prompts` son la misma página para todos y salen de la caché compartida, sin leer cookies, sesión, plan ni contador. El navegador agrega lo personal: con cookie de sesión pide `/api/me`; sin ella no llama al servidor y toma «Te quedan N de 3» de `localStorage`. El tope de 3 al día y los prompts Pro los sigue decidiendo el servidor en la ficha. El contador se conecta al pooler en modo transacción (puerto 6543), desde el código y sin tocar `DATABASE_URL` |
+| **Cómo** | Una página que lee `searchParams` no se guarda en caché. El proxy traduce la consulta a una ruta interna: listado, un solo filtro y paginación van a `/prompts/vista/...` (caché de una hora); búsqueda y filtros combinados van a `/prompts/buscar`, que se calcula en cada visita pero tampoco abre sesión ni base de datos del contador. La dirección pública no cambia. `<html>` pasó del layout raíz a `DocumentShell`, porque el raíz leía cabeceras y sesión |
+| **Por qué** | Cada visita al listado abría conexiones para el contador. Desde el 25 dic hubo 688,159 errores `EMAXCONNSESSION`, y las funciones se quedaban esperando y cobrando memoria |
+| **Consecuencia aceptada** | Un prompt nuevo, editado o retirado tarda hasta una hora en reflejarse en el listado (más 10 minutos del índice en memoria). Su ficha cambia de inmediato. Quien tiene sesión ve primero la versión de visitante y un momento después la suya |
+| **Qué NO hacer** | No leer `cookies()`, `headers()`, sesión ni `prompt-limit` en `(catalogo)`, `DocumentShell`, `src/app/layout.tsx`, `[locale]/layout.tsx` ni `src/app/not-found.tsx`; no volver a poner `not-found.tsx` en `[locale]/`. `tests/catalog-cache.test.ts` lo revisa. No mover el tope de 3 al día al navegador. No guardar en caché la búsqueda ni las combinaciones |
+| **Dónde** | `src/app/[locale]/(catalogo)/`, `src/lib/catalog-views.ts`, `src/proxy.ts`, `src/app/api/me/route.ts`, `src/lib/daily-limit.ts`, `src/lib/db-url.ts`, `src/components/DocumentShell.tsx` |
 
 ### Promociones administrables desde /admin/promociones
 

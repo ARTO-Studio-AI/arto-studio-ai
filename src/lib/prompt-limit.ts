@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import postgres from "postgres";
+import { FREE_DAILY_OPENS, utcDay } from "./daily-limit";
+import { transactionModeUrl } from "./db-url";
 
 /* Contador free de prompts abiertos al dia.
  *
@@ -17,7 +19,7 @@ import postgres from "postgres";
  * Si DATABASE_URL no existe (build de CI, dev sin secretos) el contador falla abierto:
  * deja pasar y lo escribe en consola. Mejor un dia sin tope que una biblioteca caida. */
 
-export const FREE_DAILY_OPENS = 3;
+export { FREE_DAILY_OPENS, utcDay };
 
 export type Tier = "free" | "pro" | "enterprise" | (string & {});
 
@@ -34,13 +36,11 @@ function getDb() {
   if (cached) return cached;
   const url = process.env.DATABASE_URL;
   if (!url) return null;
-  cached = postgres(url, { ssl: "require", max: 5, prepare: false });
+  /* Modo transaccion (28 dic 2026): en modo sesion cada funcion de Vercel se quedaba con sus
+   * conexiones y el pooler respondia EMAXCONNSESSION (688,159 veces en tres dias). Las consultas
+   * de aqui son de una sentencia, o una transaccion corta, y duran milisegundos: con dos basta. */
+  cached = postgres(transactionModeUrl(url), { ssl: "require", max: 2, idle_timeout: 20, prepare: false });
   return cached;
-}
-
-/** Dia natural UTC en formato YYYY-MM-DD. */
-export function utcDay(now: Date = new Date()): string {
-  return now.toISOString().slice(0, 10);
 }
 
 /** Proxima medianoche UTC en ISO, para el copy de "se reinicia a las...". */
