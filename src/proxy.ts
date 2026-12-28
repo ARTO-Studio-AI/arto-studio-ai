@@ -28,6 +28,8 @@ import { hasSupabaseSessionCookie } from "@/lib/signup-bar";
  *      httpOnly, SameSite=Lax, 1 year). It is the subject of the free daily
  *      prompt counter (src/lib/prompt-limit.ts) until they sign in; on sign-in
  *      the day's opens are adopted by the user (src/app/auth/callback).
+ *      The catalog listing does not set it: that response comes from the shared
+ *      cache. The first prompt page (or any other page) does.
  *
  *   3. Supabase session refresh: createServerClient with the cookie adapter
  *      keeps the auth cookies valid for Server Components.
@@ -41,8 +43,8 @@ import { hasSupabaseSessionCookie } from "@/lib/signup-bar";
  *      Without it nothing is written; if the visitor accepts later, the cookie
  *      banner writes the first touch of the page it was opened on.
  *
- *   5. Catalog cache: /<locale>/prompts is rewritten to the internal route that
- *      is served from cache, or to the live search (src/lib/catalog-views.ts).
+ *   5. Catalog cache: /<locale>/prompts is rewritten to an internal route
+ *      served from cache: a list, or the search shell (src/lib/catalog-views.ts).
  *      The address the person sees does not change. Without a session cookie
  *      the listing does not even create the Supabase client.
  *
@@ -207,8 +209,9 @@ export async function proxy(request: NextRequest) {
 
   // 2. Visitor id. Set on the request too so the Server Components of this
   //    same request already see it (same trick Supabase uses for its cookies).
+  const listing = isCatalogListing(request.nextUrl.pathname);
   let newVisitorId: string | null = null;
-  if (!request.cookies.get(VISITOR_COOKIE)?.value) {
+  if (!listing && !request.cookies.get(VISITOR_COOKIE)?.value) {
     newVisitorId = crypto.randomUUID();
     request.cookies.set(VISITOR_COOKIE, newVisitorId);
   }
@@ -218,7 +221,7 @@ export async function proxy(request: NextRequest) {
   // 3. Supabase session refresh.
   let response = nextWithLocale(request, locale);
   // El listado sin cookie de sesion no necesita Supabase: el HTML sale de la cache.
-  if (!isCatalogListing(request.nextUrl.pathname) || hasSupabaseSessionCookie(request.headers.get("cookie"))) {
+  if (!listing || hasSupabaseSessionCookie(request.headers.get("cookie"))) {
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -256,9 +259,10 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
+/* api/catalogo: el indice de la busqueda, igual para todos y en cache; no pasa por sesion ni cookies. */
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|_vercel/|\\.well-known/|favicon.ico|brand/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4)$).*)",
+    "/((?!api/catalogo/|_next/static|_next/image|_vercel/|\\.well-known/|favicon.ico|brand/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4)$).*)",
   ],
 };
 

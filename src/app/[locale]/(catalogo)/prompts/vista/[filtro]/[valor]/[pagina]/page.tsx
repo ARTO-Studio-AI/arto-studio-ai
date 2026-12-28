@@ -10,6 +10,8 @@ import CatalogView from "../../../../CatalogView";
  * build, y se renueva cada hora: un prompt nuevo tarda hasta una hora en salir en el listado (su
  * ficha sale de inmediato). */
 export const revalidate = 3600;
+/** Techo de espera: sin el, una base lenta dejaba la funcion colgada y cobrando mas de un minuto. */
+export const maxDuration = 15;
 
 interface Props {
   params: Promise<{ locale: string; filtro: string; valor: string; pagina: string }>;
@@ -27,5 +29,5 @@ export default async function CachedCatalogPage({ params }: Props) {
   const { locale, filtro, valor, pagina } = await params;
   const sp = parseView(filtro, valor, pagina);
   if (!isLocale(locale) || !sp) notFound();
-  return <CatalogView locale={locale} sp={sp} cached />;
+  return <CatalogView locale={locale} sp={sp} />;
 }

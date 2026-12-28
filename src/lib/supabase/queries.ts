@@ -1,67 +1,6 @@
-import {
-  AI_TOOLS,
-  type AiGroup,
-  type Category,
-  type Difficulty,
-  type Prompt,
-  type Tier,
-} from "@/types/prompt";
+import type { Prompt } from "@/types/prompt";
 import { createClient } from "./server";
 import { createAdminClient } from "./admin";
-
-export interface PromptFilters {
-  category?: Category;
-  difficulty?: Difficulty;
-  tier?: Tier;
-  aiGroup?: AiGroup;
-  search?: string;
-  lang?: "en" | "es";
-}
-
-const PER_PAGE = 24;
-
-export async function listPrompts(filters: PromptFilters = {}, page = 1) {
-  const sb = await createClient();
-  let q = sb
-    .from("prompts")
-    .select(
-      "id, title_en, title_es, category, subcategory, ai_model, difficulty, tier, tags, is_featured",
-      { count: "exact" },
-    )
-    .eq("is_published", true);
-
-  if (filters.category) q = q.eq("category", filters.category);
-  if (filters.difficulty) q = q.eq("difficulty", filters.difficulty);
-  if (filters.tier) q = q.eq("tier", filters.tier);
-
-  if (filters.aiGroup) {
-    const models = AI_TOOLS.filter((t) => t.group === filters.aiGroup).map((t) => t.key);
-    if (filters.aiGroup === "image") models.push("dall-e");
-    if (filters.aiGroup === "any") models.push("generic");
-    q = q.in("ai_model", models);
-  }
-
-  if (filters.search) {
-    const col = filters.lang === "es" ? "title_es" : "title_en";
-    q = q.ilike(col, `%${filters.search}%`);
-  }
-
-  const from = (page - 1) * PER_PAGE;
-  const to = from + PER_PAGE - 1;
-  /* Lo mas nuevo primero (7 dic 2026). Por id, la primera pagina eran 24 prompts de Arquitectura
-   * seguidos; por fecha se mezclan las verticales. El id desempata para que la paginacion no salte. */
-  q = q.order("created_at", { ascending: false }).order("id", { ascending: false }).range(from, to);
-
-  const { data, count, error } = await q;
-  if (error) throw new Error(error.message);
-  return {
-    prompts: (data ?? []) as Prompt[],
-    total: count ?? 0,
-    page,
-    perPage: PER_PAGE,
-    totalPages: Math.ceil((count ?? 0) / PER_PAGE),
-  };
-}
 
 /* El texto del prompt (prompt_en, prompt_es) ya no se lee con la llave publica ni con la
  * sesion del usuario: la migracion 0017 se lo quita a anon y authenticated, porque con la

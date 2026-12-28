@@ -1,12 +1,13 @@
 "use client";
 
 /* Busqueda por palabra del catalogo (D28, 2026-10-23). Filtra mientras escribes: espera 250 ms
- * sin teclear y cambia ?q= en la URL; el servidor responde con la lista ya filtrada. Sin
- * JavaScript funciona igual como formulario GET. La busqueda inteligente queda debajo para
- * frases largas. */
+ * sin teclear y cambia ?q= en la URL; SearchView arma la lista en el navegador. La busqueda
+ * inteligente queda debajo para frases largas. */
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { track } from "@/lib/analytics";
+import { keepPlainListingReachable } from "@/lib/catalog-full-load";
+import { loadCatalogIndex } from "@/lib/catalog-index-client";
 import { MAX_QUERY_LENGTH } from "@/lib/catalog-search";
 import type { Lang } from "@/lib/i18n";
 
@@ -54,6 +55,11 @@ export default function KeywordSearch({ lang, q, filters, resultsCount }: Props)
     if (q) track("catalog_search", { lang, query_length: q.length, results_count: resultsCount });
   }, [q, resultsCount, lang]);
 
+  // Con cualquier parametro en la URL (filtro, busqueda o pagina) el router deja de llegar a /prompts.
+  useEffect(() => {
+    if (window.location.search) keepPlainListingReachable();
+  });
+
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
   }, []);
@@ -63,6 +69,11 @@ export default function KeywordSearch({ lang, q, filters, resultsCount }: Props)
     const trimmed = next.trim();
     if (trimmed) params.set("q", trimmed);
     const qs = params.toString();
+    if (!qs) {
+      // Sin busqueda ni filtros, SearchView ya sabe mostrar el catalogo completo: no hay que recargar.
+      if (q) window.history.replaceState(null, "", `/${lang}/prompts`);
+      return;
+    }
     startTransition(() => {
       router.replace(`/${lang}/prompts${qs ? `?${qs}` : ""}`, { scroll: false });
     });
@@ -113,6 +124,8 @@ export default function KeywordSearch({ lang, q, filters, resultsCount }: Props)
           maxLength={MAX_QUERY_LENGTH}
           value={value}
           onChange={(e) => onChange(e.target.value)}
+          // Se adelanta el indice; si falla, SearchView lo vuelve a pedir y avisa.
+          onFocus={() => void loadCatalogIndex().catch(() => {})}
           placeholder={copy.placeholder}
           className="block h-12 w-full rounded-[var(--radius-lg)] border border-black/30 bg-white pl-12 pr-12 text-base text-black placeholder:text-[var(--ink-3)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/25 [&::-webkit-search-cancel-button]:hidden"
         />

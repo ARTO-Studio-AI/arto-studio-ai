@@ -1,41 +1,56 @@
-/* Carga del indice de la busqueda por palabra (D28, 2026-10-23). Solo servidor.
+/* Carga del indice del catalogo (D28, 2026-10-23). Solo servidor.
  *
- * Lee una vez las columnas de las tarjetas de los prompts publicados (nunca prompt_en ni
- * prompt_es) y las guarda en memoria de la funcion por 10 minutos. Va con service role, como
- * getPrompt(), porque la anon key no lee prompts desde la migracion 0017; por eso el filtro de
- * publicados va explicito. PostgREST corta en 1,000 filas, asi que se pide por bloques. */
+ * Lee las columnas de las tarjetas de los prompts publicados, nunca prompt_en ni prompt_es. Va con
+ * service role, como getPrompt(), porque la anon key no lee prompts desde la migracion 0017; por eso
+ * el filtro de publicados va explicito.
+ *
+ * Las filas viven en la cache compartida por una hora (28 dic 2026). Antes cada instancia nueva leia
+ * la tabla completa: en una rafaga, 279 instancias la leyeron a la vez y la base se atoro. Van en
+ * bloques de 1,000 porque es el tope de PostgREST y porque Next no guarda mas de 2 MB por entrada. */
+import { unstable_cache } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { availableFacets, matchesFilters, orderCatalog, type ListFilters } from "./catalog-order";
-import { buildIndex, searchCatalog, type CatalogIndex, type CatalogRow } from "./catalog-search";
+import { catalogPage } from "./catalog-page";
+import { buildIndex, type CatalogIndex, type CatalogRow } from "./catalog-search";
+import type { CatalogParams } from "./catalog-views";
 
 const TTL_MS = 10 * 60 * 1000;
 const BLOCK = 1000;
 const COLUMNS = "id, title_en, title_es, category, subcategory, ai_model, difficulty, tier, tags, is_featured, created_at";
 
-let cached: { index: CatalogIndex; at: number } | null = null;
-let inflight: Promise<CatalogIndex> | null = null;
-
-async function loadRows(): Promise<CatalogRow[]> {
-  const sb = createAdminClient();
-  const rows: CatalogRow[] = [];
-  for (let from = 0; ; from += BLOCK) {
-    const { data, error } = await sb
-      .from("prompts")
-      .select(COLUMNS)
-      .eq("is_published", true)
-      .order("id", { ascending: true })
-      .range(from, from + BLOCK - 1);
-    if (error) throw new Error(error.message);
-    rows.push(...((data ?? []) as CatalogRow[]));
-    if (!data || data.length < BLOCK) break;
-  }
+async function readBlock(block: number): Promise<CatalogRow[]> {
+  const { data, error } = await createAdminClient()
+    .from("prompts")
+    .select(COLUMNS)
+    .eq("is_published", true)
+    .order("id", { ascending: true })
+    .range(block * BLOCK, (block + 1) * BLOCK - 1);
+  if (error) throw new Error(error.message);
+  const rows = (data ?? []) as CatalogRow[];
+  // Un catalogo vacio es una falla: se lanza para no guardarlo una hora.
+  if (block === 0 && rows.length === 0) throw new Error("catalogo vacio");
   return rows;
 }
+
+const cachedBlock = unstable_cache(readBlock, ["catalog-index-v1"], { revalidate: 3600, tags: ["catalog-index"] });
+
+/** Todas las filas publicadas. */
+export async function catalogRows(): Promise<CatalogRow[]> {
+  // Por id: los bloques se renuevan por separado y una fila puede quedar en dos.
+  const rows = new Map<string, CatalogRow>();
+  for (let block = 0; ; block++) {
+    const part = await cachedBlock(block);
+    for (const row of part) rows.set(row.id, row);
+    if (part.length < BLOCK) return [...rows.values()];
+  }
+}
+
+let cached: { index: CatalogIndex; at: number } | null = null;
+let inflight: Promise<CatalogIndex> | null = null;
 
 async function getIndex(): Promise<CatalogIndex> {
   if (cached && Date.now() - cached.at < TTL_MS) return cached.index;
   if (!inflight) {
-    inflight = loadRows()
+    inflight = catalogRows()
       .then((rows) => {
         const index = buildIndex(rows);
         cached = { index, at: Date.now() };
@@ -48,28 +63,6 @@ async function getIndex(): Promise<CatalogIndex> {
   return inflight;
 }
 
-const PER_PAGE = 24;
-
-function pageOf(all: CatalogRow[], page: number) {
-  const from = (page - 1) * PER_PAGE;
-  return { prompts: all.slice(from, from + PER_PAGE), total: all.length, totalPages: Math.ceil(all.length / PER_PAGE) };
+export async function loadCatalogPage(sp: CatalogParams, lang: "es" | "en") {
+  return catalogPage(await getIndex(), sp, lang);
 }
-
-export async function searchPrompts(q: string, filters: ListFilters, lang: "es" | "en", page: number) {
-  const all = searchCatalog(await getIndex(), q, {}, lang).filter((r) => matchesFilters(r, filters));
-  return pageOf(all, page);
-}
-
-/** Catalogo sin busqueda, con el orden de catalog-order.ts. */
-export async function browsePrompts(filters: ListFilters, page: number) {
-  const { rows } = await getIndex();
-  return pageOf(orderCatalog(rows.map((r) => r.row), filters), page);
-}
-
-/** Filtros que tienen prompts. Se calcula una vez por carga del indice. */
-export async function catalogFacets() {
-  const index = await getIndex();
-  if (facetsFor?.index !== index) facetsFor = { index, facets: availableFacets(index.rows.map((r) => r.row)) };
-  return facetsFor.facets;
-}
-let facetsFor: { index: CatalogIndex; facets: ReturnType<typeof availableFacets> } | null = null;
