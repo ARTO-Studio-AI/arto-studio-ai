@@ -1376,6 +1376,58 @@
           "en": "Tested in Claude. Not yet tested in ChatGPT."
         }
       }
+    },
+    {
+      "slug": "arto-video-de-producto",
+      "status": "published",
+      "ficha": {
+        "slug": "arto-video-de-producto",
+        "order": 24,
+        "category": "estrategia-y-negocio",
+        "name": {
+          "es": "Video de Producto",
+          "en": "Product Video"
+        },
+        "tagline": {
+          "es": "Tu producto en un video vertical de 15 a 30 segundos, listo para grabar con celular o generar con Kling o Veo.",
+          "en": "Your product in a 15 to 30 second vertical video, ready to shoot on a phone or generate with Kling or Veo."
+        },
+        "what": {
+          "es": "Para cuando tienes que hacer un video corto de tu producto y llegas con una idea y sin lista de tomas. Le dices qué es tu producto, a quién se lo vendes, qué lo hace distinto, dónde lo vas a publicar y con qué cuentas (celular, fotos del producto, Kling o Veo). Te entrega el concepto, el guion segundo a segundo que suma la duración que pediste, la lista de tomas con encuadre y movimiento, los textos en pantalla, el sonido y, por cada toma, dos caminos: cómo grabarla con tu celular o el prompt listo para generarla con Kling o Veo desde la foto de tu producto. Cierra con el copy para cada red. Sirve para tu marca o para un cliente de tu agencia. No genera el video, no inventa precios, promociones ni resultados de tu producto, no promete vistas y no copia comerciales ni personas reales.",
+          "en": "For when you need a short video of your product and you show up with an idea and no shot list. Tell it what your product is, who you sell it to, what makes it different, where you will post it and what you have (a phone, product photos, Kling or Veo). You get the concept, a second-by-second script that adds up to the length you asked for, the shot list with framing and camera movement, on-screen text, sound and, for each shot, two paths: how to shoot it on your phone or a ready prompt to generate it with Kling or Veo from your product photo. It ends with the copy for each network. Works for your brand or for an agency client. It does not generate the video, does not make up prices, promotions or product results, does not promise views and does not copy real commercials or real people."
+        },
+        "you_say": {
+          "es": [
+            "Voy a hacer un video de 30 segundos de mi producto y necesito la lista de tomas y el guion",
+            "Arma el video de lanzamiento del producto de un cliente con Veo",
+            "Tengo fotos de mi producto y Kling, ¿qué video hago para Reels?"
+          ],
+          "en": [
+            "I'm directing a 30-second product video and need a shot list and script ideas",
+            "Plan a client's product launch video with Veo",
+            "I have product photos and Kling, what video should I make for Reels?"
+          ]
+        },
+        "needs": {
+          "es": [
+            "Claude, no necesita herramientas. La versión para ChatGPT todavía no está lista",
+            "Qué es tu producto, a quién se lo vendes, qué lo hace distinto, dónde se publica y con qué cuentas. Para el camino con IA, una cuenta de Kling o Veo y fotos de tu producto"
+          ],
+          "en": [
+            "Claude, no tools needed. The ChatGPT version is not ready yet",
+            "What your product is, who you sell it to, what makes it different, where it will be posted and what you have. For the AI path, a Kling or Veo account and photos of your product"
+          ]
+        },
+        "version": "1.2",
+        "time": {
+          "es": "una respuesta, o dos si te faltan datos",
+          "en": "one reply, or two if details are missing"
+        },
+        "chatgpt_note": {
+          "es": "Lo probamos en Claude. En ChatGPT todavía no lo probamos.",
+          "en": "Tested in Claude. Not yet tested in ChatGPT."
+        }
+      }
     }
   ]
 }
