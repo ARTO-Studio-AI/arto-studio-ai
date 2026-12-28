@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Locale } from "@/i18n/config";
+import { keepPlainListingReachable } from "@/lib/catalog-full-load";
 import { loadCatalogIndex } from "@/lib/catalog-index-client";
 import { catalogPage } from "@/lib/catalog-page";
 import type { CatalogIndex } from "@/lib/catalog-search";
@@ -27,6 +28,9 @@ export default function SearchView({ locale, ...chrome }: Props) {
   const [index, setIndex] = useState<CatalogIndex | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+
+  // Tambien si el indice falla: la liga al catalogo tiene que servir.
+  useEffect(keepPlainListingReachable, []);
 
   useEffect(() => {
     let alive = true;

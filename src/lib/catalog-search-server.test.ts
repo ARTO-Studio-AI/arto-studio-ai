@@ -56,6 +56,11 @@ describe("indice del catalogo", () => {
     const ids = (await catalogRows()).map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
+  it("solo entrega las columnas de las tarjetas, nunca el texto del prompt", async () => {
+    db.rows = make(3).map((row) => ({ ...row, prompt_es: "SECRETO", prompt_en: "SECRET", use_case: "x" }));
+    const rows = await (await coldStart()).catalogRows();
+    expect(Object.keys(rows[0]).sort()).toEqual(Object.keys(make(1)[0]).sort());
+  });
   it("un catalogo de 1,000 exactos termina", async () => {
     db.rows = make(1000);
     expect(await (await coldStart()).catalogRows()).toHaveLength(1000);

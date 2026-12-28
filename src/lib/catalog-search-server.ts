@@ -15,17 +15,22 @@ import type { CatalogParams } from "./catalog-views";
 
 const TTL_MS = 10 * 60 * 1000;
 const BLOCK = 1000;
-const COLUMNS = "id, title_en, title_es, category, subcategory, ai_model, difficulty, tier, tags, is_featured, created_at";
+/* Lo unico que sale al navegador en /api/catalogo/v1. Nunca el texto del prompt. */
+const COLUMNS = [
+  "id", "title_en", "title_es", "category", "subcategory", "ai_model", "difficulty", "tier", "tags", "is_featured", "created_at",
+] as const;
 
 async function readBlock(block: number): Promise<CatalogRow[]> {
   const { data, error } = await createAdminClient()
     .from("prompts")
-    .select(COLUMNS)
+    .select(COLUMNS.join(", "))
     .eq("is_published", true)
     .order("id", { ascending: true })
     .range(block * BLOCK, (block + 1) * BLOCK - 1);
   if (error) throw new Error(error.message);
-  const rows = (data ?? []) as CatalogRow[];
+  const rows = ((data ?? []) as unknown as Record<string, unknown>[]).map(
+    (row) => Object.fromEntries(COLUMNS.map((column) => [column, row[column]])) as unknown as CatalogRow,
+  );
   // Un catalogo vacio es una falla: se lanza para no guardarlo una hora.
   if (block === 0 && rows.length === 0) throw new Error("catalogo vacio");
   return rows;
