@@ -8,7 +8,7 @@ import { transactionModeUrl } from "@/lib/db-url";
 
 const createServerClient = vi.hoisted(() => vi.fn(() => ({ auth: { getUser: async () => ({ data: { user: null } }) } })));
 vi.mock("@supabase/ssr", () => ({ createServerClient }));
-const { proxy } = await import("@/proxy");
+const { proxy, config } = await import("@/proxy");
 
 const path = (query: string) => internalCatalogPath(new URLSearchParams(query));
 
@@ -24,7 +24,7 @@ describe("que consulta sale de la cache", () => {
     expect(path("utm_source=ig&fbclid=x&category=&page=abc")).toBe("/prompts/vista/todo/todo/1");
     expect(path("page=-4")).toBe("/prompts/vista/todo/todo/1");
   });
-  it("busqueda, combinaciones, valores inventados y paginas enormes se calculan al momento", () => {
+  it("busqueda, combinaciones, valores inventados y paginas enormes van a la pagina unica de busqueda", () => {
     for (const query of ["q=logo", "category=branding&tier=free", "category=inventada", "category=constructor", "page=201"]) {
       expect(path(query)).toBe("/prompts/buscar");
     }
@@ -59,7 +59,18 @@ describe("proxy del catalogo", () => {
     const res = await call("/es/prompts?category=branding&utm_source=ig");
     expect(new URL(res.headers.get("x-middleware-rewrite")!).pathname).toBe("/es/prompts/vista/category/branding/1");
     expect(createServerClient).not.toHaveBeenCalled();
-    expect(res.headers.get("set-cookie")).toContain("asai_vid=");
+  });
+  it("el listado y la busqueda no ponen asai_vid; la ficha si", async () => {
+    for (const url of ["/es/prompts", "/en/prompts?category=branding&tier=free", "/en/prompts?q=logo"]) {
+      expect((await call(url)).headers.get("set-cookie")).toBeNull();
+    }
+    expect((await call("/es/prompts/BR-0103")).headers.get("set-cookie")).toContain("asai_vid=");
+  });
+  it("el indice de la busqueda no pasa por el proxy", () => {
+    const matcher = new RegExp(`^${config.matcher[0]}$`);
+    expect(matcher.test("/api/catalogo/v1")).toBe(false);
+    expect(matcher.test("/api/search")).toBe(true);
+    expect(matcher.test("/es/prompts")).toBe(true);
   });
   it("con sesion la refresca y sirve la misma pagina en cache", async () => {
     const res = await call("/en/prompts", "sb-ref-auth-token.0=base64-abc");
@@ -99,6 +110,11 @@ describe("el listado no lee nada de la peticion", () => {
   it.each(files)("%s", (file) => {
     const code = readFileSync(file, "utf8");
     expect(code).not.toMatch(/from "next\/headers"|supabase\/server"|lib\/prompt-limit"|SessionPostHog/);
+  });
+  it("la busqueda es una pagina fija: no lee la consulta en el servidor", () => {
+    const code = readFileSync(join(root, "[locale]/(catalogo)/prompts/buscar/page.tsx"), "utf8");
+    expect(code).toContain('dynamic = "force-static"');
+    expect(code).not.toMatch(/searchParams:|await searchParams|catalog-search-server/);
   });
   it("no hay not-found en [locale]: leeria cabeceras junto con cada pagina", () => {
     expect(readdirSync(join(root, "[locale]"))).not.toContain("not-found.tsx");

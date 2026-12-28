@@ -131,7 +131,7 @@ export function buildIndex(rows: CatalogRow[]): CatalogIndex {
   return { rows: indexed, vocab: [...vocab] };
 }
 
-/* Mismo criterio que listPrompts() en src/lib/supabase/queries.ts para el filtro de herramienta. */
+/* Modelos de cada grupo del filtro de herramienta (?group=). */
 export function modelsForGroup(group: AiGroup): Set<string> {
   const models = AI_TOOLS.filter((t) => t.group === group).map((t) => t.key);
   if (group === "image") models.push("dall-e");

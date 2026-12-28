@@ -8,8 +8,8 @@ import { AI_GROUPS, CATEGORY_STYLES, DIFFICULTY_STYLES } from "@/types/prompt";
  * ruta interna con el filtro en el camino, y esa ruta si se guarda (ISR). La direccion que ve la
  * persona no cambia.
  *   - listado y un solo filtro, con su paginacion  ->  /prompts/vista/<filtro>/<valor>/<pagina>
- *   - busqueda por palabra o filtros combinados    ->  /prompts/buscar?...  (se calcula en el momento,
- *     tambien sin sesion y sin contador; son decenas de miles de combinaciones y no conviene guardarlas) */
+ *   - busqueda por palabra o filtros combinados    ->  /prompts/buscar?...  (una sola pagina en cache
+ *     por idioma; la lista la arma el navegador, porque son decenas de miles de combinaciones) */
 
 export type ViewKey = Exclude<(typeof FILTER_KEYS)[number], "q">;
 export const ALL_VIEW = "todo";
