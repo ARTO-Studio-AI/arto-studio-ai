@@ -19,7 +19,7 @@ export async function generateMetadata({
 }
 
 const CONTACT = "contact@artogroup.com";
-const UPDATED = { es: "15 de diciembre de 2026", en: "December 15, 2026" };
+const UPDATED = { es: "29 de diciembre de 2026", en: "December 29, 2026" };
 
 type Cookie = { name: string; purpose: string; duration: string; kind: string };
 
@@ -248,12 +248,12 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
         <h2>{es ? "Tus derechos" : "Your rights"}</h2>
         <p>
           {es
-            ? "Puedes pedir acceso a tus datos, corregirlos, cancelarlos u oponerte a su uso (derechos ARCO), retirar tu consentimiento y limitar el uso de tus datos. Si estás en la Unión Europea, también puedes pedir la portabilidad y presentar una queja ante tu autoridad de protección de datos. Escríbenos a "
-            : "You can ask to access, correct or delete your data, object to its use, withdraw your consent and limit how we use it. If you are in the European Union, you can also ask for portability and lodge a complaint with your data protection authority. Email "}
+            ? "Puedes pedir acceso a tus datos, corregirlos, cancelarlos u oponerte a su uso (derechos ARCO), retirar tu consentimiento y limitar el uso de tus datos. Escríbenos a "
+            : "You can ask to access, correct or delete your data, object to its use, withdraw your consent and limit how we use it. Email "}
           {mail}
           {es
-            ? " desde el correo de tu cuenta. Respondemos en un máximo de 20 días hábiles, o de un mes si estás en la Unión Europea."
-            : " from your account email. We reply within 20 business days, or within one month if you are in the European Union."}
+            ? " desde el correo de tu cuenta. Respondemos en un máximo de 20 días hábiles."
+            : " from your account email. We reply within 20 business days."}
         </p>
 
         <h2>{es ? "Menores de edad" : "Minors"}</h2>
@@ -261,6 +261,13 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
           {es
             ? "El Servicio está pensado para profesionales y no está dirigido a menores de 18 años."
             : "The Service is meant for professionals and is not directed at anyone under 18."}
+        </p>
+
+        <h2>{es ? "Ley aplicable" : "Governing law"}</h2>
+        <p>
+          {es
+            ? "ARTO Inc. es responsable de tus datos. Este aviso y el tratamiento de tus datos se rigen por las leyes federales de Estados Unidos y las del estado de Delaware, conforme a los Términos del servicio."
+            : "ARTO Inc. is the controller of your data. This policy and the processing of your data are governed by the federal laws of the United States and the laws of the State of Delaware, in line with the Terms of Service."}
         </p>
 
         <h2>{es ? "Cambios a este aviso" : "Changes to this policy"}</h2>
