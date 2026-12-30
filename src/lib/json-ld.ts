@@ -85,6 +85,14 @@ export function itemListLd(locale: Locale, items: readonly { name: string; path:
   };
 }
 
+/** Migas de pan de una ficha: es lo que Google puede mostrar en el resultado (30 dic 2026). */
+export function breadcrumbLd(locale: Locale, items: readonly { name: string; path: string }[]): JsonLdNode {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: pageUrl(locale, it.path) })),
+  };
+}
+
 /** Texto listo para el <script>: escapa «<» para que ningun texto cierre la etiqueta. */
 export function serializeJsonLd(nodes: readonly JsonLdNode[]): string {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": nodes }).replace(/</g, "\\u003c");

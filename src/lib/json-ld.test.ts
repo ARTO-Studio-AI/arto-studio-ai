@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { faqLd, itemListLd, offerLd, organizationLd, serializeJsonLd, softwareLd } from "./json-ld";
+import { breadcrumbLd, faqLd, itemListLd, offerLd, organizationLd, serializeJsonLd, softwareLd } from "./json-ld";
 
 describe("json-ld", () => {
   it("escapa < para no cerrar el script", () => {
@@ -16,5 +16,10 @@ describe("json-ld", () => {
     const app = softwareLd({ locale: "en", path: "/roast", name: "R", description: "d", offers: offerLd({ usd: 0, url: "https://x.y" }) });
     expect(app.offers).toMatchObject({ price: "0.00", priceCurrency: "USD" });
     expect(JSON.stringify([app, organizationLd()])).not.toMatch(/aggregateRating|review/i);
+  });
+  it("migas con posicion y URL absoluta", () => {
+    expect(breadcrumbLd("en", [{ name: "Prompts", path: "/prompts" }, { name: "A", path: "/prompts/BR-0001" }])).toMatchObject({
+      itemListElement: [{ position: 1 }, { position: 2, item: "https://creative.artostudio.ai/en/prompts/BR-0001" }],
+    });
   });
 });

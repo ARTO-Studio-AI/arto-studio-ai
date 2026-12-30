@@ -34,6 +34,8 @@ import {
 import { isLocale, type Locale } from "@/i18n/config";
 import type { Metadata } from "next";
 import { buildMetadata, clampDescription, localeOf, withBrand } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/json-ld";
 import CopyButton from "./CopyButton";
 import AddToCollectionButton from "./AddToCollectionButton";
 import FavoriteButton from "./FavoriteButton";
@@ -211,6 +213,15 @@ export default async function PromptDetail({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-12">
+      <JsonLd
+        nodes={[
+          breadcrumbLd(locale, [
+            { name: "ARTO Studio AI", path: "/" },
+            { name: "Prompts", path: "/prompts" },
+            { name: title, path: `/prompts/${prompt.id}` },
+          ]),
+        ]}
+      />
       {!user && quotaUsed !== null && <RememberQuota used={quotaUsed} />}
       {!isLocked && (
         <TrackOnMount
