@@ -1480,6 +1480,58 @@
           "en": "Tested in Claude. Not yet tested in ChatGPT."
         }
       }
+    },
+    {
+      "slug": "arto-reporte-para-cliente",
+      "status": "published",
+      "ficha": {
+        "slug": "arto-reporte-para-cliente",
+        "order": 26,
+        "category": "estrategia-y-negocio",
+        "name": {
+          "es": "Reporte para tu Cliente",
+          "en": "Client Report"
+        },
+        "tagline": {
+          "es": "Los números del mes convertidos en un reporte que tu cliente entiende en dos minutos, con decisiones al final.",
+          "en": "The month's numbers turned into a report your client reads in two minutes, with decisions at the end."
+        },
+        "what": {
+          "es": "Para agencias creativas chicas y freelancers que cada mes pelean con el reporte. Pegas lo que entregaste y las cifras que tengas. Te entrega el reporte listo para copiar (lo más importante en tres líneas, lo que se hizo, los números contra el mes anterior con su cálculo, lo que no salió, qué sigue y qué necesitas que tu cliente decida), el mensaje para mandarlo y una nota solo para ti con lo que hay que confirmar. No inventa cifras ni causas, no esconde lo que bajó y no promete resultados. No saca las métricas de las plataformas.",
+          "en": "For small creative agencies and freelancers who fight the monthly report. Paste what you delivered and whatever figures you have. You get a report ready to copy (the key points in three lines, what was done, numbers against last month with the math, what did not happen, what comes next and what your client needs to decide), the message to send it and a note only for you with what to confirm. It does not make up figures or causes, does not hide what went down and does not promise results. It does not pull metrics from the platforms."
+        },
+        "you_say": {
+          "es": [
+            "Hazme el reporte mensual de mi cliente con estas cifras",
+            "¿Cómo le presento a mi cliente que bajó el alcance?",
+            "Reporte de redes de diciembre para un consultorio"
+          ],
+          "en": [
+            "Write my client's monthly report with these figures",
+            "How do I tell my client that reach went down?",
+            "December social media report for a clinic"
+          ]
+        },
+        "needs": {
+          "es": [
+            "Claude, no necesita herramientas. La versión para ChatGPT todavía no está lista",
+            "El nombre del cliente, el mes y al menos una cifra"
+          ],
+          "en": [
+            "Claude, no tools needed. The ChatGPT version is not ready yet",
+            "The client name, the month and at least one figure"
+          ]
+        },
+        "version": "1.1",
+        "time": {
+          "es": "una respuesta, o dos si faltan datos",
+          "en": "one reply, or two if details are missing"
+        },
+        "chatgpt_note": {
+          "es": "Lo probamos en Claude. En ChatGPT todavía no lo probamos.",
+          "en": "Tested in Claude. Not yet tested in ChatGPT."
+        }
+      }
     }
   ]
 }
