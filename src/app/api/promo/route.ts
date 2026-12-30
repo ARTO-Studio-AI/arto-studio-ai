@@ -5,6 +5,7 @@ import { UTM_COOKIE, parseFirstTouch } from "@/lib/attribution";
 import { hasSupabaseSessionCookie } from "@/lib/signup-bar";
 import { clockWindow, isLive, needsAccountCheck, needsCampaign, promoForVisitor, runningClock, type Visitor } from "@/lib/promos/eleccion";
 import { getSitePromos } from "@/lib/promos/estado";
+import { getFounderSeats, standardActive, standardPrices } from "@/lib/founder-seats";
 import { offerOf } from "@/lib/promos/tipos";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -50,6 +51,8 @@ async function accountNeverPro(): Promise<boolean | null> {
 export async function POST(request: NextRequest) {
   const off = () => NextResponse.json({ enabled: false } satisfies PromoApiResponse, { headers: NO_STORE });
   if (!promoSigningReady()) return off();
+  // Con los precios nuevos a la venta no hay promo: los descuentos se calculan sobre $9.
+  if (standardPrices() && standardActive(await getFounderSeats())) return off();
 
   const now = Date.now();
   const { promos } = await getSitePromos();

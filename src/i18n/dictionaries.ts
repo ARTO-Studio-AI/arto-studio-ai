@@ -320,6 +320,7 @@ export const DICTIONARIES = {
       tier_pro_period: "USD / month",
       tier_pro_cta: "Subscribe",
       founder_left: "Founder price: {left} of {seats} spots left",
+      pro_annual_cta: "Or $149 USD a year",
       founder_open: "Founder price for the first {seats} subscribers",
       founder_after: "$19 USD a month after that. If you join now, you keep $9.",
       tier_pro_features: [
@@ -953,6 +954,7 @@ export const DICTIONARIES = {
       tier_pro_period: "USD / mes",
       tier_pro_cta: "Suscribirme",
       founder_left: "Precio Fundador: quedan {left} de {seats} lugares",
+      pro_annual_cta: "O $149 USD al año",
       founder_open: "Precio Fundador para los primeros {seats} suscriptores",
       founder_after: "Después, $19 USD al mes. Si entras ahora, te quedas en $9.",
       tier_pro_features: [

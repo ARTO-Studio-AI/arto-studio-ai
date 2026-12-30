@@ -7,6 +7,7 @@ import { PROMO_COOKIE } from "@/lib/promo";
 import { checkoutExpiresAt, promoForCheckout, readPromoCookie } from "@/lib/promo-server";
 import { getSitePromos } from "@/lib/promos/estado";
 import { LEGACY_PROMO_ID } from "@/lib/promos/tipos";
+import { chooseProPrice, countPaying, standardPrices } from "@/lib/founder-seats";
 
 /* Load .env.local explicitly. Workaround for Next.js 16 Turbopack env loading. */
 config({
@@ -19,8 +20,9 @@ export const maxDuration = 30;
 
 /* GET /api/stripe/checkout/pro
  *
- * Creates a Stripe Checkout session for the Prompts Pro $9/mo tier and
- * redirects the user to it. Auth-gated: if the user isn't signed in we
+ * Creates a Stripe Checkout session for Prompts Pro and redirects the user to it. The price is
+ * $9/mo for the first 20 paying users; from the 21st, $19/mo or (?plan=annual) $149/yr, only when
+ * both new price ids are configured (see src/lib/founder-seats.ts). No coupons on the new prices. Auth-gated: if the user isn't signed in we
  * bounce them through /login first.
  *
  * Why a separate route from /api/stripe/checkout: the existing endpoint
@@ -58,13 +60,9 @@ export async function GET(request: NextRequest) {
 
   try {
     const secretKey = process.env.STRIPE_SECRET_KEY;
-    const proPriceId = process.env.STRIPE_PRICE_ID_PRO;
 
     if (!secretKey) {
       return NextResponse.redirect(`${siteUrl}/pricing?error=stripe_not_configured`);
-    }
-    if (!proPriceId) {
-      return NextResponse.redirect(`${siteUrl}/pricing?error=pro_price_missing`);
     }
 
     // Require authenticated user
@@ -73,8 +71,11 @@ export async function GET(request: NextRequest) {
       data: { user },
     } = await sb.auth.getUser();
 
+    const annual = new URL(request.url).searchParams.get("plan") === "annual";
+
     if (!user) {
-      return NextResponse.redirect(`${siteUrl}/login?next=/api/stripe/checkout/pro`);
+      const next = annual ? encodeURIComponent("/api/stripe/checkout/pro?plan=annual") : "/api/stripe/checkout/pro";
+      return NextResponse.redirect(`${siteUrl}/login?next=${next}`);
     }
 
     // Fetch or create the Stripe customer for this user
@@ -88,6 +89,24 @@ export async function GET(request: NextRequest) {
     // Already on Pro or higher — go to account
     if (profile?.tier && profile.tier !== "free") {
       return NextResponse.redirect(`${siteUrl}/account?already=${profile.tier}`);
+    }
+
+    // El conteo se lee fresco (sin cache) solo si hay precios nuevos configurados.
+    let paying: number | null = null;
+    if (standardPrices()) {
+      try {
+        paying = await countPaying();
+      } catch (error) {
+        console.error("[stripe/pro] sin conteo de fundadores:", error instanceof Error ? error.message : String(error));
+      }
+    }
+    const price = chooseProPrice(paying, annual);
+    if (price.kind === "unknown") {
+      return NextResponse.redirect(`${siteUrl}/pricing?error=price_unavailable`);
+    }
+    const proPriceId = price.priceId;
+    if (!proPriceId) {
+      return NextResponse.redirect(`${siteUrl}/pricing?error=pro_price_missing`);
     }
 
     let customerId = (profile?.stripe_customer_id as string | null) ?? null;
@@ -121,7 +140,7 @@ export async function GET(request: NextRequest) {
     const now = Date.now();
     const starts = readPromoCookie(request.cookies.get(PROMO_COOKIE)?.value, now);
     const site = await getSitePromos();
-    const promo = promoForCheckout({
+    const promo = price.kind === "standard" ? null : promoForCheckout({
       promos: site.promos,
       starts,
       now,
@@ -135,7 +154,7 @@ export async function GET(request: NextRequest) {
           }
         : null,
     });
-    if (!promo && site.degraded && [...starts.keys()].some((id) => id !== LEGACY_PROMO_ID)) {
+    if (price.kind === "founder" && !promo && site.degraded && [...starts.keys()].some((id) => id !== LEGACY_PROMO_ID)) {
       console.error(JSON.stringify({ event: "stripe_pro_promo_unverifiable", user_id: user.id }));
       return NextResponse.redirect(`${siteUrl}/pricing?error=promo_unavailable`);
     }
@@ -168,7 +187,7 @@ export async function GET(request: NextRequest) {
         // La sesion con descuento no sobrevive al reloj (Stripe pide al menos 30 min).
         const expiresAt = checkoutExpiresAt(promo.endsAt, now);
         if (expiresAt) params.set("expires_at", String(expiresAt));
-      } else {
+      } else if (price.kind === "founder") {
         params.set("allow_promotion_codes", "true");
       }
       return params;
