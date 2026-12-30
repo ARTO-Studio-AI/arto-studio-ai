@@ -1428,6 +1428,58 @@
           "en": "Tested in Claude. Not yet tested in ChatGPT."
         }
       }
+    },
+    {
+      "slug": "arto-clips-de-video-largo",
+      "status": "published",
+      "ficha": {
+        "slug": "arto-clips-de-video-largo",
+        "order": 25,
+        "category": "estrategia-y-negocio",
+        "name": {
+          "es": "Clips de tu Video Largo",
+          "en": "Clips from Your Long Video"
+        },
+        "tagline": {
+          "es": "De la transcripción de un podcast o una clase, los clips que sí se sostienen solos, con la cita exacta de entrada y salida.",
+          "en": "From a podcast or class transcript, the clips that stand on their own, with the exact opening and closing line."
+        },
+        "what": {
+          "es": "Para cuando tienes una hora de video y no sabes qué cortar. Pegas la transcripción y dices a qué redes va. Te entrega una tabla con los clips en orden de publicación y una ficha por cada uno: la frase textual con la que entra y sale, el minuto, qué quitar en medio, el texto en pantalla, el título y el copy. También te dice qué momentos parecen clip y no conviene cortar, y señala lo que hay que revisar antes de publicar. No edita el archivo, no transcribe audio, no inventa frases y no promete vistas.",
+          "en": "For when you have an hour of video and do not know what to cut. Paste the transcript and say which networks it is for. You get a table with the clips in publishing order and a sheet for each: the exact line it starts and ends with, the timestamp, what to remove, the on-screen text, title and copy. It also tells you which moments look like clips but should not be cut, and flags what to check before publishing. It does not edit the file or transcribe audio, does not make up quotes and does not promise views."
+        },
+        "you_say": {
+          "es": [
+            "Sácame clips de este podcast para Reels y TikTok",
+            "¿Qué corto de la transcripción de mi clase?",
+            "Clips de la entrevista con mi cliente para Instagram"
+          ],
+          "en": [
+            "Turn this podcast transcript into clips for Reels",
+            "Find the best moments in my class transcript",
+            "Clips from my client interview for Instagram"
+          ]
+        },
+        "needs": {
+          "es": [
+            "Claude, no necesita herramientas. La versión para ChatGPT todavía no está lista",
+            "La transcripción, ojalá con marcas de tiempo. Sin transcripción te la pide"
+          ],
+          "en": [
+            "Claude, no tools needed. The ChatGPT version is not ready yet",
+            "The transcript, ideally with timestamps. Without it, it asks for one"
+          ]
+        },
+        "version": "1.1",
+        "time": {
+          "es": "una respuesta",
+          "en": "one reply"
+        },
+        "chatgpt_note": {
+          "es": "Lo probamos en Claude. En ChatGPT todavía no lo probamos.",
+          "en": "Tested in Claude. Not yet tested in ChatGPT."
+        }
+      }
     }
   ]
 }
