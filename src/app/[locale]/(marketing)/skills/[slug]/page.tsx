@@ -32,6 +32,8 @@ function contextOf(skill: CatalogSkill, locale: Locale) {
   };
 }
 
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/json-ld";
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: raw, slug } = await params;
   const locale = localeOf(raw);
@@ -82,6 +84,15 @@ export default async function EditSkillPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+      <JsonLd
+        nodes={[
+          breadcrumbLd(locale, [
+            { name: "ARTO Studio AI", path: "/" },
+            { name: "Skills", path: "/skills" },
+            { name: skill.name[locale], path: `/skills/${skill.slug}` },
+          ]),
+        ]}
+      />
       <Link href={`/${locale}/skills`} className="text-sm text-zinc-500 hover:text-zinc-800">
         {t.back_to_skills}
       </Link>
