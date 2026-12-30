@@ -12,7 +12,7 @@ import { promoSigningReady } from "@/lib/promo-server";
 import { anyLivePromo } from "@/lib/promos/estado";
 import { fillFigures } from "@/lib/plan-figures";
 import { getPlanFigures } from "@/lib/plan-figures-server";
-import { FOUNDER_SEATS, getFounderSeats } from "@/lib/founder-seats";
+import { FOUNDER_SEATS, STANDARD_ANNUAL_USD, STANDARD_MONTHLY_USD, getFounderSeats, standardActive } from "@/lib/founder-seats";
 import ProCheckoutButton from "./ProCheckoutButton";
 import PromoPrice from "./PromoPrice";
 
@@ -51,6 +51,10 @@ export default async function PricingPage({ params, searchParams }: Props) {
   const locale = localeParam as Locale;
   const [figures, founder] = await Promise.all([getPlanFigures(), getFounderSeats()]);
   const t = fillFigures(getDictionary(locale).pricing, figures, locale);
+  const standard = standardActive(founder);
+  const proUsd = standard ? STANDARD_MONTHLY_USD : 9;
+  /* Con los precios nuevos, cualquier «$9» de los textos de esta pagina pasa a $19. */
+  const priced = (s: string) => (standard ? s.replace(/\$9(?![\d,.]\d)(?!\d)/g, () => `$${proUsd}`) : s);
   const founderText = !founder.open
     ? null
     : (founder.left === null ? t.founder_open : t.founder_left)
@@ -63,7 +67,7 @@ export default async function PricingPage({ params, searchParams }: Props) {
   // Promos (5 nov 2026): sin ninguna promo viva (de /admin/promociones o la de
   // STRIPE_PROMO_COUPON_24H) la tarjeta de Pro no cambia y ni se pregunta a /api/promo.
   // Esta pagina es dinamica, asi que el dato es de este momento (cache de 60 s).
-  const promoCopy = promoSigningReady() && (await anyLivePromo()) ? getDictionary(locale).promo : null;
+  const promoCopy = !standard && promoSigningReady() && (await anyLivePromo()) ? getDictionary(locale).promo : null;
 
   /* Solo para las propiedades de pricing_viewed y checkout_started; la pagina
    * se ve igual con o sin sesion. Sin env de Supabase (build) cuenta como anonimo. */
@@ -112,8 +116,8 @@ export default async function PricingPage({ params, searchParams }: Props) {
       key: "pro",
       name: t.tier_pro_name,
       tagline: t.tier_pro_tagline,
-      price: t.tier_pro_price,
-      usd: 9,
+      price: standard ? `$${proUsd}` : t.tier_pro_price,
+      usd: proUsd,
       period: t.tier_pro_period,
       cta: t.tier_pro_cta,
       ctaHref: PRO_CHECKOUT_HREF,
@@ -166,15 +170,15 @@ export default async function PricingPage({ params, searchParams }: Props) {
               offerLd({ name: x.name, usd: x.usd ?? 0, url: absoluteUrl(lp("/pricing")), monthly: x.key === "pro" }),
             ),
           }),
-          faqLd(faqDict.faq),
+          faqLd(faqDict.faq.map((f) => ({ q: f.q, a: priced(f.a) }))),
         ]}
       />
       <TrackOnMount event="pricing_viewed" props={{ locale, signed_in: signedIn }} />
       <div className="mb-12 text-center">
         <h1 className="text-h1 tracking-tight">{t.h1}</h1>
         <span className="accent-rule mx-auto mt-4" />
-        <p className="mx-auto mt-4 max-w-lg text-[var(--ink-2)]">{t.sub}</p>
-        <p className="mx-auto mt-4 max-w-xl text-sm text-[var(--ink-2)]">{t.value_note}</p>
+        <p className="mx-auto mt-4 max-w-lg text-[var(--ink-2)]">{priced(t.sub)}</p>
+        <p className="mx-auto mt-4 max-w-xl text-sm text-[var(--ink-2)]">{priced(t.value_note)}</p>
         <p className="mx-auto mt-2 max-w-xl font-mono text-[11px] text-[var(--ink-2)]">{t.launch_note}</p>
       </div>
 
@@ -234,9 +238,16 @@ export default async function PricingPage({ params, searchParams }: Props) {
               ))}
             </ul>
             {tier.key === "pro" ? (
-              <ProCheckoutButton href={tier.ctaHref} locale={locale} signedIn={signedIn} variant="white" className="mt-6 w-full">
-                {tier.cta}
-              </ProCheckoutButton>
+              <>
+                <ProCheckoutButton href={tier.ctaHref} locale={locale} signedIn={signedIn} priceUsd={proUsd} variant="white" className="mt-6 w-full">
+                  {priced(tier.cta)}
+                </ProCheckoutButton>
+                {standard && (
+                  <ProCheckoutButton href={`${tier.ctaHref}?plan=annual`} locale={locale} signedIn={signedIn} priceUsd={STANDARD_ANNUAL_USD} variant="white" className="mt-2 w-full">
+                    {t.pro_annual_cta}
+                  </ProCheckoutButton>
+                )}
+              </>
             ) : (
               <Button href={tier.ctaHref} variant={tier.ctaVariant} className="mt-6 w-full">
                 {tier.cta}
@@ -263,7 +274,7 @@ export default async function PricingPage({ params, searchParams }: Props) {
                     key={h}
                     className={`px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] ${i === 2 ? "bg-[var(--accent)] text-white" : "text-[var(--ink-2)]"}`}
                   >
-                    {h}
+                    {priced(h)}
                   </th>
                 ))}
               </tr>
@@ -303,7 +314,7 @@ export default async function PricingPage({ params, searchParams }: Props) {
                 {item.q}
                 <span className="text-[var(--ink-2)] transition group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--ink-2)]">{item.a}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ink-2)]">{priced(item.a)}</p>
             </details>
           ))}
         </div>
