@@ -1,3 +1,5 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/cache", () => ({ unstable_cache: (fn: unknown) => fn }));
@@ -75,6 +77,15 @@ describe("textos con el precio vigente", () => {
       expect(all).not.toMatch(/(?<!\d)9 USD|\$9(?!\d)/);
       expect(all).toContain("19 USD");
     }
+  });
+
+  it("toda pagina que pinta el precio de Pro lo pasa por el precio vigente", () => {
+    const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".tsx"));
+    const bad = files.filter((f) => {
+      const src = readFileSync(join("src", f), "utf8");
+      return /usd: 9\b/.test(src) || (/tier_pro_price/.test(src) && !src.includes("withProPrice("));
+    });
+    expect(bad).toEqual([]);
   });
 
   it("sin precios nuevos no consulta; con ellos y la base caida se queda en 9", async () => {

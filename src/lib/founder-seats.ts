@@ -132,16 +132,20 @@ export async function getFounderSeats({ fresh = false }: { fresh?: boolean } = {
   }
 }
 
+/* El catalogo tiene cientos de paginas con cache de una hora: su conteo tambien dura una hora para
+ * no regenerarlas mas seguido (consumo de Vercel, PR 183 y 184). */
+const hourlyCount = unstable_cache(countPaying, ["founder-seats-catalogo-v1"], { revalidate: 3600 });
+
 /* Las paginas fuera de /pricing guardan el conteo 10 min: varias son estaticas y con 60 s se
  * regenerarian cada minuto. Si alguien ve $9 en ese rato, el checkout le avisa (priceChanged). */
 const slowCount = unstable_cache(countPaying, ["founder-seats-textos-v1"], { revalidate: 600 });
 
 /** True si los textos fuera de /pricing deben decir el precio regular. Sin los precios nuevos
  * configurados no consulta nada. Nunca lanza. */
-export async function proPriceIsStandard(): Promise<boolean> {
+export async function proPriceIsStandard({ hourly = false }: { hourly?: boolean } = {}): Promise<boolean> {
   if (!standardPrices()) return false;
   try {
-    return standardActive(founderSeats(await slowCount()));
+    return standardActive(founderSeats(await (hourly ? hourlyCount() : slowCount())));
   } catch (error) {
     console.warn("[founder-seats] textos sin conteo:", error instanceof Error ? error.message : String(error));
     return false;

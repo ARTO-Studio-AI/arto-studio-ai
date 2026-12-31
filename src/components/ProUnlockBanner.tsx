@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { proPriceIsStandard, withProPrice } from "@/lib/founder-seats";
 import TrackedLink from "@/components/analytics/TrackedLink";
 import LockIcon from "@/components/LockIcon";
 import { buttonClass } from "@/components/ui";
@@ -20,10 +21,10 @@ export function formatCount(n: number, locale: Locale): string {
   return n.toLocaleString(locale === "es" ? "es-MX" : "en-US");
 }
 
-export default function ProUnlockBanner({ locale, count, placement, className = "" }: Props) {
+export default async function ProUnlockBanner({ locale, count, placement, className = "" }: Props) {
   const dict = getDictionary(locale);
   const t = dict.pro_unlock;
-  const pricing = dict.pricing;
+  const pricing = withProPrice(dict.pricing, await proPriceIsStandard({ hourly: true }));
   const title = count
     ? t.strip_title.replace("{count}", formatCount(count, locale))
     : t.strip_title_fallback;

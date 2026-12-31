@@ -4,7 +4,8 @@
  * la suya con un solo lugar libre y pagar todas $9. Con los precios nuevos configurados:
  *   - la sesion de fundador vence a los 31 min (Stripe pide al menos 30);
  *   - antes de abrir otra se cuentan las que siguen abiertas, y las pagadas cuyo webhook no ha llegado.
- * Queda una ventana de milisegundos entre contar y crear; no se cierra sin un candado en la base. */
+ * Queda una ventana corta (uno o dos segundos) entre contar y crear; no se cierra sin un candado
+ * en la base. Quien aparta puede volver a apartar al vencer: no cobra de menos, pero retiene el lugar. */
 
 export const FOUNDER_SESSION_MS = 31 * 60 * 1000;
 const LOOKBACK_MS = 24 * 60 * 60 * 1000 + 5 * 60 * 1000;
