@@ -2,6 +2,7 @@ import type { Locale } from "@/i18n/config";
 import { FREE_DAILY_OPENS } from "@/lib/prompt-limit";
 import { fillFigures } from "@/lib/plan-figures";
 import { getPlanFigures } from "@/lib/plan-figures-server";
+import { proPriceIsStandard, withProPrice } from "@/lib/founder-seats";
 import TrackedLink from "@/components/analytics/TrackedLink";
 
 /* Pantalla de tope del contador free. No renderiza el cuerpo del prompt.
@@ -52,7 +53,8 @@ export default async function PromptLimitReached({ locale, title, promptId, sign
         signup: "Create your free account",
         signupNote: "It does not add opens, but it saves your favorites and collections.",
       };
-  const copy = fillFigures(base, await getPlanFigures(), locale);
+  const [figures, standard] = await Promise.all([getPlanFigures(), proPriceIsStandard()]);
+  const copy = withProPrice(fillFigures(base, figures, locale), standard);
 
   return (
     <section

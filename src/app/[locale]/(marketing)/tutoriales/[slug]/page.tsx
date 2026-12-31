@@ -7,6 +7,7 @@ import { Badge, Card } from "@/components/ui";
 import CopyButton from "../../prompts/[id]/CopyButton";
 import { LOCALES, isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { proPriceIsStandard, withProPrice } from "@/lib/founder-seats";
 import { buildMetadata, clampDescription, localeOf, withBrand } from "@/lib/seo";
 import {
   TUTORIALS_UI,
@@ -90,7 +91,7 @@ export default async function TutorialPage({ params }: Props) {
   if (!tut) notFound();
 
   const t = TUTORIALS_UI[locale];
-  const pricing = getDictionary(locale).pricing;
+  const pricing = withProPrice(getDictionary(locale).pricing, await proPriceIsStandard());
   const learn = getDictionary(locale).learn;
   const lp = (p: string) => `/${locale}${p.startsWith("/") ? p : "/" + p}`;
   const c = tut.copy[locale];

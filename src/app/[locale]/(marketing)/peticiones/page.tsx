@@ -6,6 +6,7 @@ import { buildMetadata, clampDescription, localeOf, withBrand } from "@/lib/seo"
 import { getViewer } from "@/lib/edit-bundle/viewer";
 import { canRequest } from "@/lib/peticiones";
 import { PETICIONES_COPY } from "@/lib/peticiones-copy";
+import { proPriceIsStandard, withProPrice } from "@/lib/founder-seats";
 import { PeticionForm } from "./PeticionForm";
 
 /* /peticiones (Victor, 15 dic 2026): los usuarios Pro piden prompts, skills, agentes o servicios
@@ -57,7 +58,7 @@ export default async function PeticionesPage({ params }: Props) {
   const { locale: localeParam } = await params;
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;
-  const c = PETICIONES_COPY[locale];
+  const c = withProPrice(PETICIONES_COPY[locale], await proPriceIsStandard());
   const lp = (path: string) => `/${locale}${path}`;
 
   const viewer = await getViewer();

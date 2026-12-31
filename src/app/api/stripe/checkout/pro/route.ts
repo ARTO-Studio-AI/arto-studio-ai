@@ -7,7 +7,8 @@ import { PROMO_COOKIE } from "@/lib/promo";
 import { checkoutExpiresAt, promoForCheckout, readPromoCookie } from "@/lib/promo-server";
 import { getSitePromos } from "@/lib/promos/estado";
 import { LEGACY_PROMO_ID } from "@/lib/promos/tipos";
-import { chooseProPrice, countPaying, standardPrices } from "@/lib/founder-seats";
+import { FOUNDER_SEATS, chooseProPrice, listPayingIds, parseSeen, priceChanged, standardPrices } from "@/lib/founder-seats";
+import { FOUNDER_SESSION_MS, fetchFounderHolders, seatsTaken } from "@/lib/founder-holds";
 
 /* Load .env.local explicitly. Workaround for Next.js 16 Turbopack env loading. */
 config({
@@ -53,6 +54,11 @@ export const maxDuration = 30;
  * la base, la de STRIPE_PROMO_COUPON_24H funciona igual que arriba. Si la base no responde y
  * la cookie trae el reloj de una promo de la base que no se puede confirmar, tampoco se cobra
  * precio normal en silencio: promo_unavailable.
+ *
+ * Precio visto (31 dic 2026): el boton de /pricing manda ?seen=<USD>. Si lo que se cobraria es otro,
+ * se regresa a /pricing?error=price_changed. Con los precios nuevos configurados, la sesion de
+ * fundador vence a los 31 min y cuenta como lugar apartado (src/lib/founder-holds.ts): si los
+ * ultimos lugares estan en pago, /pricing?error=seats_held.
  */
 
 export async function GET(request: NextRequest) {
@@ -71,10 +77,15 @@ export async function GET(request: NextRequest) {
       data: { user },
     } = await sb.auth.getUser();
 
-    const annual = new URL(request.url).searchParams.get("plan") === "annual";
+    const query = new URL(request.url).searchParams;
+    const annual = query.get("plan") === "annual";
+    const seen = parseSeen(query.get("seen"));
 
     if (!user) {
-      const next = annual ? encodeURIComponent("/api/stripe/checkout/pro?plan=annual") : "/api/stripe/checkout/pro";
+      const back = new URLSearchParams();
+      if (annual) back.set("plan", "annual");
+      if (seen !== null) back.set("seen", String(seen));
+      const next = back.size > 0 ? encodeURIComponent(`/api/stripe/checkout/pro?${back}`) : "/api/stripe/checkout/pro";
       return NextResponse.redirect(`${siteUrl}/login?next=${next}`);
     }
 
@@ -92,10 +103,17 @@ export async function GET(request: NextRequest) {
     }
 
     // El conteo se lee fresco (sin cache) solo si hay precios nuevos configurados.
+    const newPrices = standardPrices() !== null;
     let paying: number | null = null;
-    if (standardPrices()) {
+    let seatsHeld = false;
+    if (newPrices) {
       try {
-        paying = await countPaying();
+        const ids = await listPayingIds();
+        if (ids.size < FOUNDER_SEATS) {
+          const holders = await fetchFounderHolders(secretKey, Date.now());
+          seatsHeld = seatsTaken(ids, holders, user.id) >= FOUNDER_SEATS;
+        }
+        paying = ids.size;
       } catch (error) {
         console.error("[stripe/pro] sin conteo de fundadores:", error instanceof Error ? error.message : String(error));
       }
@@ -103,6 +121,12 @@ export async function GET(request: NextRequest) {
     const price = chooseProPrice(paying, annual);
     if (price.kind === "unknown") {
       return NextResponse.redirect(`${siteUrl}/pricing?error=price_unavailable`);
+    }
+    if (priceChanged(price, seen)) {
+      return NextResponse.redirect(`${siteUrl}/pricing?error=price_changed`);
+    }
+    if (seatsHeld) {
+      return NextResponse.redirect(`${siteUrl}/pricing?error=seats_held`);
     }
     const proPriceId = price.priceId;
     if (!proPriceId) {
@@ -189,6 +213,11 @@ export async function GET(request: NextRequest) {
         if (expiresAt) params.set("expires_at", String(expiresAt));
       } else if (price.kind === "founder") {
         params.set("allow_promotion_codes", "true");
+      }
+      if (newPrices) {
+        params.set("metadata[pro_price]", price.kind);
+        // Un lugar de fundador no se aparta mas de 31 min, tampoco con promo.
+        if (price.kind === "founder") params.set("expires_at", String(Math.floor((now + FOUNDER_SESSION_MS) / 1000)));
       }
       return params;
     };

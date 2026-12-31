@@ -12,7 +12,7 @@ import { promoSigningReady } from "@/lib/promo-server";
 import { anyLivePromo } from "@/lib/promos/estado";
 import { fillFigures } from "@/lib/plan-figures";
 import { getPlanFigures } from "@/lib/plan-figures-server";
-import { FOUNDER_SEATS, STANDARD_ANNUAL_USD, STANDARD_MONTHLY_USD, getFounderSeats, standardActive } from "@/lib/founder-seats";
+import { FOUNDER_SEATS, STANDARD_ANNUAL_USD, STANDARD_MONTHLY_USD, getFounderSeats, proPriceIsStandard, standardActive, standardPrices, withProPrice } from "@/lib/founder-seats";
 import ProCheckoutButton from "./ProCheckoutButton";
 import PromoPrice from "./PromoPrice";
 
@@ -36,7 +36,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  return pageMetadata("pricing", localeOf(locale));
+  return withProPrice(pageMetadata("pricing", localeOf(locale)), await proPriceIsStandard());
 }
 
 function mxn(usd: number): string {
@@ -46,16 +46,26 @@ function mxn(usd: number): string {
 export default async function PricingPage({ params, searchParams }: Props) {
   const { locale: localeParam } = await params;
   const sp = (await searchParams) ?? {};
-  const promoUnavailable = sp.error === "promo_unavailable";
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;
-  const [figures, founder] = await Promise.all([getPlanFigures(), getFounderSeats()]);
+  const newPrices = standardPrices() !== null;
+  const [figures, founder] = await Promise.all([getPlanFigures(), getFounderSeats({ fresh: Boolean(sp.error) && newPrices })]);
   const t = fillFigures(getDictionary(locale).pricing, figures, locale);
   const standard = standardActive(founder);
   const proUsd = standard ? STANDARD_MONTHLY_USD : 9;
-  /* Con los precios nuevos, cualquier «$9» de los textos de esta pagina pasa a $19. */
-  const priced = (s: string) => (standard ? s.replace(/\$9(?![\d,.]\d)(?!\d)/g, () => `$${proUsd}`) : s);
-  const founderText = !founder.open
+  const priced = (s: string) => withProPrice(s, standard);
+  /* Con precios nuevos y sin conteo no se sabe si toca $9 o $19: el checkout no cobra y aqui se avisa. */
+  const countMissing = newPrices && founder.open && founder.left === null;
+  const notice = countMissing || sp.error === "price_unavailable"
+    ? t.notice_price_unavailable
+    : sp.error === "price_changed"
+      ? t.notice_price_changed
+      : sp.error === "seats_held"
+        ? t.notice_seats_held
+        : sp.error === "promo_unavailable"
+          ? getDictionary(locale).promo.unavailable
+          : null;
+  const founderText = !founder.open || countMissing
     ? null
     : (founder.left === null ? t.founder_open : t.founder_left)
         .replace("{left}", String(founder.left))
@@ -165,7 +175,7 @@ export default async function PricingPage({ params, searchParams }: Props) {
             locale,
             path: "/pricing",
             name: `ARTO Studio AI ${t.tier_pro_name}`,
-            description: PAGE_SEO.pricing.copy[locale].description,
+            description: priced(PAGE_SEO.pricing.copy[locale].description),
             offers: TIERS.filter((x) => !x.soon && x.usd !== null).map((x) =>
               offerLd({ name: x.name, usd: x.usd ?? 0, url: absoluteUrl(lp("/pricing")), monthly: x.key === "pro" }),
             ),
@@ -182,9 +192,9 @@ export default async function PricingPage({ params, searchParams }: Props) {
         <p className="mx-auto mt-2 max-w-xl font-mono text-[11px] text-[var(--ink-2)]">{t.launch_note}</p>
       </div>
 
-      {promoUnavailable && (
+      {notice && (
         <p role="alert" className="mx-auto mb-8 max-w-xl rounded-[var(--radius-lg)] border border-[var(--line)] bg-white px-4 py-3 text-center text-sm text-black">
-          {getDictionary(locale).promo.unavailable}
+          {notice}
         </p>
       )}
 
@@ -239,11 +249,11 @@ export default async function PricingPage({ params, searchParams }: Props) {
             </ul>
             {tier.key === "pro" ? (
               <>
-                <ProCheckoutButton href={tier.ctaHref} locale={locale} signedIn={signedIn} priceUsd={proUsd} variant="white" className="mt-6 w-full">
+                <ProCheckoutButton href={`${tier.ctaHref}?seen=${proUsd}`} locale={locale} signedIn={signedIn} priceUsd={proUsd} variant="white" className="mt-6 w-full">
                   {priced(tier.cta)}
                 </ProCheckoutButton>
                 {standard && (
-                  <ProCheckoutButton href={`${tier.ctaHref}?plan=annual`} locale={locale} signedIn={signedIn} priceUsd={STANDARD_ANNUAL_USD} variant="white" className="mt-2 w-full">
+                  <ProCheckoutButton href={`${tier.ctaHref}?plan=annual&seen=${STANDARD_ANNUAL_USD}`} locale={locale} signedIn={signedIn} priceUsd={STANDARD_ANNUAL_USD} variant="white" className="mt-2 w-full">
                     {t.pro_annual_cta}
                   </ProCheckoutButton>
                 )}

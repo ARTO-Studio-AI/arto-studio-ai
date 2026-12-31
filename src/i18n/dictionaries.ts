@@ -323,6 +323,9 @@ export const DICTIONARIES = {
       pro_annual_cta: "Or $149 USD a year",
       founder_open: "Founder price for the first {seats} subscribers",
       founder_after: "$19 USD a month after that. If you join now, you keep $9.",
+      notice_price_changed: "The Pro price changed while you were on the page. You haven't been charged. Check the current price below before you continue.",
+      notice_price_unavailable: "We can't confirm the Pro price right now, so checkout is paused. You haven't been charged. Please try again in a few minutes.",
+      notice_seats_held: "The last founder spots are held by people who are paying right now. You haven't been charged. Try again in 30 minutes.",
       tier_pro_features: [
         "All {total} prompts (EN / ES), no daily limit",
         "{skills} runnable skills, ARTO Edit Bundle #1 and Mods included",
@@ -957,6 +960,9 @@ export const DICTIONARIES = {
       pro_annual_cta: "O $149 USD al año",
       founder_open: "Precio Fundador para los primeros {seats} suscriptores",
       founder_after: "Después, $19 USD al mes. Si entras ahora, te quedas en $9.",
+      notice_price_changed: "El precio de Pro cambió mientras estabas en la página. No se te cobró nada. Revisa abajo el precio vigente antes de seguir.",
+      notice_price_unavailable: "Ahora no podemos confirmar el precio de Pro, así que el pago está en pausa. No se te cobró nada. Intenta de nuevo en unos minutos.",
+      notice_seats_held: "Los últimos lugares de fundador están apartados por personas que están pagando ahora. No se te cobró nada. Intenta de nuevo en 30 minutos.",
       tier_pro_features: [
         "Los {total} prompts (EN / ES) sin límite diario",
         "{skills} skills ejecutables, ARTO Edit Bundle #1 y Mods incluidos",

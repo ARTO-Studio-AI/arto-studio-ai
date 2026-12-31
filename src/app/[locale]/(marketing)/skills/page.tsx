@@ -9,6 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import { itemListLd, offerLd, softwareLd } from "@/lib/json-ld";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { FOUNDER_MONTHLY_USD, STANDARD_MONTHLY_USD, proPriceIsStandard } from "@/lib/founder-seats";
 import { getCatalog } from "@/lib/catalogo/efectivo";
 import { EDIT_BUNDLE_SLUG } from "@/lib/edit-bundle/catalog";
 import { absoluteUrl, localeOf, PAGE_SEO, pageMetadata } from "@/lib/seo";
@@ -41,7 +42,7 @@ export default async function SkillsPage({ params }: Props) {
   const eb = dict.edit_bundle;
   const lp = (p: string) => `/${locale}${p.startsWith("/") ? p : "/" + p}`;
   const now = new Date();
-  const catalog = await getCatalog();
+  const [catalog, standard] = await Promise.all([getCatalog(), proPriceIsStandard()]);
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
@@ -52,7 +53,7 @@ export default async function SkillsPage({ params }: Props) {
             path: "/skills",
             name: "ARTO Skills",
             description: PAGE_SEO.skills.copy[locale].description,
-            offers: offerLd({ name: "Pro", usd: 9, url: absoluteUrl(lp("/pricing")), monthly: true }),
+            offers: offerLd({ name: "Pro", usd: standard ? STANDARD_MONTHLY_USD : FOUNDER_MONTHLY_USD, url: absoluteUrl(lp("/pricing")), monthly: true }),
           }),
           itemListLd(
             locale,

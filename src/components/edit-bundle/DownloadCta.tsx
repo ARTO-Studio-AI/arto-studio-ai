@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { accessFor, priceLabelFor } from "@/lib/catalogo/access";
 import { getCatalog } from "@/lib/catalogo/efectivo";
+import { proPriceIsStandard, withProPrice } from "@/lib/founder-seats";
 import { isProTier, type Viewer } from "@/lib/edit-bundle/access";
 import { EDIT_BUNDLE_SLUG } from "@/lib/edit-bundle/catalog";
 
@@ -29,7 +30,8 @@ interface Props {
   now?: Date;
 }
 
-export default async function DownloadCta({ locale, slug, viewer, t, size = "lg", now = new Date() }: Props) {
+export default async function DownloadCta({ locale, slug, viewer, t: rawT, size = "lg", now = new Date() }: Props) {
+  const t = withProPrice(rawT, await proPriceIsStandard());
   const catalog = await getCatalog();
   const item = catalog.getDownloadItem(slug);
   if (!item) {
