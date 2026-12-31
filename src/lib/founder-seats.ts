@@ -50,9 +50,61 @@ export function chooseProPrice(paying: number | null, annual: boolean, env: Env 
     : { kind: "standard", priceId: standard.monthly, plan: "monthly" };
 }
 
+export const FOUNDER_MONTHLY_USD = 9;
+
+/** Lo que cobra cada precio, en USD, para compararlo con lo que la persona vio. */
+export function priceUsd(price: ProPrice): number | null {
+  if (price.kind === "founder") return FOUNDER_MONTHLY_USD;
+  if (price.kind === "standard") return price.plan === "annual" ? STANDARD_ANNUAL_USD : STANDARD_MONTHLY_USD;
+  return null;
+}
+
+/** El precio que mostraba el boton (?seen=9). Sin dato o con basura: null. */
+export function parseSeen(raw: string | null): number | null {
+  return raw && /^\d{1,4}$/.test(raw) ? Number(raw) : null;
+}
+
+/** True si lo que se va a cobrar no es lo que la persona vio. Un enlace directo, sin `seen`, pasa a
+ * 9 como siempre, pero nunca a los precios nuevos: primero tiene que verlos en /pricing. */
+export function priceChanged(price: ProPrice, seen: number | null): boolean {
+  if (price.kind === "unknown") return false;
+  if (seen === null) return price.kind === "standard";
+  return seen !== priceUsd(price);
+}
+
+/** Cambia «$9» y «9 USD» por el precio regular en un texto, lista u objeto de textos. Con
+ * `standard` en false devuelve lo mismo que recibio. */
+export function withProPrice<T>(value: T, standard: boolean): T {
+  if (!standard) return value;
+  if (typeof value === "string") {
+    return value
+      .replace(/\$9(?!\d|[.,]\d)/g, () => `$${STANDARD_MONTHLY_USD}`)
+      .replace(/(?<![\d$.,])9 USD/g, `${STANDARD_MONTHLY_USD} USD`) as T;
+  }
+  if (Array.isArray(value)) return value.map((v) => withProPrice(v, standard)) as T;
+  // Solo objetos planos: un URL o un Date de los metadatos se queda como esta.
+  if (value && Object.getPrototypeOf(value) === Object.prototype) {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withProPrice(v, standard)])) as T;
+  }
+  return value;
+}
+
 /** True cuando ya se venden los precios nuevos (lugares llenos y variables puestas). */
 export function standardActive(founder: FounderSeats, env: Env = process.env): boolean {
   return !founder.open && standardPrices(env) !== null;
+}
+
+/** Ids de las cuentas que ocupan lugar, con el mismo filtro que countPaying. Hasta 1,000: con 20 ya
+ * esta lleno. */
+export async function listPayingIds(): Promise<Set<string>> {
+  const { data, error } = await createAdminClient()
+    .from("profiles")
+    .select("id")
+    .not("stripe_subscription_id", "is", null)
+    .in("subscription_status", ["active", "past_due", "canceled"])
+    .limit(1000);
+  if (error) throw new Error(error.message);
+  return new Set((data ?? []).map((r) => String(r.id)));
 }
 
 /** Cuentas que han tenido suscripcion de Stripe, incluidas las canceladas: un lugar de fundador
@@ -70,12 +122,28 @@ export async function countPaying(): Promise<number> {
 
 const cachedCount = unstable_cache(countPaying, ["founder-seats-v1"], { revalidate: 60 });
 
-/** Lugares de fundador para /pricing. Nunca lanza. */
-export async function getFounderSeats(): Promise<FounderSeats> {
+/** Lugares de fundador para /pricing. Con `fresh` salta el cache de 60 s. Nunca lanza. */
+export async function getFounderSeats({ fresh = false }: { fresh?: boolean } = {}): Promise<FounderSeats> {
   try {
-    return founderSeats(await cachedCount());
+    return founderSeats(await (fresh ? countPaying() : cachedCount()));
   } catch (error) {
     console.warn("[founder-seats] sin conteo:", error instanceof Error ? error.message : String(error));
     return founderSeats(null);
+  }
+}
+
+/* Las paginas fuera de /pricing guardan el conteo 10 min: varias son estaticas y con 60 s se
+ * regenerarian cada minuto. Si alguien ve $9 en ese rato, el checkout le avisa (priceChanged). */
+const slowCount = unstable_cache(countPaying, ["founder-seats-textos-v1"], { revalidate: 600 });
+
+/** True si los textos fuera de /pricing deben decir el precio regular. Sin los precios nuevos
+ * configurados no consulta nada. Nunca lanza. */
+export async function proPriceIsStandard(): Promise<boolean> {
+  if (!standardPrices()) return false;
+  try {
+    return standardActive(founderSeats(await slowCount()));
+  } catch (error) {
+    console.warn("[founder-seats] textos sin conteo:", error instanceof Error ? error.message : String(error));
+    return false;
   }
 }

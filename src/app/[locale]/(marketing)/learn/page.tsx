@@ -5,6 +5,7 @@ import type { LearnPageConfig } from "@/lib/learn-config";
 import { getAllLearnPages } from "@/lib/learn-pages";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { proPriceIsStandard, withProPrice } from "@/lib/founder-seats";
 import { localeOf, pageMetadata } from "@/lib/seo";
 import { Button, Card } from "@/components/ui";
 import { TUTORIALS_UI } from "@/lib/tutorials";
@@ -27,7 +28,7 @@ export default async function LearnIndex({ params }: Props) {
   const { locale: localeParam } = await params;
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;
-  const t = getDictionary(locale).learn;
+  const t = withProPrice(getDictionary(locale).learn, await proPriceIsStandard());
   const tut = TUTORIALS_UI[locale];
   const lp = (p: string) => `/${locale}${p.startsWith("/") ? p : "/" + p}`;
 

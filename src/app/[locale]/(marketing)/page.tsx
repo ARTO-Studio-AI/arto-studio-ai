@@ -25,6 +25,7 @@ import MediaFeed from "@/components/MediaFeed";
 import { offerLd, organizationLd, softwareLd, websiteLd } from "@/lib/json-ld";
 import { formatReviewDate } from "@/lib/revisiones";
 import { fillFigures } from "@/lib/plan-figures";
+import { FOUNDER_MONTHLY_USD, STANDARD_MONTHLY_USD, proPriceIsStandard, withProPrice } from "@/lib/founder-seats";
 import { getPlanFigures } from "@/lib/plan-figures-server";
 import VerticalArt from "@/components/VerticalArt";
 import { getMediaFeed, MEDIA_FEED_LABELS } from "@/lib/media-feed";
@@ -117,7 +118,8 @@ export default async function HomePage({ params }: Props) {
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;
   const dict = getDictionary(locale);
-  const t = fillFigures(dict.home, await getPlanFigures(), locale);
+  const [planFigures, standard] = await Promise.all([getPlanFigures(), proPriceIsStandard()]);
+  const t = withProPrice(fillFigures(dict.home, planFigures, locale), standard);
   const v2 = HOME_V2[locale];
   const mediaFeed = getMediaFeed(locale);
   const mf = MEDIA_FEED_LABELS[locale];
@@ -202,7 +204,7 @@ export default async function HomePage({ params }: Props) {
             description: PAGE_SEO.home.copy[locale].description,
             offers: [
               offerLd({ name: "Free", usd: 0, url: absoluteUrl(lp("/pricing")) }),
-              offerLd({ name: "Pro", usd: 9, url: absoluteUrl(lp("/pricing")), monthly: true }),
+              offerLd({ name: "Pro", usd: standard ? STANDARD_MONTHLY_USD : FOUNDER_MONTHLY_USD, url: absoluteUrl(lp("/pricing")), monthly: true }),
             ],
           }),
         ]}

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/cache", () => ({ unstable_cache: (fn: unknown) => fn }));
 vi.mock("@/lib/supabase/admin", () => ({
@@ -7,7 +7,10 @@ vi.mock("@/lib/supabase/admin", () => ({
   },
 }));
 
-import { FOUNDER_SEATS, chooseProPrice, founderSeats, getFounderSeats, standardActive } from "./founder-seats";
+import { FOUNDER_SEATS, chooseProPrice, founderSeats, getFounderSeats, parseSeen, priceChanged, proPriceIsStandard, standardActive, withProPrice } from "./founder-seats";
+import { getDictionary } from "@/i18n/dictionaries";
+import { PETICIONES_COPY } from "./peticiones-copy";
+import { PAGE_SEO } from "./seo";
 
 describe("lugares de fundador", () => {
   it("descuenta a quien ya paga", () => {
@@ -47,5 +50,45 @@ describe("precio desde el lugar 21", () => {
 
   it("sin conteo y con precios nuevos no se cobra a ciegas", () => {
     expect(chooseProPrice(null, false, env)).toEqual({ kind: "unknown" });
+  });
+});
+
+describe("textos con el precio vigente", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("apagado devuelve lo mismo", () => {
+    const o = { a: "Pro cuesta $9 USD" };
+    expect(withProPrice(o, false)).toBe(o);
+  });
+
+  it("cambia el precio y deja lo demas", () => {
+    expect(withProPrice(["$9 USD al mes.", "Con Pro (9 USD al mes)", "$9"], true)).toEqual(["$19 USD al mes.", "Con Pro (19 USD al mes)", "$19"]);
+    for (const same of ["$19 USD", "19 USD", "$9.50", "$9,000", "$99", "9 skills", "$29 USD", "$149 USD"]) expect(withProPrice(same, true)).toBe(same);
+    const url = new URL("https://x.mx");
+    expect(withProPrice({ url }, true).url).toBe(url);
+  });
+
+  it("no queda ningun 9 USD en los textos publicos", () => {
+    for (const l of ["es", "en"] as const) {
+      const d = getDictionary(l);
+      const all = JSON.stringify(withProPrice([d.home, d.learn, d.edit_bundle, PETICIONES_COPY[l], PAGE_SEO.pricing.copy[l]], true));
+      expect(all).not.toMatch(/(?<!\d)9 USD|\$9(?!\d)/);
+      expect(all).toContain("19 USD");
+    }
+  });
+
+  it("sin precios nuevos no consulta; con ellos y la base caida se queda en 9", async () => {
+    vi.stubEnv("STRIPE_PRICE_ID_PRO_19", "");
+    expect(await proPriceIsStandard()).toBe(false);
+    vi.stubEnv("STRIPE_PRICE_ID_PRO_19", "p19");
+    vi.stubEnv("STRIPE_PRICE_ID_PRO_149", "p149");
+    expect(await proPriceIsStandard()).toBe(false);
+  });
+
+  it("precio visto", () => {
+    expect([parseSeen("9"), parseSeen("9.5"), parseSeen(""), parseSeen(null)]).toEqual([9, null, null, null]);
+    expect(priceChanged({ kind: "founder", priceId: "p9" }, null)).toBe(false);
+    expect(priceChanged({ kind: "standard", priceId: "p19", plan: "monthly" }, 19)).toBe(false);
+    expect(priceChanged({ kind: "standard", priceId: "p19", plan: "monthly" }, 9)).toBe(true);
   });
 });

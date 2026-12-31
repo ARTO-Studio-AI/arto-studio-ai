@@ -22,6 +22,7 @@ export function fakePromosDb(db: Record<string, Row[]> = {}): FakePromosDb {
 
   function from(name: string) {
     const filters: [string, unknown][] = [];
+    const notNull: string[] = [];
     let patch: Row | null = null;
     const isPromo = name === "promotions" || name === "promotion_changes";
     const readErr = () =>
@@ -31,7 +32,7 @@ export function fakePromosDb(db: Record<string, Row[]> = {}): FakePromosDb {
           ? { code: "08006", message: "base caida" }
           : null;
     const writeErr = () => (fake.failWrites ? { message: "no se pudo escribir" } : readErr());
-    const apply = () => table(name).filter((r) => filters.every(([c, v]) => r[c] === v));
+    const apply = () => table(name).filter((r) => filters.every(([c, v]) => r[c] === v) && notNull.every((c) => r[c] != null));
     const q = {
       select: () => {
         if (name === "promotions") fake.reads++;
@@ -39,6 +40,7 @@ export function fakePromosDb(db: Record<string, Row[]> = {}): FakePromosDb {
       },
       eq: (col: string, v: unknown) => (filters.push([col, v]), q),
       in: () => q,
+      not: (col: string) => (notNull.push(col), q),
       order: () => q,
       limit: () => q,
       maybeSingle: async () => ({ data: readErr() ? null : (apply()[0] ?? null), error: readErr() }),

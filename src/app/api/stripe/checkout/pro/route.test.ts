@@ -18,18 +18,26 @@ const { PROMO_COOKIE } = await import("@/lib/promo");
 const { signPromoStart, writePromoCookie } = await import("@/lib/promo-server");
 const { __resetPromoCache } = await import("@/lib/promos/estado");
 
-const KEYS = ["STRIPE_SECRET_KEY", "STRIPE_PRICE_ID_PRO", "NEXT_PUBLIC_SITE_URL", "PROMO_SIGNING_SECRET", "ARTO_API_KEY_SALT", "STRIPE_PROMO_COUPON_24H"] as const;
+const KEYS = ["STRIPE_SECRET_KEY", "STRIPE_PRICE_ID_PRO", "STRIPE_PRICE_ID_PRO_19", "STRIPE_PRICE_ID_PRO_149", "NEXT_PUBLIC_SITE_URL", "PROMO_SIGNING_SECRET", "ARTO_API_KEY_SALT", "STRIPE_PROMO_COUPON_24H"] as const;
 const saved: Record<string, string | undefined> = {};
 const H = 3_600_000;
 const D = 24 * H;
 
 let sessions: URLSearchParams[] = [];
 let reject = false;
+let openSessions: { id: string; status: string; metadata: Record<string, string> }[] = [];
+let listFails = false;
+let lists = 0;
 
 beforeEach(() => {
   for (const k of KEYS) saved[k] = process.env[k];
   process.env.STRIPE_SECRET_KEY = "sk_test_fake";
   process.env.STRIPE_PRICE_ID_PRO = "price_pro";
+  delete process.env.STRIPE_PRICE_ID_PRO_19;
+  delete process.env.STRIPE_PRICE_ID_PRO_149;
+  openSessions = [];
+  listFails = false;
+  lists = 0;
   process.env.NEXT_PUBLIC_SITE_URL = "https://creative.artostudio.ai";
   process.env.PROMO_SIGNING_SECRET = "test-secret";
   delete process.env.ARTO_API_KEY_SALT;
@@ -49,6 +57,11 @@ beforeEach(() => {
         if (reject) return new Response(JSON.stringify({ error: { message: "No such coupon", code: "resource_missing", param: "discounts[0][coupon]" } }), { status: 400 });
         return new Response(JSON.stringify({ id: "cs_1", url: "https://checkout.stripe.com/c/cs_1" }), { status: 200 });
       }
+      if (url.startsWith("https://api.stripe.com/v1/checkout/sessions?") && init.method === "GET") {
+        lists++;
+        if (listFails) return new Response(JSON.stringify({ error: { message: "caido" } }), { status: 500 });
+        return new Response(JSON.stringify({ data: openSessions, has_more: false }), { status: 200 });
+      }
       throw new Error(`fetch inesperado: ${init.method} ${url}`);
     }),
   );
@@ -65,8 +78,8 @@ afterEach(() => {
   }
 });
 
-const checkout = (cookie?: string) =>
-  GET(new NextRequest("https://creative.artostudio.ai/api/stripe/checkout/pro", { headers: cookie ? { cookie: `${PROMO_COOKIE}=${cookie}` } : {} }));
+const checkout = (cookie?: string, query = "") =>
+  GET(new NextRequest(`https://creative.artostudio.ai/api/stripe/checkout/pro${query}`, { headers: cookie ? { cookie: `${PROMO_COOKIE}=${cookie}` } : {} }));
 
 const live = (over: Record<string, unknown> = {}) =>
   promoRow({ starts_at: new Date(Date.now() - D).toISOString(), ends_at: new Date(Date.now() + 30 * D).toISOString(), ...over });
@@ -162,5 +175,97 @@ describe("respaldo: la promo de la variable", () => {
     await checkout();
     expect(sessions[0].get("allow_promotion_codes")).toBe("true");
     expect(sessions[0].has("discounts[0][coupon]")).toBe(false);
+  });
+});
+
+describe("precio desde el lugar 21 (precios nuevos configurados)", () => {
+  const PRICING = "https://creative.artostudio.ai/pricing";
+  const paid = (n: number) =>
+    Array.from({ length: n }, (_, i) => ({ id: `p${i}`, stripe_subscription_id: `sub_${i}`, subscription_status: "active" }));
+  const held = (user: string, over: Record<string, string> = {}, status = "open") => ({ id: `cs_${user}`, status, metadata: { tier: "pro", user_id: user, ...over } });
+  const on = (payingCount: number) => {
+    process.env.STRIPE_PRICE_ID_PRO_19 = "price_19";
+    process.env.STRIPE_PRICE_ID_PRO_149 = "price_149";
+    fake.db.profiles.push(...paid(payingCount));
+  };
+
+  it("apagado: ni consulta sesiones, ni pone vencimiento, ni cambia los metadatos", async () => {
+    fake.db.profiles.push(...paid(30));
+    await checkout(undefined, "?seen=9");
+    expectBase(sessions[0]);
+    expect(sessions[0].has("expires_at")).toBe(false);
+    expect(sessions[0].has("metadata[pro_price]")).toBe(false);
+    expect(lists).toBe(0);
+  });
+
+  it("lugar 20: cobra 9 y la sesion vence en unos 31 min", async () => {
+    on(19);
+    await checkout(undefined, "?seen=9");
+    expectBase(sessions[0]);
+    expect(sessions[0].get("metadata[pro_price]")).toBe("founder");
+    const mins = (Number(sessions[0].get("expires_at")) * 1000 - Date.now()) / 60_000;
+    expect(mins).toBeGreaterThan(30);
+    expect(mins).toBeLessThanOrEqual(31);
+  });
+
+  it("con promo, el lugar de fundador tampoco se aparta mas de 31 min", async () => {
+    on(5);
+    fake.db.promotions = [live()];
+    await checkout(writePromoCookie(new Map([["promo-a", Date.now() - H]]))!, "?seen=9");
+    expect(sessions[0].get("discounts[0][coupon]")).toBe("COUPON_A");
+    expect(Number(sessions[0].get("expires_at")) * 1000).toBeLessThanOrEqual(Date.now() + 31 * 60_000);
+  });
+
+  it("vio 9 y ya toca 19: avisa y no crea sesion", async () => {
+    on(20);
+    const res = await checkout(undefined, "?seen=9");
+    expect(res.headers.get("location")).toBe(`${PRICING}?error=price_changed`);
+    expect(sessions).toHaveLength(0);
+  });
+
+  it("enlace directo sin precio visto: primero /pricing", async () => {
+    on(20);
+    const res = await checkout();
+    expect(res.headers.get("location")).toBe(`${PRICING}?error=price_changed`);
+  });
+
+  it("vio 19 o 149: cobra ese precio, sin codigos ni vencimiento corto", async () => {
+    on(20);
+    await checkout(undefined, "?seen=19");
+    await checkout(undefined, "?plan=annual&seen=149");
+    expect(sessions.map((s) => s.get("line_items[0][price]"))).toEqual(["price_19", "price_149"]);
+    expect(sessions[0].has("allow_promotion_codes")).toBe(false);
+    expect(sessions[0].has("expires_at")).toBe(false);
+    expect(sessions[0].get("metadata[pro_price]")).toBe("standard");
+  });
+
+  it("pidio anual y aun toca fundador: avisa en vez de cobrar otra cosa", async () => {
+    on(3);
+    const res = await checkout(undefined, "?plan=annual&seen=149");
+    expect(res.headers.get("location")).toBe(`${PRICING}?error=price_changed`);
+  });
+
+  it("el lugar 20 esta en el pago de otra persona: no se vende dos veces", async () => {
+    on(19);
+    openSessions = [held("otra")];
+    const res = await checkout(undefined, "?seen=9");
+    expect(res.headers.get("location")).toBe(`${PRICING}?error=seats_held`);
+    openSessions = [held("otra", {}, "complete")];
+    expect((await checkout(undefined, "?seen=9")).headers.get("location")).toBe(`${PRICING}?error=seats_held`);
+    expect(sessions).toHaveLength(0);
+  });
+
+  it("no apartan: mi propia sesion, las vencidas, las de 19, las de Starter y quien ya pago", async () => {
+    on(19);
+    openSessions = [held("u1"), held("a", {}, "expired"), held("b", { pro_price: "standard" }), held("c", { tier: "starter" }), held("p3", {}, "complete")];
+    await checkout(undefined, "?seen=9");
+    expect(sessions).toHaveLength(1);
+  });
+
+  it("si no se pueden leer las sesiones o el conteo: no cobra a ciegas", async () => {
+    on(19);
+    listFails = true;
+    expect((await checkout(undefined, "?seen=9")).headers.get("location")).toBe(`${PRICING}?error=price_unavailable`);
+    expect(sessions).toHaveLength(0);
   });
 });

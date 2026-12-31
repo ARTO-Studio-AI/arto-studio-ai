@@ -97,10 +97,12 @@ y la marca v2.0, que en Notion son otras decisiones; al citarlas, di «D21 del r
 |---|---|
 | **Quién** | Alicia, CEO de Creative, en su pedido del 2026-12-24 (https://app.notion.com/p/440f185925c48197bf8afe62354c1e75). Victor lo autorizó ese día en el hilo de pedidos: «adelante con todo». Implementó Code; auditoría de Fable en el PR |
 | **Qué se decidió** | Los $9 USD al mes de Pro son Precio Fundador para los primeros 20 usuarios de pago, con los lugares que quedan a la vista en `/pricing`. El precio regular será $19 USD al mes o $149 USD al año, a partir del usuario 21. Quien entra a $9 se queda en $9 |
-| **Cómo se cuenta** | Cuentas con suscripción de Stripe en `active` o `past_due`. Un Pro regalado desde el admin no ocupa lugar; quien cancela libera el suyo. Si la base no responde, el aviso sale sin número |
-| **Qué falta** | El checkout sigue cobrando `STRIPE_PRICE_ID_PRO` ($9) a todos, también después del lugar 20. Antes de llenarse hay que crear en Stripe los precios de $19 y $149 y hacer el cambio de precio en el checkout, con auditoría de Fable |
+| **Cómo se cuenta** | Cuentas con suscripción de Stripe en `active` o `past_due`. Desde el PR 189 (2026-12-30) también cuentan las canceladas: un lugar usado no se reabre. Un Pro regalado desde el admin no ocupa lugar. Si la base no responde, el aviso sale sin número |
+| **Desde el lugar 21** | Alicia, 2026-12-30 (https://app.notion.com/p/446f185925c481048a5ed2fcd7cea9b4): la promo del 50 % se apaga (1A) y quien cancela y vuelve con los 20 lugares llenos paga el precio vigente, sin descuento (2A) |
+| **Antes de cobrar** | Si el precio que vio la persona (`?seen=`) no es el que se cobraría, no se cobra y se avisa en `/pricing`. La sesión de fundador vence a los 31 min y aparta su lugar. Sin conteo o sin lectura de Stripe, no se cobra a ciegas |
+| **Qué falta** | Sigue apagado: no existen `STRIPE_PRICE_ID_PRO_19` ni `STRIPE_PRICE_ID_PRO_149`. Victor pidió el 2026-12-30 una oferta mejor antes de cobrar $19; solo se enciende con su OK a esa oferta |
 | **Qué NO hacer** | No subir el precio a quien ya paga $9. No cobrar $19 mientras la página muestre $9 |
-| **Dónde** | `src/lib/founder-seats.ts`, página de pricing |
+| **Dónde** | `src/lib/founder-seats.ts`, `src/lib/founder-holds.ts`, checkout de Pro, página de pricing |
 
 ### D8 · Testimonios y secuencia de emails ASAP, sin inventar testimonios
 

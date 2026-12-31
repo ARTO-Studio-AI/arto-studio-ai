@@ -9,6 +9,7 @@ import { faqLd, offerLd, softwareLd } from "@/lib/json-ld";
 import { Badge } from "@/components/ui";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { FOUNDER_MONTHLY_USD, STANDARD_MONTHLY_USD, proPriceIsStandard, withProPrice } from "@/lib/founder-seats";
 import { editBundleMetaDescription, isPromoActive } from "@/lib/edit-bundle/access";
 import { getCatalog } from "@/lib/catalogo/efectivo";
 import { EDIT_BUNDLE_CATEGORY, EDIT_BUNDLE_PAGE, EDIT_BUNDLE_SLUG } from "@/lib/edit-bundle/catalog";
@@ -36,7 +37,8 @@ export default async function EditBundleLanding({ params }: Props) {
   const { locale: localeParam } = await params;
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;
-  const t = getDictionary(locale).edit_bundle;
+  const standard = await proPriceIsStandard();
+  const t = withProPrice(getDictionary(locale).edit_bundle, standard);
   const viewer = await getViewer();
   const now = new Date();
   const promo = isPromoActive(now);
@@ -57,7 +59,7 @@ export default async function EditBundleLanding({ params }: Props) {
             category: "MultimediaApplication",
             offers: promo
               ? offerLd({ usd: 0, url: absoluteUrl(`/${locale}${EDIT_BUNDLE_PAGE}`) })
-              : offerLd({ name: "Pro", usd: 9, url: absoluteUrl(`/${locale}/pricing`), monthly: true }),
+              : offerLd({ name: "Pro", usd: standard ? STANDARD_MONTHLY_USD : FOUNDER_MONTHLY_USD, url: absoluteUrl(`/${locale}/pricing`), monthly: true }),
           }),
           faqLd(t.faq),
         ]}
